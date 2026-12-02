@@ -1,5 +1,5 @@
 -- ConstruExpert · leads do Relatório de Mercado
--- Rode uma vez no Supabase: SQL Editor > New query > cole tudo > Run.
+-- Migration 1/3. Rode pela CLI (supabase db push) ou cole no SQL Editor > New query > Run.
 -- Pode rodar de novo sem estragar nada (comandos idempotentes).
 --
 -- Segurança: o site usa só a chave "anon public". Com o RLS abaixo, essa chave
