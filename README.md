@@ -1,15 +1,18 @@
 # ConstruExpert · site
 
 Páginas:
-- `index.html`: página inicial (o que é a ConstruExpert, leitura do Termômetro ao vivo, caminhos por público, produtos e cadastro grátis).
+- `index.html`: página inicial no visual claro (posicionamento, cards de oferta, seções numeradas: o que é, Relatório, Termômetro ao vivo, aprender, para marcas, contato).
+- `relatorio/`: página do Relatório de Mercado do mês. Formulário curto que grava o lead no Supabase e libera o PDF na hora (sem checkout). Lista de edições em `relatorio/edicoes.json`, PDFs em `relatorio/pdf/`.
 - `termometro/`: só os dados do Termômetro.
-- `relatorio/`: Relatório de Mercado do mês.
 - `materiais/`: os seis e-books; antes do download aparece o convite ao cadastro grátis na Eduzz (dá para pular).
 - `para-marcas/`: página comercial das trilhas patrocinadas.
 - `metodologia/`: como a nota é calculada.
-- `assets/site.css` e `assets/site.js`: identidade, cabeçalho com menu de celular, rodapé e a janela dos e-books, comuns a todas as páginas.
+- `assets/comercial.css`, `assets/comercial.js`, `assets/relatorio.js`, `assets/config.js`: visual e comportamento das páginas novas (início e relatório); chaves do Supabase e endereço dos PDFs em `config.js`.
+- `assets/site.css` e `assets/site.js`: identidade escura, cabeçalho, rodapé e a janela dos e-books das demais páginas.
+- `supabase/schema.sql`: tabela `leads` com RLS (o site só insere).
+- `docs/SITE-COMERCIAL.md`: passo a passo do Supabase, do PDF, das edições novas e da exportação dos leads.
 
-Cadastro gratuito (Eduzz): `https://chk.eduzz.com/89AXY5GE0D`, usado nos botões "Acesso grátis".
+Escola e minicursos: `https://construexpert.alpaclass.com`. Cadastro gratuito antigo (Eduzz): `https://chk.eduzz.com/89AXY5GE0D`, ainda usado nos botões "Acesso grátis" das páginas escuras.
 
 ## Termômetro
 
