@@ -8,9 +8,10 @@
 -- ---------- Profissões (abas do catálogo) ----------
 insert into public.profissoes (id, nome, descricao, ordem) values
   ('pedreiro-pintor',      'Pedreiro e pintor',      'Quem executa: orçar, cobrar, conferir o serviço e conseguir clientes.', 1),
-  ('mestre-obras',         'Mestre de obras',        'Quem toca a obra: equipe, prazo, segurança e qualidade.', 2),
-  ('engenheiro-arquiteto', 'Engenheiro e arquiteto', 'Quem especifica: custo, índices, contrato e mercado.', 3),
-  ('loja-industria',       'Loja e indústria',       'Quem vende: demanda, estoque e o profissional que indica a marca.', 4)
+  ('eletricista-encanador','Eletricista e encanador','Quem instala: elétrica, hidráulica, material certo e segurança.', 2),
+  ('mestre-obras',         'Mestre de obras',        'Quem toca a obra: equipe, prazo, segurança e qualidade.', 3),
+  ('engenheiro-arquiteto', 'Engenheiro e arquiteto', 'Quem especifica: custo, índices, contrato e mercado.', 4),
+  ('loja-industria',       'Loja e indústria',       'Quem vende: demanda, estoque e o profissional que indica a marca.', 5)
 on conflict (id) do update set nome = excluded.nome, descricao = excluded.descricao, ordem = excluded.ordem;
 
 -- ---------- Patrocinador fictício ----------
@@ -100,7 +101,10 @@ insert into public.produto_profissoes (produto_id, profissao_id) values
   ('b0000000-0000-4000-8000-000000000003','pedreiro-pintor'), ('b0000000-0000-4000-8000-000000000003','mestre-obras'),
   ('b0000000-0000-4000-8000-000000000004','pedreiro-pintor'), ('b0000000-0000-4000-8000-000000000004','mestre-obras'), ('b0000000-0000-4000-8000-000000000004','engenheiro-arquiteto'),
   ('b0000000-0000-4000-8000-000000000005','pedreiro-pintor'), ('b0000000-0000-4000-8000-000000000005','mestre-obras'), ('b0000000-0000-4000-8000-000000000005','engenheiro-arquiteto'),
-  ('b0000000-0000-4000-8000-000000000006','pedreiro-pintor'), ('b0000000-0000-4000-8000-000000000006','loja-industria')
+  ('b0000000-0000-4000-8000-000000000006','pedreiro-pintor'), ('b0000000-0000-4000-8000-000000000006','loja-industria'),
+  ('a0000000-0000-4000-8000-000000000001','eletricista-encanador'), ('a0000000-0000-4000-8000-000000000002','eletricista-encanador'),
+  ('b0000000-0000-4000-8000-000000000001','eletricista-encanador'), ('b0000000-0000-4000-8000-000000000003','eletricista-encanador'),
+  ('b0000000-0000-4000-8000-000000000004','eletricista-encanador'), ('b0000000-0000-4000-8000-000000000006','eletricista-encanador')
 on conflict do nothing;
 
 -- ---------- Módulos e aulas ----------

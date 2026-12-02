@@ -55,7 +55,7 @@
 
   function telaCompletar(p, editar){
     box.innerHTML = "";
-    var perfis = [["", "Escolha"], ["pedreiro-pintor", "Pedreiro e pintor"], ["mestre-obras", "Mestre de obras"], ["engenheiro-arquiteto", "Engenheiro e arquiteto"], ["loja-industria", "Loja e indústria"], ["outro", "Outro"]];
+    var perfis = [["", "Escolha"], ["pedreiro-pintor", "Pedreiro e pintor"], ["eletricista-encanador", "Eletricista e encanador"], ["mestre-obras", "Mestre de obras"], ["engenheiro-arquiteto", "Engenheiro e arquiteto"], ["loja-industria", "Loja e indústria"], ["outro", "Outro"]];
     var ufs = ["", "AC","AL","AP","AM","BA","CE","DF","ES","GO","MA","MT","MS","MG","PA","PB","PR","PE","PI","RJ","RN","RS","RO","RR","SC","SP","SE","TO"];
     var sel = function(id, nome, ops, val){ var s = el("select", {id:id, name:nome}); ops.forEach(function(o){ var v = Array.isArray(o) ? o[0] : o, t = Array.isArray(o) ? o[1] : (o || "–"); var op = el("option", {value:v, text:t}); if(v === (val || "")) op.selected = true; s.appendChild(op); }); return s; };
     var erro = el("p", {class:"erro-form", role:"alert"});

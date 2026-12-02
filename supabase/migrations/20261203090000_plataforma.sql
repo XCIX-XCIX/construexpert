@@ -111,7 +111,7 @@ create table if not exists public.profiles (
   email                 text not null,
   nome                  text check (nome is null or char_length(nome) <= 120),
   whatsapp              text check (whatsapp is null or char_length(whatsapp) <= 20),
-  perfil                text check (perfil is null or perfil in ('pedreiro-pintor','mestre-obras','engenheiro-arquiteto','loja-industria','outro')),
+  perfil                text check (perfil is null or perfil in ('pedreiro-pintor','eletricista-encanador','mestre-obras','engenheiro-arquiteto','loja-industria','outro')),
   uf                    text check (uf is null or uf ~ '^[A-Z]{2}$'),
   consent_ce            boolean not null default false,  -- receber conteúdos do ConstruExpert
   consent_parceiros     boolean not null default false,  -- ser contatado por marcas parceiras (separado, desmarcado por padrão)
@@ -275,7 +275,7 @@ begin
   from public.leads where lower(email) = lower(new.email)
   order by created_at desc limit 1;
 
-  if v_perfil not in ('pedreiro-pintor','mestre-obras','engenheiro-arquiteto','loja-industria','outro') then v_perfil := null; end if;
+  if v_perfil not in ('pedreiro-pintor','eletricista-encanador','mestre-obras','engenheiro-arquiteto','loja-industria','outro') then v_perfil := null; end if;
   if v_uf !~ '^[A-Z]{2}$' then v_uf := null; end if;
 
   insert into public.profiles (id, email, nome, whatsapp, perfil, uf, consent_ce, consent_parceiros, consent_atualizado_em,

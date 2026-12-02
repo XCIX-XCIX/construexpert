@@ -146,7 +146,7 @@
     return {principal: reais(p.preco_centavos), detalhe: d};
   }
   var TIPOS = {ebook:"E-book", relatorio:"Relatório", minicurso:"Minicurso", curso:"Curso", trilha:"Trilha", kit:"Kit"};
-  var PERFIS = {"pedreiro-pintor":"Pedreiro e pintor", "mestre-obras":"Mestre de obras", "engenheiro-arquiteto":"Engenheiro e arquiteto", "loja-industria":"Loja e indústria", "outro":"Outro", "outros":"Outros (grupos pequenos)", "nao_informado":"Não informado"};
+  var PERFIS = {"pedreiro-pintor":"Pedreiro e pintor", "eletricista-encanador":"Eletricista e encanador", "mestre-obras":"Mestre de obras", "engenheiro-arquiteto":"Engenheiro e arquiteto", "loja-industria":"Loja e indústria", "outro":"Outro", "outros":"Outros (grupos pequenos)", "nao_informado":"Não informado"};
   function data(iso){ try{ return new Date(iso).toLocaleDateString("pt-BR", {day:"2-digit", month:"long", year:"numeric"}); }catch(e){ return iso; } }
   /* Texto de aula: parágrafos, "## título" e "- item". Sempre como texto (nunca HTML). */
   function textoAula(t){

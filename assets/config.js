@@ -13,8 +13,8 @@
           "https://abcdefgh.supabase.co/storage/v1/object/public/relatorios/construexpert-relatorio-2026-11.pdf".
           Se a edição não estiver aqui, vale o campo "pdf" de relatorio/edicoes.json. */
 window.CE_CONFIG = {
-  SUPABASE_URL: "",
-  SUPABASE_ANON_KEY: "",
+  SUPABASE_URL: "https://tassxxolhdgziyeusdmf.supabase.co",
+  SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRhc3N4eG9saGRneml5ZXVzZG1mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyMzgyOTIsImV4cCI6MjExMTgxNDI5Mn0.K4AqHHStWLkHAdHrV6sWE3AVW3YIOEgm29EFij8rQuo",
   TABELA_LEADS: "leads",
   /* Escola: endereço das funções (padrão: SUPABASE_URL + "/functions/v1") e players de vídeo aceitos. */
   FUNCOES_URL: "",
