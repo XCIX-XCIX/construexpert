@@ -162,7 +162,7 @@
   }
   /* Players permitidos (Panda Video e Bunny Stream). */
   function videoPermitido(u){
-    try{ var h = new URL(u).hostname; var ok = (C.VIDEO_HOSTS || ["pandavideo.com.br", "tv.pandavideo.com.br", "iframe.mediadelivery.net", "player.mediadelivery.net"]);
+    try{ var h = new URL(u).hostname; var ok = (C.VIDEO_HOSTS || ["youtube-nocookie.com", "pandavideo.com.br", "tv.pandavideo.com.br", "iframe.mediadelivery.net", "player.mediadelivery.net"]);
       return new URL(u).protocol === "https:" && ok.some(function(d){ return h === d || h.slice(-(d.length + 1)) === "." + d; }); }catch(e){ return false; }
   }
   function aviso(alvo, texto, tipo){
