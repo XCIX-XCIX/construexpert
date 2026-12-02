@@ -28,7 +28,7 @@
       sair.addEventListener("click", function(){ CE.sair(); location.href = "../escola/"; });
       raiz.appendChild(el("div", {style:"display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap"}, [
         el("div", {}, [el("p", {class:"rotulo", text:"Minha área"}), el("h1", {class:"t-disp", id:"t-aluno", style:"font-size:clamp(2rem,6vw,3rem);margin-top:10px", text:"Olá" + (p.nome ? ", " + p.nome.split(" ")[0] : "") + "."})]),
-        el("div", {style:"display:flex;gap:8px;flex-wrap:wrap"}, [p.papel === "patrocinador" ? el("a", {class:"btn btn-preto btn-sm", href:"../patrocinador/", text:"Painel da marca"}) : null, el("a", {class:"btn btn-contorno btn-sm", href:"../entrar/?completar=1&volta=" + encodeURIComponent(location.pathname), text:"Meus dados"}), sair])
+        el("div", {style:"display:flex;gap:8px;flex-wrap:wrap"}, [p.papel === "patrocinador" ? el("a", {class:"btn btn-preto btn-sm", href:"../patrocinador/", text:"Painel da marca"}) : null, p.papel === "admin" ? el("a", {class:"btn btn-preto btn-sm", href:"../admin/", text:"Área do fundador"}) : null, el("a", {class:"btn btn-contorno btn-sm", href:"../entrar/?completar=1&volta=" + encodeURIComponent(location.pathname), text:"Meus dados"}), sair])
       ]));
       if(!p.completo) raiz.appendChild(el("div", {class:"aviso-box", style:"margin-top:22px"}, ["Complete o seu cadastro (nome e perfil) para receber os certificados. ", el("a", {class:"link", href:"../entrar/?completar=1&volta=" + encodeURIComponent(location.pathname), text:"Completar agora"})]));
       (d.pedidos_abertos || []).forEach(function(pe){
