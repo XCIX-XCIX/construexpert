@@ -1,0 +1,9 @@
+# Configuração mínima para a CLI do Supabase (supabase link / db push / functions deploy).
+project_id = "construexpert"
+
+[functions.checkout]
+verify_jwt = true
+
+[functions.asaas-webhook]
+# O Asaas não envia JWT do Supabase: a função confere o token do webhook (cabeçalho asaas-access-token).
+verify_jwt = false
