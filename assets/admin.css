@@ -1,0 +1,26 @@
+/* Área do fundador (/admin/) */
+.adm-abas{display:flex;gap:6px;flex-wrap:wrap;margin:26px 0 24px;border-bottom:1px solid var(--linha)}
+.adm-abas button{appearance:none;border:0;background:none;padding:12px 14px;font:600 .95rem/1 var(--sans);color:var(--texto-suave);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
+.adm-abas button[aria-selected="true"]{color:var(--texto);border-bottom-color:var(--marca)}
+.adm-barra{display:flex;gap:12px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
+.adm-barra .campo{flex:1 1 260px;margin:0}
+.adm-num{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.adm-lista{display:grid;gap:12px}
+.adm-item{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px solid var(--linha);border-radius:var(--raio);padding:16px 18px;background:#fff}
+.adm-item b{font-family:var(--titulo);font-size:1.05rem}
+.adm-item .meta{font-size:.86rem;color:var(--texto-fraco);margin-top:4px}
+.adm-acoes{display:flex;gap:8px;flex-wrap:wrap}
+.adm-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px}
+.adm-form .inteiro{grid-column:1 / -1}
+.adm-form textarea,.adm-aula textarea{width:100%;min-height:110px;padding:12px 14px;font:15px/1.45 var(--sans);border:1.5px solid #d4d1ca;border-radius:12px;resize:vertical}
+.adm-form textarea:focus,.adm-aula textarea:focus{outline:none;border-color:#0B0B0B;box-shadow:0 0 0 3px rgba(255,159,28,.45)}
+.adm-check{display:flex;gap:10px;align-items:center;font-weight:500;margin:10px 0}
+.adm-check input{width:20px;height:20px;min-height:0}
+.adm-checks{display:flex;flex-wrap:wrap;gap:4px 18px}
+.adm-aula{border:1px solid var(--linha);border-radius:var(--raio);padding:18px;background:var(--fundo-2);margin-top:12px}
+.adm-aula summary{cursor:pointer;font-weight:600;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.adm-aula[open] summary{margin-bottom:12px}
+.adm-capa{width:84px;height:118px;object-fit:cover;border-radius:8px;border:1px solid var(--linha);background:#fff}
+.adm-ok{color:#1a7f37;font-weight:600}
+.adm-sub{font-family:var(--titulo);font-weight:700;font-size:1.25rem;margin:28px 0 10px}
+@media (max-width:760px){.adm-num{grid-template-columns:1fr 1fr}.adm-form{grid-template-columns:1fr}}
