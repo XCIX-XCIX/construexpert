@@ -1,18 +1,16 @@
 # ConstruExpert · site
 
 Páginas:
-- `index.html`: página inicial no visual claro (posicionamento, cards de oferta, seções numeradas: o que é, Relatório, Termômetro ao vivo, aprender, para marcas, contato).
-- `relatorio/`: página do Relatório de Mercado do mês. Formulário curto que grava o lead no Supabase e libera o PDF na hora (sem checkout). Lista de edições em `relatorio/edicoes.json`, PDFs em `relatorio/pdf/`.
-- `termometro/`: só os dados do Termômetro.
-- `materiais/`: os seis e-books; antes do download aparece o convite ao cadastro grátis na Eduzz (dá para pular).
-- `para-marcas/`: página comercial das trilhas patrocinadas.
-- `metodologia/`: como a nota é calculada.
-- `assets/comercial.css`, `assets/comercial.js`, `assets/relatorio.js`, `assets/config.js`: visual e comportamento das páginas novas (início e relatório); chaves do Supabase e endereço dos PDFs em `config.js`.
-- `assets/site.css` e `assets/site.js`: identidade escura, cabeçalho, rodapé e a janela dos e-books das demais páginas.
-- `supabase/schema.sql`: tabela `leads` com RLS (o site só insere).
-- `docs/SITE-COMERCIAL.md`: passo a passo do Supabase, do PDF, das edições novas e da exportação dos leads.
+- `index.html`: página inicial (igual à da main; não muda nesta fase).
+- `relatorio/`: Relatório de Mercado do mês, com formulário que grava o lead no Supabase e libera o PDF na hora. Edições em `relatorio/edicoes.json`, PDFs em `relatorio/pdf/`.
+- `escola/`: catálogo da escola por profissão. `curso/?p=slug`: página de oferta. `entrar/`: link mágico. `aluno/`: área do aluno. `aula/?a=id`: aula. `certificado/?c=código`: verificação pública. `patrocinador/`: painel das marcas.
+- `materiais/`: redireciona para a escola (os PDFs saíram do site; `404.html` leva os endereços antigos dos PDFs à página de cada e-book).
+- `termometro/`, `para-marcas/`, `metodologia/`: páginas escuras de antes (assets/site.css).
+- `assets/config.js`: chaves públicas do Supabase (anon) e endereço dos PDFs do relatório. `assets/comercial.*`, `assets/plataforma.*` e `assets/escola/*.js`: visual e comportamento das páginas novas.
+- `supabase/`: migrations (leads, plataforma, Storage), `seed.sql` (dados de exemplo), funções `checkout` e `asaas-webhook` (Deno) com o gateway isolado em `functions/_shared/pagamento/`.
+- `docs/SITE-COMERCIAL.md` (relatório e leads) e `docs/PLATAFORMA.md` (escola, pagamentos, patrocinadores).
 
-Escola e minicursos: `https://construexpert.alpaclass.com`. Cadastro gratuito antigo (Eduzz): `https://chk.eduzz.com/89AXY5GE0D`, ainda usado nos botões "Acesso grátis" das páginas escuras.
+Escola e cadastro: tudo pela escola própria (Supabase). O cadastro antigo na Eduzz (`https://chk.eduzz.com/89AXY5GE0D`) ainda aparece na home e nas páginas escuras.
 
 ## Termômetro
 

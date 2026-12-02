@@ -1,6 +1,6 @@
 # Site comercial · passo a passo para o fundador
 
-O que mudou: a página inicial e a página do Relatório de Mercado ganharam o visual claro (fundo branco, seções numeradas). O download do relatório deixou de passar pelo checkout da Eduzz: agora é um formulário curto no próprio site, que grava o lead no Supabase e libera o PDF na hora.
+O que mudou: a página do Relatório de Mercado ganhou o visual claro (fundo branco, seções numeradas). A página inicial continua a mesma (decisão de 02/12/2026); a escola está em `docs/PLATAFORMA.md`. O download do relatório deixou de passar pelo checkout da Eduzz: agora é um formulário curto no próprio site, que grava o lead no Supabase e libera o PDF na hora.
 
 O site funciona **antes** de você configurar qualquer coisa: com as chaves vazias, o PDF é liberado normalmente e o lead só aparece no console do navegador. Nada se perde no site, mas também nada é gravado. Faça os passos 1 a 3 antes de divulgar.
 
@@ -8,16 +8,15 @@ Arquivos envolvidos:
 
 | Arquivo | Para que serve |
 |---|---|
-| `index.html` | Página inicial |
 | `relatorio/index.html` | Página do relatório, com formulário na página e em janela |
 | `relatorio/edicoes.json` | Lista de edições (uma linha por mês) |
 | `relatorio/pdf/` | PDFs das edições, se ficarem no próprio site |
 | `assets/config.js` | Chaves do Supabase e endereço do PDF de cada edição |
 | `assets/comercial.css`, `assets/comercial.js` | Visual e comportamento comum das páginas novas |
 | `assets/relatorio.js` | Formulário, gravação do lead, download, tela de obrigado |
-| `supabase/schema.sql` | Tabela de leads e regras de segurança |
+| `supabase/migrations/20261202120000_leads.sql` | Tabela de leads e regras de segurança |
 
-As páginas `termometro/`, `materiais/`, `para-marcas/` e `metodologia/` não foram alteradas e seguem com `assets/site.css`.
+A página inicial e as páginas `termometro/`, `para-marcas/` e `metodologia/` não foram alteradas e seguem com `assets/site.css`. `materiais/` virou um redirecionamento para a escola.
 
 ---
 
@@ -30,7 +29,7 @@ As páginas `termometro/`, `materiais/`, `para-marcas/` e `metodologia/` não fo
 ## 2. Criar a tabela de leads
 
 1. No menu da esquerda, abra **SQL Editor** → **New query**.
-2. Cole todo o conteúdo de `supabase/schema.sql` e clique em **Run**.
+2. Cole todo o conteúdo de `supabase/migrations/20261202120000_leads.sql` e clique em **Run** (ou rode todas as migrations de uma vez, como explica `docs/PLATAFORMA.md`).
 3. Confira em **Table Editor** que a tabela `leads` apareceu, com o cadeado de RLS ligado.
 
 O que o schema garante: quem visita o site só consegue **inserir** um lead. Ninguém de fora consegue ler, alterar ou apagar a lista. O mesmo e-mail só entra uma vez por edição.
@@ -89,7 +88,7 @@ Só com essa linha a edição nova já aparece na lista **05 Edições** com o s
 3. Para trocar a edição em destaque (hero, achados, prévias e imagem de compartilhamento), edite em `relatorio/index.html`:
    - `<body data-edicao="2026-11">` → nova edição (é a edição que o formulário principal entrega);
    - título, tese, `meta`, três achados, imagens das prévias e as tags `og:`/`twitter:` (imagem `og-AAAA-MM.png`).
-4. Na página inicial (`index.html`), troque a capa e o título da edição na seção 02 e no primeiro card.
+4. A página inicial antiga não mostra a edição do mês (só o link para `relatorio/`): nada a trocar lá.
 
 ## 6. Exportar os leads em CSV
 
@@ -121,7 +120,7 @@ As páginas novas empilham eventos em `window.dataLayer`, prontos para um Google
 | `compartilhar` | clicou em WhatsApp, LinkedIn ou copiar link |
 | `convite`, `clique` | clicou em newsletter/grupo, ou num card da home |
 
-Links de divulgação com origem: acrescente `?utm_source=instagram&utm_medium=bio&utm_campaign=relatorio-2026-11` ao endereço da página. A origem fica gravada junto com o lead.
+Links de divulgação com origem: acrescente `?utm_source=instagram&utm_medium=bio&utm_campaign=relatorio-2026-11` ao endereço **da página do relatório** (`/relatorio/`). A origem fica gravada junto com o lead. A página inicial antiga não guarda UTM, então não use a home como destino de campanha.
 
 ---
 
@@ -132,4 +131,4 @@ Links de divulgação com origem: acrescente `?utm_source=instagram&utm_medium=b
 3. **Integração com a newsletter.** Exportar quem tem consentimento para o Substack (importação de lista) uma vez por mês.
 4. **Vídeo de 60 a 90 segundos** com os achados da edição no topo da página do relatório.
 5. **Política de privacidade** em página própria, com link no rodapé e no formulário.
-6. **Migrar para o visual claro** as páginas `materiais/`, `para-marcas/` e `metodologia/`, e trocar nelas o botão "Acesso grátis" da Eduzz.
+6. **Migrar para o visual claro** as páginas `para-marcas/` e `metodologia/` (e a home, se o fundador decidir), e trocar nelas o botão "Acesso grátis" da Eduzz pela escola.

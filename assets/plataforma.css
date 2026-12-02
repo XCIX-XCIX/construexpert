@@ -1,0 +1,189 @@
+/* ConstruExpert · componentes da escola (catálogo, oferta, login, área do aluno, aula, certificado, painel).
+   Carregar depois de assets/comercial.css. */
+
+/* Formulários */
+.campo label,.campo .lbl{display:block;font-weight:600;font-size:.92rem;margin-bottom:6px}
+.campo .opc{font-weight:400;color:var(--texto-fraco)}
+.campo input,.campo select{width:100%;min-height:52px;padding:12px 14px;font:16px/1.3 var(--sans);color:var(--texto);background:#fff;border:1.5px solid #cfcac0;border-radius:12px;appearance:none;-webkit-appearance:none}
+.campo select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23525252' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px}
+.campo input:focus,.campo select:focus{outline:none;border-color:#0B0B0B;box-shadow:0 0 0 3px rgba(255,159,28,.45)}
+.campo small{display:block;color:var(--texto-fraco);font-size:.82rem;margin-top:6px}
+.form{display:grid;gap:14px}
+.duas-col{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px}
+.check{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:start;font-size:.92rem;color:var(--texto-suave);cursor:pointer}
+.check input{width:22px;height:22px;margin:1px 0 0;accent-color:#0B0B0B}
+.check b{color:var(--texto);font-weight:600}
+.erro-form{color:#b42318;font-size:.92rem;font-weight:600}
+.form-box{background:#fff;border:1px solid var(--linha);border-radius:18px;padding:28px}
+.form-box h2,.form-box h3{font-family:var(--titulo);font-weight:700;letter-spacing:-.02em;font-size:1.5rem;line-height:1.15}
+.form-box > p{color:var(--texto-suave);margin-top:6px}
+.opcoes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opcao{position:relative;display:block;border:1.5px solid #cfcac0;border-radius:12px;padding:14px;cursor:pointer}
+.opcao input{position:absolute;opacity:0}
+.opcao b{display:block}
+.opcao span{display:block;font-size:.86rem;color:var(--texto-suave)}
+.opcao:has(input:checked){border-color:#0B0B0B;box-shadow:0 0 0 3px rgba(255,159,28,.45)}
+.opcao:has(input:focus-visible){outline:3px solid #0B0B0B;outline-offset:2px}
+
+/* Avisos e selos */
+.aviso-box{padding:14px 16px;border-radius:12px;background:var(--marca-fundo);border:1px solid #ffd9a3;font-size:.95rem}
+.aviso-box.erro{background:#fdecea;border-color:#f5c2bc}
+.aviso-box.ok{background:#e9f7ee;border-color:#b6e2c4}
+.selo{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:#0B0B0B;color:#fff;line-height:1.3}
+.selo-gratis{background:var(--marca);color:#0B0B0B}
+.selo-exemplo{background:#fff;color:#8a4b00;border:1.5px dashed #e0a24a}
+.selo-claro{background:#f0efeb;color:#3a3a3a}
+.carregando{color:var(--texto-fraco);padding:24px 0}
+.carregando::before{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid #d4d1ca;border-top-color:#0B0B0B;margin-right:10px;vertical-align:-2px;animation:gira .8s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+
+/* Catálogo */
+.abas{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;margin:0 -2px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.aba{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #d4d1ca;background:#fff;font:600 .95rem var(--sans);color:var(--texto);cursor:pointer;white-space:nowrap}
+.aba[aria-selected="true"]{background:#0B0B0B;border-color:#0B0B0B;color:#fff}
+.aba-desc{color:var(--texto-suave);margin:6px 0 26px;min-height:1.6em}
+.grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.produto{display:flex;flex-direction:column;text-decoration:none;color:inherit;border:1px solid var(--linha);border-radius:var(--raio);overflow:hidden;background:#fff;transition:transform .2s,box-shadow .2s,border-color .2s}
+.produto:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.08);border-color:#cfcac0}
+.produto .capa-p{position:relative;aspect-ratio:16/10;background:var(--fundo-2);display:flex;align-items:center;justify-content:center;overflow:hidden;border-bottom:1px solid var(--linha)}
+.produto .capa-p img{height:86%;width:auto;border-radius:3px;box-shadow:0 10px 22px rgba(0,0,0,.18)}
+.produto .capa-p .selos{position:absolute;top:10px;left:10px;display:flex;gap:6px;flex-wrap:wrap}
+.tile-tipo{width:100%;height:100%;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:18px;background:#0B0B0B;color:#fff}
+.tile-tipo b{font-family:var(--titulo);font-size:1.35rem;line-height:1.1;letter-spacing:-.02em;max-width:14em}
+.tile-tipo i{font-style:normal;display:block;width:34px;height:4px;background:var(--marca);margin-bottom:12px;border-radius:2px}
+.tile-tipo.kit{background:var(--marca);color:#0B0B0B}
+.tile-tipo.kit i{background:#0B0B0B}
+.tile-tipo.trilha{background:#1d2b23}
+.produto .corpo{padding:18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.produto .tipo{font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--marca-texto)}
+.produto h3{font-size:1.15rem}
+.produto .sub{color:var(--texto-suave);font-size:.92rem}
+.produto .rodape-p{margin-top:auto;padding-top:12px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap}
+.produto .preco b{display:block;font-family:var(--titulo);font-size:1.3rem;letter-spacing:-.02em}
+.produto .preco small{display:block;color:var(--texto-fraco);font-size:.8rem}
+.produto .por{font-size:.8rem;color:var(--texto-suave)}
+.vazio{padding:28px;border:1.5px dashed #d4d1ca;border-radius:var(--raio);color:var(--texto-suave);text-align:center}
+
+/* Oferta (curso) */
+.oferta-hero{padding:44px 0 56px}
+.oferta-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:48px;align-items:start}
+.oferta-hero h1{margin-top:12px}
+.oferta-hero .sub{font-size:clamp(1.1rem,2.4vw,1.3rem);color:#262626;margin-top:18px;max-width:32em}
+.caixa-preco{position:sticky;top:88px;border:1px solid var(--linha);border-radius:18px;padding:24px;background:#fff;box-shadow:0 20px 40px rgba(0,0,0,.06)}
+.caixa-preco .valor{font-family:var(--titulo);font-weight:800;font-size:2.6rem;letter-spacing:-.04em;line-height:1}
+.caixa-preco .det{color:var(--texto-suave);font-size:.92rem;margin-top:6px}
+.caixa-preco ul{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px;font-size:.92rem}
+.caixa-preco li::before{content:"✓";color:var(--marca-texto);font-weight:800;margin-right:8px}
+.caixa-preco .btn{margin-top:18px}
+.caixa-preco .patro{margin-top:14px;padding-top:14px;border-top:1px solid var(--linha);font-size:.88rem;color:var(--texto-suave)}
+.modulo{margin-top:18px}
+.modulo h3{font-size:1rem;color:var(--texto-fraco);font-family:var(--sans);font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.aulas-lista{list-style:none;padding:0;margin:0;border-top:1px solid var(--linha)}
+.aulas-lista li{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--linha)}
+.aulas-lista .nn{font-family:var(--titulo);font-weight:700;color:var(--texto-fraco)}
+.aulas-lista small{color:var(--texto-fraco);font-size:.84rem;white-space:nowrap}
+
+/* Checkout */
+.pix{display:grid;grid-template-columns:180px minmax(0,1fr);gap:20px;align-items:start;margin-top:8px}
+.pix img{width:180px;height:180px;border:1px solid var(--linha);border-radius:12px;image-rendering:pixelated;background:#fff}
+.copia{display:flex;gap:8px;margin-top:10px}
+.copia input{flex:1;min-width:0;min-height:46px;border:1.5px solid #cfcac0;border-radius:10px;padding:0 12px;font:14px var(--sans);background:var(--fundo-2)}
+
+/* Área do aluno */
+.cursos{display:grid;gap:14px}
+.curso-linha{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:18px;align-items:center;border:1px solid var(--linha);border-radius:var(--raio);padding:16px;background:#fff}
+.curso-linha .mini{width:72px;height:72px;border-radius:10px;background:#0B0B0B;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.curso-linha .mini img{height:100%;width:auto}
+.curso-linha .mini span{color:var(--marca);font-family:var(--titulo);font-weight:800;font-size:.8rem;text-transform:uppercase}
+.curso-linha h3{font-size:1.08rem}
+.barra{height:8px;background:#efede8;border-radius:999px;overflow:hidden;margin-top:10px}
+.barra i{display:block;height:100%;background:var(--marca);border-radius:999px}
+.curso-linha .meta{font-size:.84rem;color:var(--texto-fraco);margin-top:6px}
+.certs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cert-card{border:1px solid var(--linha);border-radius:var(--raio);padding:18px;background:var(--fundo-2);text-decoration:none}
+.cert-card b{display:block;font-family:var(--titulo)}
+.cert-card span{color:var(--texto-fraco);font-size:.86rem}
+
+/* Aula */
+.aula-wrap{display:grid;grid-template-columns:300px minmax(0,1fr);gap:36px;align-items:start;padding:28px 0 72px}
+.aula-lado{position:sticky;top:88px;border:1px solid var(--linha);border-radius:var(--raio);overflow:hidden;background:#fff}
+.aula-lado header{padding:16px;border-bottom:1px solid var(--linha)}
+.aula-lado header a{font-family:var(--titulo);font-weight:700;text-decoration:none}
+.aula-lado ol{list-style:none;margin:0;padding:6px;max-height:60vh;overflow:auto}
+.aula-lado li a{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;padding:10px;border-radius:10px;text-decoration:none;font-size:.92rem}
+.aula-lado li a:hover{background:var(--fundo-2)}
+.aula-lado li a[aria-current]{background:var(--marca-fundo);font-weight:600}
+.aula-lado .ck{width:22px;height:22px;border-radius:50%;border:1.5px solid #cfcac0;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:800}
+.aula-lado .ck.ok{background:#0B0B0B;border-color:#0B0B0B;color:#fff}
+.player{position:relative;aspect-ratio:16/9;background:#0B0B0B;border-radius:var(--raio);overflow:hidden}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.player-vazio{display:flex;align-items:center;justify-content:center;color:#cfcfcf;text-align:center;padding:24px}
+.texto-aula{max-width:40em}
+.texto-aula h3{font-size:1.2rem;margin:26px 0 8px}
+.texto-aula p{margin:0 0 14px}
+.texto-aula ul{margin:0 0 14px;padding-left:22px}
+.texto-aula li{margin:4px 0}
+.arquivo{display:flex;gap:14px;align-items:center;border:1px solid var(--linha);border-radius:var(--raio);padding:18px;background:var(--fundo-2)}
+.arquivo .ic{width:48px;height:56px;border-radius:6px;background:#0B0B0B;color:var(--marca);font-weight:800;font-size:.72rem;display:flex;align-items:center;justify-content:center;flex:none}
+.aula-acoes{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;padding-top:20px;border-top:1px solid var(--linha)}
+
+/* Painel do patrocinador */
+.numeros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.numero{border:1px solid var(--linha);border-radius:var(--raio);padding:20px;background:#fff}
+.numero b{display:block;font-family:var(--titulo);font-weight:800;font-size:2.4rem;letter-spacing:-.03em;line-height:1}
+.numero span{color:var(--texto-suave);font-size:.9rem}
+.barras{display:grid;gap:10px}
+.barras div{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr) 40px;gap:10px;align-items:center;font-size:.9rem}
+.barras i{display:block;height:12px;background:var(--marca);border-radius:6px;min-width:4px}
+.tabela-wrap{overflow-x:auto;border:1px solid var(--linha);border-radius:var(--raio)}
+table.tabela{width:100%;border-collapse:collapse;font-size:.9rem;min-width:640px}
+.tabela th,.tabela td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--linha)}
+.tabela th{background:var(--fundo-2);font-weight:600;font-size:.82rem;letter-spacing:.03em;text-transform:uppercase;color:var(--texto-suave)}
+.tabela tr:last-child td{border-bottom:0}
+
+/* Certificado */
+.cert{border:2px solid #0B0B0B;border-radius:18px;padding:clamp(24px,5vw,56px);background:#fff;position:relative;overflow:hidden}
+.cert::before{content:"";position:absolute;left:0;top:0;bottom:0;width:12px;background:var(--marca)}
+.cert .quem{font-family:var(--titulo);font-weight:800;font-size:clamp(1.9rem,5vw,3rem);letter-spacing:-.03em;line-height:1.05;margin:14px 0}
+.cert .curso{font-family:var(--titulo);font-weight:700;font-size:clamp(1.2rem,3vw,1.6rem)}
+.cert .dados{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:24px;font-size:.92rem;color:var(--texto-suave)}
+.cert .dados b{color:var(--texto)}
+.cert .valido{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#1a7f37}
+
+@media (max-width:900px){
+  .grade{grid-template-columns:1fr 1fr}
+  .oferta-grid{grid-template-columns:1fr;gap:28px}
+  .caixa-preco{position:static}
+  .aula-wrap{grid-template-columns:1fr;gap:22px}
+  .aula-lado{position:static}
+  .aula-lado ol{max-height:none}
+  .numeros{grid-template-columns:1fr 1fr 1fr}
+}
+@media (max-width:620px){
+  .grade{grid-template-columns:1fr;gap:12px}
+  .produto{flex-direction:row}
+  .produto .capa-p{width:112px;flex:none;aspect-ratio:auto;border-bottom:0;border-right:1px solid var(--linha)}
+  .produto .capa-p img{width:78%;height:auto}
+  .produto .capa-p .selos{top:6px;left:6px;flex-direction:column;align-items:flex-start;gap:4px}
+  .produto .capa-p .selo{font-size:.62rem;padding:3px 7px}
+  .tile-tipo{padding:12px}
+  .tile-tipo b{display:none}
+  .produto .corpo{padding:14px}
+  .produto h3{font-size:1.05rem}
+  .produto .sub{font-size:.88rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .produto .preco b{font-size:1.15rem}
+  .duas-col,.opcoes{grid-template-columns:1fr}
+  .form-box{padding:22px 18px}
+  .pix{grid-template-columns:1fr}
+  .curso-linha{grid-template-columns:56px minmax(0,1fr)}
+  .curso-linha .mini{width:56px;height:56px}
+  .curso-linha .btn{grid-column:1 / -1}
+  .certs{grid-template-columns:1fr}
+  .numeros{grid-template-columns:1fr}
+  .barras div{grid-template-columns:minmax(0,120px) minmax(0,1fr) 32px}
+}
+@media print{
+  .top,.rodape,.nao-imprimir{display:none!important}
+  .cert{border-width:1px}
+  body{font-size:12pt}
+}

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Página não encontrada · ConstruExpert</title>
+<meta name="robots" content="noindex">
+<script>
+/* Endereços antigos dos e-books (materiais/*.pdf) levam para a página do e-book na escola. */
+(function(){
+  var e = {
+    "como-orcar-e-cobrar-o-servico": "ebook-como-orcar-e-cobrar",
+    "7-erros-que-fazem-o-profissional-perder-dinheiro": "ebook-7-erros",
+    "checklist-antes-de-comecar-o-servico": "ebook-checklist-servico",
+    "checklist-de-seguranca-basica-no-canteiro": "ebook-seguranca",
+    "como-ler-planta-e-projeto-no-canteiro": "ebook-ler-planta",
+    "como-ser-encontrado": "ebook-ser-encontrado"
+  };
+  var m = location.pathname.match(/^(.*\/)materiais\/([^\/]+?)(\.pdf)?\/?$/i);
+  if(m){ location.replace(m[1] + (e[m[2]] ? "curso/?p=" + e[m[2]] : "escola/")); return; }
+  window.ceBase = /^\/construexpert\//.test(location.pathname) ? "/construexpert/" : "/";
+})();
+</script>
+<style>body{font:17px/1.6 Inter,system-ui,sans-serif;max-width:560px;margin:80px auto;padding:0 22px;color:#0B0B0B}h1{font-family:Outfit,Inter,sans-serif;font-size:2.2rem;line-height:1.1}a{color:#0B0B0B;font-weight:700;text-decoration-color:#FF9F1C;text-decoration-thickness:2px}</style>
+</head>
+<body>
+<h1>Página não encontrada</h1>
+<p>O endereço mudou ou não existe. Veja a <a id="l-escola" href="/construexpert/escola/">Escola</a>, o <a id="l-rel" href="/construexpert/relatorio/">Relatório de Mercado</a> ou a <a id="l-inicio" href="/construexpert/">página inicial</a>.</p>
+<script>
+if(window.ceBase){ document.getElementById("l-escola").href = ceBase + "escola/"; document.getElementById("l-rel").href = ceBase + "relatorio/"; document.getElementById("l-inicio").href = ceBase; }
+</script>
+</body>
+</html>

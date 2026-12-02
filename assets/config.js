@@ -16,6 +16,9 @@ window.CE_CONFIG = {
   SUPABASE_URL: "",
   SUPABASE_ANON_KEY: "",
   TABELA_LEADS: "leads",
+  /* Escola: endereço das funções (padrão: SUPABASE_URL + "/functions/v1") e players de vídeo aceitos. */
+  FUNCOES_URL: "",
+  VIDEO_HOSTS: ["pandavideo.com.br", "tv.pandavideo.com.br", "iframe.mediadelivery.net", "player.mediadelivery.net"],
   PDFS: {
     "2026-11": "pdf/construexpert-relatorio-2026-11.pdf"
   },
@@ -23,6 +26,6 @@ window.CE_CONFIG = {
     newsletter: "https://construexpert.substack.com/subscribe",
     grupo_whatsapp: "https://chat.whatsapp.com/HiWnnU9bLOwJQwbIWMs6zj",
     whatsapp_comercial: "https://wa.me/5551999713119",
-    escola: "https://construexpert.alpaclass.com"
+    escola: "../escola/"
   }
 };

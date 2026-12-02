@@ -92,8 +92,8 @@ h3{font-family:var(--titulo);font-weight:700;letter-spacing:-.015em;line-height:
 
 /* Faixa de prova */
 .prova{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;font-size:.92rem;color:var(--texto-suave)}
-.prova span{display:inline-flex;align-items:center;gap:8px}
-.prova span::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--marca);flex:none}
+.prova span{display:inline-block}
+.prova span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:2px;background:var(--marca);margin-right:8px;vertical-align:.12em}
 .prova b{color:var(--texto);font-weight:600}
 .faixa-prova{background:#0B0B0B;color:#d6d6d6;padding:14px 0}
 .faixa-prova .prova{color:#cfcfcf;justify-content:center}
