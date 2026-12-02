@@ -3,277 +3,426 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Relatório de Mercado ConstruExpert</title>
-<meta name="description" content="Relatório de Mercado ConstruExpert de novembro de 2026: custo da obra, atividade, juros e crédito e Região Sul em 9 páginas. Grátis com cadastro na escola ConstruExpert.">
-<meta name="theme-color" content="#0B0B0B">
+<title>Relatório de Mercado ConstruExpert · Novembro 2026 · grátis em PDF</title>
+<meta name="description" content="A obra ficou mais cara e o canteiro, mais lento. Relatório de Mercado ConstruExpert de novembro de 2026: 12 indicadores, gráficos de 24 meses, Região Sul e uma ação prática por perfil. Grátis em PDF, liberado na hora.">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../marca/icone.svg" type="image/svg+xml">
 <link rel="icon" href="../marca/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../marca/apple-touch-icon.png">
+<link rel="canonical" href="https://xcix-xcix.github.io/construexpert/relatorio/">
 <meta property="og:site_name" content="ConstruExpert">
-<meta property="og:title" content="Relatório de Mercado ConstruExpert · Novembro de 2026">
-<meta property="og:description" content="A obra ficou mais cara e o canteiro, mais lento. Custo, atividade, juros e Região Sul em 9 páginas. Grátis com cadastro.">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Relatório de Mercado ConstruExpert · Novembro 2026">
+<meta property="og:description" content="A obra ficou mais cara e o canteiro, mais lento. 12 indicadores, gráficos de 24 meses e Região Sul. Grátis em PDF, liberado na hora.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://xcix-xcix.github.io/construexpert/relatorio/">
 <meta property="og:image" content="https://xcix-xcix.github.io/construexpert/relatorio/img/og-2026-11.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Relatório de Mercado ConstruExpert, novembro de 2026">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Relatório de Mercado ConstruExpert · Novembro 2026">
+<meta name="twitter:description" content="A obra ficou mais cara e o canteiro, mais lento. 12 indicadores, gráficos de 24 meses e Região Sul. Grátis em PDF.">
+<meta name="twitter:image" content="https://xcix-xcix.github.io/construexpert/relatorio/img/og-2026-11.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Outfit:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/comercial.css">
 <style>
-:root{
-  /* Mesma identidade do Termômetro: preto, laranja #FF9F1C e branco; títulos em Outfit. Layout: capa do PDF ao lado da tese, destaques, o que tem dentro com prévia esmaecida, faixa de cadastro. */
-  --fundo:#0B0B0B;
-  --superficie:#161616;
-  --superficie-2:#202020;
-  --texto:#ffffff;
-  --texto-suave:#a8a8a8;
-  --texto-fraco:#767676;
-  --linha:#2c2c2c;
-  --marca:#FF9F1C;
-  --marca-claro:#FFB54D;
-  --claro:#F5F2EA;
-  --titulo:Outfit,Inter,system-ui,sans-serif;
-  --sans:Inter,"SF Pro Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
-  --wrap:1180px;
-  color-scheme:dark;
-}
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:var(--fundo);color:var(--texto);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-h1,h2,h3,p,dl,dd{margin:0}
-img{max-width:100%}
-:focus-visible{outline:3px solid var(--marca);outline-offset:3px;border-radius:4px}
-.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
-.disp{font-family:var(--titulo);font-weight:800;letter-spacing:-.025em;line-height:1.05;text-wrap:balance}
-.rotulo{font-family:var(--mono);font-size:.72rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--texto-suave)}
-.num{font-variant-numeric:tabular-nums}
-.marca-a{text-decoration:underline;text-decoration-color:var(--marca);text-decoration-thickness:.11em;text-underline-offset:.14em;text-decoration-skip-ink:none}
+/* Página do relatório no modelo "relatório como evento": hero com a edição e o botão de download,
+   faixa de prova, seções numeradas, formulário curto (na página e em janela) que libera o PDF na hora. */
+.hero{padding:48px 0 64px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:56px;align-items:center}
+.hero h1{margin-top:12px}
+.hero .tese{font-size:clamp(1.15rem,2.6vw,1.4rem);line-height:1.45;margin-top:20px;max-width:30em;color:#262626}
+.hero .meta{margin-top:14px;font-size:.9rem;color:var(--texto-fraco)}
+.capa{position:relative;justify-self:center;max-width:360px;width:100%}
+.capa img{display:block;width:100%;border-radius:6px;box-shadow:0 30px 60px rgba(0,0,0,.18),0 0 0 1px var(--linha)}
+.capa .selo{position:absolute;top:-12px;right:-12px;background:var(--marca);color:#0B0B0B;font-weight:800;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;padding:8px 12px;border-radius:999px}
+.aviso-nova{display:none;margin-bottom:22px;padding:12px 16px;border-radius:12px;background:var(--marca-fundo);border:1px solid #ffd9a3;font-size:.95rem}
+.aviso-nova.on{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.aviso-nova button{font:inherit;font-weight:700;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;color:inherit}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;min-height:46px;padding:0 20px;font-weight:700;font-size:.82rem;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;border-radius:6px;border:1.5px solid transparent;cursor:pointer}
-.btn-y{background:var(--marca);color:#0B0B0B}
-.btn-y:hover{background:var(--marca-claro)}
-.btn-k{background:#0B0B0B;color:#fff}
-.btn-k:hover{background:#262626}
-.btn-o{background:transparent;color:#fff;border-color:var(--linha)}
-.btn-o:hover{border-color:var(--marca)}
-.btn-line{background:transparent;color:#0B0B0B;border-color:#0B0B0B}
-.btn-line:hover{background:rgba(0,0,0,.08)}
-.btn-sm{min-height:40px;padding:0 14px;font-size:.76rem}
+.dentro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.item{border:1px solid var(--linha);border-radius:var(--raio);padding:22px;background:#fff}
+.item .k{font-family:var(--titulo);font-weight:700;color:var(--marca-texto);font-size:.95rem}
+.item h3{margin-top:6px}
+.item p{color:var(--texto-suave);font-size:.95rem;margin-top:6px}
 
+.previas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.previa{position:relative;border-radius:6px;overflow:hidden;box-shadow:0 14px 30px rgba(0,0,0,.10),0 0 0 1px var(--linha);background:#fff}
+.previa img{display:block;width:100%}
+.previa.esmaece::after{content:"";position:absolute;left:0;right:0;bottom:0;height:50%;background:linear-gradient(to bottom,rgba(250,250,247,0),rgba(250,250,247,.94) 62%,var(--fundo-2))}
+.previa figcaption{position:absolute;left:12px;bottom:12px;z-index:1;font-size:.8rem;font-weight:600;color:var(--texto-suave)}
 
-.hero{padding:56px 0 56px;border-bottom:1px solid var(--linha)}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:56px;align-items:center}
-.hero h1{margin-top:14px;font-size:clamp(2.2rem,4.8vw,3.6rem)}
-.hero .tese{margin-top:18px;color:var(--texto-suave);font-size:1.08rem;max-width:34em}
-.hero .acoes{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.hero .como{margin-top:14px;font-size:.88rem;color:var(--texto-fraco);max-width:36em}
-.capa{position:relative}
-.capa img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 30px 60px rgba(0,0,0,.55),0 0 0 1px #262626}
-.capa .selo{position:absolute;top:-12px;right:-12px;background:var(--marca);color:#0B0B0B;font-family:var(--mono);font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:7px 11px;border-radius:999px}
+.quem{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+.quem h3{margin-bottom:12px}
 
-.sec{padding:56px 0;border-bottom:1px solid var(--linha)}
-.sec-head{margin-bottom:28px}
-.sec-head h2{font-size:clamp(1.6rem,3vw,2.2rem);margin-top:8px}
-.sec-head p{color:var(--texto-suave);max-width:40em;margin-top:8px}
-
-.destaques{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.dest{background:var(--superficie);border:1px solid var(--linha);border-top:4px solid var(--marca);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:10px}
-.dest .v{font-family:var(--titulo);font-weight:800;font-size:clamp(2.4rem,4vw,3rem);line-height:1;letter-spacing:-.03em;color:var(--marca)}
-.dest p{color:#e8e8e8}
-.dest .fonte{font-family:var(--mono);font-size:.72rem;color:var(--texto-fraco);margin-top:auto}
-
-.dentro{background:var(--claro);color:#0B0B0B}
-.dentro .rotulo{color:#555}
-.dentro .sec-head p{color:#444}
-.dentro-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:start}
-.secoes{list-style:none;padding:0;margin:0;display:grid}
-.secoes li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;padding:14px 0;border-top:1px solid #d9d5ca}
-.secoes li:last-child{border-bottom:1px solid #d9d5ca}
-.secoes b{font-family:var(--mono);font-weight:600;color:#B86A00;font-size:.84rem;padding-top:2px}
-.secoes span{font-weight:600}
-.secoes small{display:block;font-weight:400;color:#555;font-size:.88rem;margin-top:2px}
-.previas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.previa{position:relative;border-radius:6px;overflow:hidden;box-shadow:0 14px 30px rgba(0,0,0,.14),0 0 0 1px #d9d5ca;background:#fff}
-.previa img{display:block;width:100%;height:auto}
-.previa::after{content:"";position:absolute;left:0;right:0;bottom:0;height:58%;background:linear-gradient(to bottom,rgba(245,242,234,0),rgba(245,242,234,.92) 62%,var(--claro))}
-.previa-nota{grid-column:1 / -1;font-size:.88rem;color:#444}
-.previa-nota a{color:#0B0B0B;font-weight:700;text-decoration-color:var(--marca);text-decoration-thickness:2px;text-underline-offset:3px}
-
-
-.duas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}
 .edicoes{border-top:1px solid var(--linha)}
-.edicao{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--linha)}
-.edicao b{font-family:var(--titulo);font-size:1.15rem}
-.edicao small{display:block;color:var(--texto-fraco);font-family:var(--mono);font-size:.72rem;margin-top:2px}
-.edicao .chip{font-family:var(--mono);font-size:.7rem;font-weight:600;padding:4px 9px;border-radius:999px;background:var(--marca);color:#0B0B0B;white-space:nowrap}
-.faq{display:grid;gap:16px}
-.faq dt{font-weight:700}
-.faq dd{color:var(--texto-suave);margin-top:4px}
-.marca-box{margin-top:28px;background:var(--superficie);border:1px solid var(--linha);border-left:4px solid var(--marca);border-radius:10px;padding:20px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.marca-box p{color:var(--texto-suave);max-width:30em}
-.marca-box b{color:#fff;display:block}
+.edicao{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--linha)}
+.edicao img{width:56px;height:auto;border-radius:3px;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.edicao .ph{width:56px;height:79px;border-radius:3px;background:var(--fundo-2);border:1px solid var(--linha)}
+.edicao b{display:block;font-family:var(--titulo);font-weight:700;font-size:1.08rem}
+.edicao span{display:block;color:var(--texto-suave);font-size:.92rem}
+.edicao small{display:block;color:var(--texto-fraco);font-size:.8rem;margin-top:2px}
+.edicao .chip{display:inline-block;margin-left:6px;font-size:.68rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--marca);color:#0B0B0B;vertical-align:middle;font-family:var(--sans)}
 
+.apresenta{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.apresenta .slot{display:flex;align-items:center;justify-content:center;min-width:200px;min-height:84px;border:1.5px dashed #cfcac0;border-radius:12px;color:var(--texto-fraco);font-size:.86rem;font-weight:600;padding:12px;text-align:center}
 
-@media (max-width:960px){
-  .hero-grid,.dentro-grid,.duas{grid-template-columns:1fr}
-  .capa{max-width:340px}
-  .destaques{grid-template-columns:1fr}
+/* Formulário de liberação */
+.final{background:#0B0B0B;color:#fff}
+.final .lead{color:#cfcfcf}
+.final-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:start}
+.final .lista li{border-color:#2c2c2c}
+.final .lista span{color:#bdbdbd}
+.final .lista .ic{background:#2a2112;color:var(--marca)}
+.form-box{background:#fff;color:var(--texto);border-radius:18px;padding:28px;box-shadow:0 30px 60px rgba(0,0,0,.25)}
+.form-box h3{font-size:1.4rem}
+.form-box > p{color:var(--texto-suave);font-size:.95rem;margin-top:6px}
+.form{display:grid;gap:14px;margin-top:20px}
+.campo label,.campo .lbl{display:block;font-weight:600;font-size:.92rem;margin-bottom:6px}
+.campo .opc{font-weight:400;color:var(--texto-fraco)}
+.campo input,.campo select{width:100%;min-height:52px;padding:12px 14px;font:16px/1.3 var(--sans);color:var(--texto);background:#fff;border:1.5px solid #cfcac0;border-radius:12px;appearance:none;-webkit-appearance:none}
+.campo select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23525252' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px}
+.campo input:focus,.campo select:focus{outline:none;border-color:#0B0B0B;box-shadow:0 0 0 3px rgba(255,159,28,.45)}
+.campo input:user-invalid,.campo select:user-invalid{border-color:#c2410c}
+.duas{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px}
+.check{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:start;font-size:.92rem;color:var(--texto-suave);cursor:pointer}
+.check input{width:22px;height:22px;margin:1px 0 0;accent-color:#0B0B0B}
+.isca{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.form .nota{font-size:.8rem;color:var(--texto-fraco);text-align:center}
+.erro-form{display:none;color:#b42318;font-size:.9rem;font-weight:600}
+.erro-form.on{display:block}
+
+/* Obrigado */
+.obrigado h3{font-size:1.5rem}
+.obrigado .ok{width:48px;height:48px;border-radius:999px;background:var(--marca);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.obrigado p{color:var(--texto-suave);margin-top:8px}
+.obrigado .bloco{margin-top:22px;padding-top:18px;border-top:1px solid var(--linha)}
+.obrigado .bloco .rotulo{margin-bottom:10px}
+.compartilhar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.compartilhar .btn{min-height:46px;padding:0 10px;font-size:.88rem}
+.convites{display:grid;gap:8px}
+.convites a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--linha);border-radius:12px;text-decoration:none;font-weight:600}
+.convites a:hover{border-color:#0B0B0B}
+.convites a span{color:var(--texto-fraco);font-weight:400;font-size:.88rem;white-space:nowrap}
+.trocar{background:none;border:0;padding:0;margin-top:16px;font:inherit;font-size:.86rem;color:var(--texto-fraco);text-decoration:underline;cursor:pointer}
+
+/* Janela (modal) */
+.modal{border:0;padding:0;border-radius:20px;width:calc(100% - 24px);max-width:480px;max-height:calc(100dvh - 24px);overflow:auto;background:#fff;color:var(--texto);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.modal::backdrop{background:rgba(11,11,11,.6)}
+.modal .form-box{box-shadow:none;border-radius:0;padding:28px 24px 24px}
+.modal .fechar{position:sticky;top:0;float:right;margin:10px 10px 0 0;width:40px;height:40px;border:0;border-radius:999px;background:var(--fundo-2);color:var(--texto);font-size:1.4rem;line-height:1;cursor:pointer;z-index:2}
+
+@media (max-width:900px){
+  .hero-grid,.final-grid{grid-template-columns:1fr;gap:36px}
+  .capa{max-width:260px;justify-self:start}
+  .quem{grid-template-columns:1fr;gap:32px}
 }
 @media (max-width:620px){
-  .wrap{padding:0 16px}
+  .hero{padding:28px 0 48px}
+  .capa{max-width:200px}
+  .capa .selo{right:-8px;top:-10px}
+  .dentro{grid-template-columns:1fr}
   .previas{grid-template-columns:1fr}
-  .btn{white-space:normal;text-align:center}
-  .capa .selo{right:8px}
+  .previas .previa:first-child{max-width:260px}
+  .edicao{grid-template-columns:44px minmax(0,1fr)}
+  .edicao img,.edicao .ph{width:44px}
+  .edicao .btn{grid-column:2;justify-self:start}
+  .apresenta{grid-template-columns:1fr}
+  .duas{grid-template-columns:1fr}
+  .form-box{padding:22px 18px}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
-<body>
+<body data-edicao="2026-11">
+<a class="pular-link" href="#conteudo">Pular para o conteúdo</a>
 <header class="top">
-  <div class="wrap">
-    <a class="logo" href="../" aria-label="ConstruExpert, página inicial"><img src="../marca/logo-branco.svg" alt="ConstruExpert" width="136" height="38"></a>
-    <nav class="nav" aria-label="Principal"><a href="../termometro/">Termômetro</a><a href="../relatorio/" aria-current="page">Relatório</a><a href="../materiais/">Materiais grátis</a><a href="../para-marcas/">Para marcas</a></nav>
-    <a class="btn btn-y btn-sm" href="https://chk.eduzz.com/89AXY5GE0D?utm_source=site&amp;utm_medium=relatorio&amp;utm_campaign=cta-topo" target="_blank" rel="noopener">Acesso grátis</a>
+  <div class="top-in">
+    <a class="logo" href="../" aria-label="ConstruExpert, página inicial"><img src="../marca/logo.svg" alt="ConstruExpert" width="122" height="34"></a>
+    <nav class="nav" aria-label="Principal"><a href="../relatorio/" aria-current="page">Relatório</a><a href="../escola/">Escola</a><a href="../termometro/">Termômetro</a><a href="../para-marcas/">Para marcas</a></nav>
+    <a class="btn btn-preto btn-sm" href="../entrar/" data-entrar>Entrar</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-mob" aria-label="Abrir menu"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
   </div>
-  <nav class="menu-mob" id="menu-mob" aria-label="Menu"><a href="../termometro/">Termômetro</a><a href="../relatorio/" aria-current="page">Relatório</a><a href="../materiais/">Materiais grátis</a><a href="../para-marcas/">Para marcas</a><a href="../metodologia/">Metodologia</a></nav>
+  <nav class="menu-mob" id="menu-mob" aria-label="Menu"><a href="../relatorio/" aria-current="page">Relatório</a><a href="../escola/">Escola</a><a href="../termometro/">Termômetro</a><a href="../para-marcas/">Para marcas</a><a href="../entrar/" data-entrar>Entrar</a></nav>
 </header>
 
-<main id="topo">
-<!-- Link de cadastro: produto gratuito do relatório na Eduzz (chk.eduzz.com/89AXY5GE0D), desde 17/11/2026. Os três links marcados com data-cadastro apontam para ele. -->
+<main id="conteudo">
 <section class="hero" aria-labelledby="t-hero">
-  <div class="wrap hero-grid">
-    <div>
-      <p class="rotulo">Relatório de Mercado ConstruExpert · Edição nº 1 · Novembro de 2026</p>
-      <h1 class="disp" id="t-hero">A obra ficou mais cara e o canteiro, <span class="marca-a">mais lento</span></h1>
-      <p class="tese">O custo de construir acelera, o juro para em 13,75% e cimento, varejo de material e emprego perdem fôlego no fim do ano. Dados até outubro de 2026, em 9 páginas, com uma ação prática para cada público.</p>
-      <div class="acoes">
-        <a class="btn btn-y" data-cadastro href="https://chk.eduzz.com/89AXY5GE0D?utm_source=site&amp;utm_medium=relatorio&amp;utm_campaign=relatorio-2026-11-hero" target="_blank" rel="noopener">Receber o PDF grátis</a>
-        <a class="btn btn-o" href="#dentro">Ver o que tem dentro</a>
+  <div class="larga">
+    <div class="aviso-nova" id="aviso-nova" role="status"></div>
+    <div class="hero-grid">
+      <div>
+        <p class="rotulo">ConstruExpert · Edição nº 1 · publicada em 15/11/2026</p>
+        <h1 class="t-disp" id="t-hero">Relatório de Mercado <span class="sublinha" style="white-space:nowrap">Novembro 2026</span></h1>
+        <p class="tese">A obra ficou mais cara e o canteiro, mais lento: o custo de construir acelera, o juro para em 13,75% e a demanda perde fôlego no fim do ano.</p>
+        <div class="acoes">
+          <a class="btn btn-laranja btn-grande" href="#baixar" data-abrir-form data-origem="hero">Baixar grátis (PDF)</a>
+          <a class="btn btn-contorno btn-grande" href="#dentro">Ver o que tem dentro</a>
+        </div>
+        <p class="meta">PDF · 9 páginas · dados até outubro de 2026 · liberado na hora, sem checkout</p>
       </div>
-      <p class="como">Cadastro gratuito na escola ConstruExpert, na Eduzz, com nome, e-mail e WhatsApp. O PDF completo fica disponível na escola depois do cadastro.</p>
-    </div>
-    <div class="capa">
-      <img src="img/capa-2026-11.jpg" alt="Capa do Relatório de Mercado ConstruExpert de novembro de 2026: A obra ficou mais cara e o canteiro, mais lento" width="720" height="1019">
-      <span class="selo">Grátis</span>
-    </div>
-  </div>
-</section>
-
-<section class="sec" aria-labelledby="t-dest">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="rotulo">Destaques do mês</p>
-      <h2 class="disp" id="t-dest">Três números para o seu orçamento</h2>
-    </div>
-    <div class="destaques">
-      <article class="dest"><div class="v num">6,75%</div><p>INCC-M em 12 meses até outubro/2026, 2,12 p.p. acima do IPCA (4,63%).</p><p class="fonte">FGV Ibre e IBGE</p></article>
-      <article class="dest"><div class="v num">9,23%</div><p>CUB/m² R8-N do RS em 12 meses até outubro/2026. Em SC, o residencial médio subiu 5,99%.</p><p class="fonte">Sinduscon-RS e Sinduscon da Grande Florianópolis</p></article>
-      <article class="dest"><div class="v num">−6,1%</div><p>Vendas de cimento em outubro/2026 contra outubro/2025. No ano, a alta é de só 0,1%.</p><p class="fonte">SNIC</p></article>
-    </div>
-  </div>
-</section>
-
-<section class="sec dentro" id="dentro" aria-labelledby="t-dentro">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="rotulo">O que tem dentro</p>
-      <h2 class="disp" id="t-dentro">Os dados do mês e o que fazer com eles</h2>
-      <p>Cada número com fonte oficial e mês de referência, gráficos de 24 meses e cenários sempre condicionais.</p>
-    </div>
-    <div class="dentro-grid">
-      <ol class="secoes">
-        <li><b>01</b><div><span>Resumo executivo</span><small>Leitura de ciclo e painel com 12 indicadores</small></div></li>
-        <li><b>02</b><div><span>Custos</span><small>INCC-M, SINAPI e IPCA, com gráfico de 24 meses</small></div></li>
-        <li><b>03</b><div><span>Atividade, emprego e confiança</span><small>ICST da FGV, Sondagem da CNI, cimento, varejo de material e Novo Caged</small></div></li>
-        <li><b>04</b><div><span>Juros e crédito</span><small>Selic, Boletim Focus e financiamento SBPE</small></div></li>
-        <li><b>05</b><div><span>Região Sul</span><small>CUB do RS e de SC e a conta de uma casa de 100 m²</small></div></li>
-        <li><b>06</b><div><span>Na prática e cenários</span><small>Uma ação para construtoras, empreiteiros, lojistas e projetistas</small></div></li>
-        <li><b>07</b><div><span>Agenda, fontes e metodologia</span><small>Próximas divulgações e links das fontes</small></div></li>
-      </ol>
-      <div class="previas">
-        <figure class="previa" style="margin:0"><img src="img/pagina-2-2026-11.jpg" alt="Prévia da página 2: resumo executivo e painel de indicadores" width="720" height="631" loading="lazy"></figure>
-        <figure class="previa" style="margin:0"><img src="img/pagina-3-2026-11.jpg" alt="Prévia da página 3: custos, com o gráfico do INCC-M em 12 meses" width="720" height="631" loading="lazy"></figure>
-        <p class="previa-nota">Prévia das páginas 2 e 3. O relatório completo fica disponível depois do <a data-cadastro href="https://chk.eduzz.com/89AXY5GE0D?utm_source=site&amp;utm_medium=relatorio&amp;utm_campaign=relatorio-2026-11-previa" target="_blank" rel="noopener">cadastro gratuito</a>.</p>
+      <div class="capa">
+        <img src="img/capa-2026-11.jpg" alt="Capa do Relatório de Mercado ConstruExpert de novembro de 2026: A obra ficou mais cara e o canteiro, mais lento" width="720" height="1019" fetchpriority="high">
+        <span class="selo">Grátis</span>
       </div>
     </div>
   </div>
 </section>
 
-<section class="cta" id="receber" aria-labelledby="t-cta">
-  <div class="wrap">
-    <div>
-      <h2 class="disp" id="t-cta">Receba o relatório completo, grátis.</h2>
-      <p>Cadastre-se na escola ConstruExpert, na Eduzz, e baixe o PDF. Lá também estão os e-books gratuitos e os minicursos. Todo dia 15 sai uma edição nova.</p>
+<div class="faixa-prova">
+  <div class="larga prova">
+    <span><b>12 indicadores</b> num painel</span>
+    <span><b>24 meses</b> de séries</span>
+    <span>Fontes oficiais: <b>IBGE · FGV · Banco Central · Sinduscons</b></span>
+    <span>Nova edição <b>todo dia 15</b></span>
+  </div>
+</div>
+
+<section class="sec" id="dentro" aria-labelledby="t-01">
+  <div class="larga">
+    <div class="sec-cab">
+      <span class="n">01</span>
+      <h2 class="t-disp" id="t-01">O que tem dentro</h2>
+      <p>Cada número com fonte oficial e mês de referência. Cenários sempre condicionais.</p>
     </div>
-    <div class="acoes-cta">
-      <a class="btn btn-k" data-cadastro href="https://chk.eduzz.com/89AXY5GE0D?utm_source=site&amp;utm_medium=relatorio&amp;utm_campaign=relatorio-2026-11-cta" target="_blank" rel="noopener">Cadastrar e receber o PDF</a>
-      <a class="btn btn-line" href="https://construexpert.substack.com/subscribe?utm_source=site&amp;utm_medium=relatorio&amp;utm_campaign=relatorio-2026-11" target="_blank" rel="noopener">Assinar a newsletter</a>
+    <div class="dentro">
+      <article class="item"><span class="k">Página 2</span><h3>Resumo executivo</h3><p>A leitura do ciclo em uma página: custo, atividade, juros e crédito, e em que fase o setor está.</p></article>
+      <article class="item"><span class="k">Painel</span><h3>12 indicadores num quadro só</h3><p>INCC-M, CUB do RS e de SC, confiança da FGV, Sondagem da CNI, cimento, varejo de material, Caged, SBPE, Selic e Focus, com o sinal de cada um para quem constrói.</p></article>
+      <article class="item"><span class="k">Gráficos</span><h3>Séries de 24 meses</h3><p>Custos, atividade e crédito em dois anos de histórico, para ver a tendência e não só o último mês.</p></article>
+      <article class="item"><span class="k">Região Sul</span><h3>A conta de uma casa de 100 m²</h3><p>Quanto ficou mais cara uma casa padrão no RS em 12 meses e o que muda no reajuste de contrato conforme o índice escolhido.</p></article>
+      <article class="item"><span class="k">Na prática</span><h3>Uma ação para cada perfil</h3><p>O que fazer com os números se você é construtora, empreiteiro, lojista ou fornecedor, arquiteto ou engenheiro.</p></article>
+      <article class="item"><span class="k">Próximos meses</span><h3>Cenários e agenda</h3><p>Um cenário base e dois alternativos, os riscos do período e as datas das próximas divulgações.</p></article>
     </div>
   </div>
 </section>
 
-<section class="sec" aria-labelledby="t-ed">
-  <div class="wrap duas">
-    <div>
-      <p class="rotulo">Edições</p>
-      <h2 class="disp" id="t-ed" style="font-size:clamp(1.4rem,2.6vw,1.9rem);margin:8px 0 18px">Todo dia 15, uma edição nova</h2>
-      <div class="edicoes">
-        <div class="edicao"><div><b>Novembro de 2026</b><small>Edição nº 1 · dados até outubro de 2026 · 9 páginas</small></div><span class="chip">Atual</span></div>
+<section class="sec sec-fundo" id="achados" aria-labelledby="t-02">
+  <div class="larga">
+    <div class="sec-cab">
+      <span class="n">02</span>
+      <h2 class="t-disp" id="t-02">Três achados da edição</h2>
+      <p>Três números para o seu orçamento. A explicação e o que fazer com cada um estão no PDF.</p>
+    </div>
+    <div class="achados">
+      <article class="achado"><div class="v num">6,75%</div><p>INCC-M em 12 meses até outubro de 2026, 2,12 pontos acima do IPCA (4,63%). Construir sobe mais que a inflação.</p><p class="fonte">FGV Ibre e IBGE</p></article>
+      <article class="achado"><div class="v num">9,23%</div><p>CUB/m² R8-N do RS em 12 meses até outubro de 2026. Em SC, o residencial médio subiu 5,99%.</p><p class="fonte">Sinduscon-RS e Sinduscon da Grande Florianópolis</p></article>
+      <article class="achado"><div class="v num">−6,1%</div><p>Vendas de cimento em outubro de 2026 contra outubro de 2025. No ano, a alta é de só 0,1%.</p><p class="fonte">SNIC</p></article>
+    </div>
+    <div class="acoes"><a class="btn btn-preto btn-grande" href="#baixar" data-abrir-form data-origem="achados">Baixar o relatório completo</a></div>
+  </div>
+</section>
+
+<section class="sec sec-fundo" id="previa" aria-labelledby="t-03" style="border-top:1px solid var(--linha)">
+  <div class="larga">
+    <div class="sec-cab">
+      <span class="n">03</span>
+      <h2 class="t-disp" id="t-03">Prévia das páginas</h2>
+      <p>Diagramado para ler no celular ou imprimir. São 9 páginas.</p>
+    </div>
+    <div class="previas">
+      <figure class="previa"><img src="img/capa-2026-11.jpg" alt="Prévia da capa com os destaques do mês" width="720" height="1019" loading="lazy"></figure>
+      <figure class="previa esmaece"><img src="img/pagina-2-2026-11.jpg" alt="Prévia da página 2: resumo executivo e painel de indicadores" width="720" height="631" loading="lazy"><figcaption>Página 2 · resumo e painel</figcaption></figure>
+      <figure class="previa esmaece"><img src="img/pagina-3-2026-11.jpg" alt="Prévia da página 3: custos, com o gráfico do INCC-M em 12 meses" width="720" height="631" loading="lazy"><figcaption>Página 3 · custos</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="para-quem" aria-labelledby="t-04">
+  <div class="larga">
+    <div class="sec-cab">
+      <span class="n">04</span>
+      <h2 class="t-disp" id="t-04">Para quem é</h2>
+    </div>
+    <div class="quem">
+      <div>
+        <h3>É para você se</h3>
+        <ul class="lista">
+          <li><span class="ic" aria-hidden="true">✓</span><div><b>Construtora ou incorporadora</b><span>Orça obras de 2027 e precisa do custo e do juro de hoje, com fonte.</span></div></li>
+          <li><span class="ic" aria-hidden="true">✓</span><div><b>Empreiteiro ou profissional de obra</b><span>Fecha contrato e quer saber qual índice de reajuste usar.</span></div></li>
+          <li><span class="ic" aria-hidden="true">✓</span><div><b>Loja ou indústria de materiais</b><span>Planeja compra, estoque e prazo olhando a demanda real.</span></div></li>
+          <li><span class="ic" aria-hidden="true">✓</span><div><b>Engenheiro(a) ou arquiteto(a)</b><span>Entrega orçamento com data-base e precisa explicar o custo ao cliente.</span></div></li>
+        </ul>
       </div>
-      <div class="marca-box">
-        <div><b>Sua marca no Relatório de Mercado</b><p>Fabricantes, distribuidores e lojas: fale com a gente sobre patrocínio do relatório e das trilhas de conteúdo.</p></div>
-        <a class="btn btn-y btn-sm" href="https://wa.me/5551999713119?text=Ol%C3%A1%2C%20vi%20o%20Relat%C3%B3rio%20de%20Mercado%20ConstruExpert%20e%20quero%20saber%20sobre%20patroc%C3%ADnio." target="_blank" rel="noopener">Falar no WhatsApp</a>
+      <div>
+        <h3>Não é para você se</h3>
+        <ul class="lista lista-nao">
+          <li><span class="ic" aria-hidden="true">×</span><div><b>Procura dica de investimento</b><span>É leitura analítica do setor, não recomendação de compra ou venda.</span></div></li>
+          <li><span class="ic" aria-hidden="true">×</span><div><b>Quer o orçamento da sua obra</b><span>O CUB e o SINAPI são referência; não incluem terreno, projetos, impostos nem margem.</span></div></li>
+          <li><span class="ic" aria-hidden="true">×</span><div><b>Espera previsão exata de preço</b><span>Os cenários são condicionais: mostram o que acontece se, não o que vai acontecer.</span></div></li>
+        </ul>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="sec" id="edicoes" aria-labelledby="t-05">
+  <div class="larga">
+    <div class="sec-cab">
+      <span class="n">05</span>
+      <h2 class="t-disp" id="t-05">Edições</h2>
+      <p>Todo dia 15, uma edição nova. As anteriores continuam disponíveis aqui.</p>
+    </div>
+    <div class="edicoes" id="lista-edicoes">
+      <div class="edicao"><img src="img/capa-2026-11.jpg" alt="" width="720" height="1019" loading="lazy"><div><b>Novembro de 2026 <span class="chip">Mais recente</span></b><span>A obra ficou mais cara e o canteiro, mais lento</span><small>Edição nº 1 · dados até outubro de 2026 · 9 páginas</small></div><a class="btn btn-contorno btn-sm" href="#baixar" data-abrir-form data-origem="edicoes" data-edicao="2026-11">Baixar</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-fundo" id="marcas" aria-labelledby="t-06">
+  <div class="larga">
+    <div class="sec-cab">
+      <span class="n">06</span>
+      <h2 class="t-disp" id="t-06">Para marcas</h2>
+      <p>Cada edição pode ser apresentada por uma marca parceira, que aparece na capa, na página e na divulgação. Os dados e as conclusões continuam independentes: o patrocínio não muda nenhum número.</p>
+    </div>
+    <div class="caixa apresenta">
+      <div>
+        <p class="rotulo">Apresentado por</p>
+        <p style="margin-top:8px;font-size:1.05rem">Fabricantes, distribuidores e lojas: fale com quem compra e especifica, todo mês, ao lado de um conteúdo que eles guardam e repassam.</p>
+        <div class="acoes" style="margin-top:18px">
+          <a class="btn btn-wa" href="https://wa.me/5551999713119?text=Ol%C3%A1!%20Vi%20o%20Relat%C3%B3rio%20de%20Mercado%20ConstruExpert%20e%20quero%20saber%20como%20minha%20marca%20pode%20apresentar%20uma%20edi%C3%A7%C3%A3o." target="_blank" rel="noopener">Falar no WhatsApp</a>
+          <a class="link" href="../para-marcas/">Ver todos os formatos</a>
+        </div>
+      </div>
+      <div class="slot" aria-hidden="true">Espaço da sua marca</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq" aria-labelledby="t-faq">
+  <div class="col">
+    <h2 class="t-disp" id="t-faq" style="margin-bottom:24px">Perguntas</h2>
+    <div class="faq">
+      <details><summary>É grátis mesmo?</summary><p>Sim. Você preenche nome e e-mail e o PDF é liberado na hora, sem checkout e sem cartão.</p></details>
+      <details><summary>Com que frequência sai?</summary><p>Todo dia 15, com os dados do mês anterior. Quem marca a caixa no cadastro recebe o aviso de cada edição nova.</p></details>
+      <details><summary>De onde vêm os dados?</summary><p>De fontes oficiais e públicas: IBGE, FGV Ibre, Banco Central, Sinduscons do RS e de SC, CNI, SNIC, Abecip e Ministério do Trabalho. Cada número traz a fonte e o mês de referência. Veja também a <a class="link" href="../metodologia/">metodologia do Termômetro</a>.</p></details>
+      <details><summary>É recomendação de investimento?</summary><p>Não. É uma leitura analítica do setor da construção feita a partir de dados públicos. Não constitui recomendação de investimento, oferta ou consultoria.</p></details>
+      <details><summary>O que vocês fazem com os meus dados?</summary><p>Usamos só para entender quem lê o relatório e, se você marcar a caixa, para enviar as próximas edições e conteúdos do ConstruExpert. Não vendemos nem repassamos. Para sair ou pedir a exclusão, é só responder qualquer mensagem ou chamar no WhatsApp (51) 99971-3119.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec final" id="baixar" aria-labelledby="t-final">
+  <div class="larga final-grid">
     <div>
-      <p class="rotulo">Perguntas</p>
-      <dl class="faq" style="margin-top:18px">
-        <div><dt>O relatório é pago?</dt><dd>Não. É gratuito: você só se cadastra uma vez na escola ConstruExpert.</dd></div>
-        <div><dt>De onde vêm os números?</dt><dd>De fontes oficiais e públicas: IBGE, FGV Ibre, Banco Central, Sinduscons, CNI, SNIC, Abecip e Ministério do Trabalho. Cada número traz a fonte e o mês de referência.</dd></div>
-        <div><dt>Para quem é?</dt><dd>Construtoras e incorporadoras, empreiteiros, lojistas e fornecedores, arquitetos e engenheiros, com atenção especial ao RS e a SC.</dd></div>
-        <div><dt>É recomendação de investimento?</dt><dd>Não. É uma leitura analítica do setor feita a partir de dados públicos.</dd></div>
-      </dl>
+      <h2 class="t-disp" id="t-final">Baixe agora a edição de novembro.</h2>
+      <p class="lead">Grátis, em PDF, liberado assim que você enviar o formulário.</p>
+      <ul class="lista" style="margin-top:28px">
+        <li><span class="ic" aria-hidden="true">1</span><div><b>Preencha nome e e-mail</b><span>Leva menos de 30 segundos.</span></div></li>
+        <li><span class="ic" aria-hidden="true">2</span><div><b>O download começa na hora</b><span>Sem checkout, sem senha, sem cartão.</span></div></li>
+        <li><span class="ic" aria-hidden="true">3</span><div><b>Receba as próximas edições</b><span>Se quiser, marque a caixa e receba o aviso todo dia 15.</span></div></li>
+      </ul>
+    </div>
+    <div class="form-box" id="form-inline" data-origem="final">
+      <noscript><p>Para baixar sem cadastro, <a class="link" href="pdf/construexpert-relatorio-2026-11.pdf">abra o PDF aqui</a>.</p></noscript>
     </div>
   </div>
 </section>
 </main>
 
-<footer class="foot">
-  <div class="wrap">
-    <div class="foot-grid">
-      <div class="foot-marca">
-        <img src="../marca/logo-branco.svg" alt="ConstruExpert" width="114" height="32" loading="lazy">
-        <p>Dados e formação prática para quem constrói, vende e especifica. Conectada à rede da Construsul e da Construsul BC.</p>
+<footer class="rodape">
+  <div class="larga">
+    <div class="rodape-grid">
+      <div>
+        <img src="../marca/logo.svg" alt="ConstruExpert" width="107" height="30" loading="lazy">
+        <p style="max-width:24em">Plataforma de educação e inteligência de dados de mercado para a construção.</p>
       </div>
       <div>
-        <h3>Conteúdo</h3>
+        <h2>Conteúdo</h2>
         <ul>
-          <li><a href="../termometro/">Termômetro</a></li>
           <li><a href="../relatorio/">Relatório de Mercado</a></li>
-          <li><a href="../materiais/">Materiais grátis</a></li>
+          <li><a href="../termometro/">Termômetro</a></li>
+          <li><a href="../escola/">Escola</a></li>
           <li><a href="../metodologia/">Metodologia</a></li>
         </ul>
       </div>
       <div>
-        <h3>Fale com a gente</h3>
+        <h2>ConstruExpert</h2>
         <ul>
-          <li><a href="../para-marcas/">Para marcas e patrocínio</a></li>
-          <li><a href="https://wa.me/5551999713119?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20ConstruExpert%20e%20quero%20conhecer%20as%20trilhas%20patrocinadas." target="_blank" rel="noopener">WhatsApp comercial</a></li>
+          <li><a href="../escola/?p=pedreiro-pintor">E-books e minicursos grátis</a></li>
+          <li><a href="../para-marcas/">Para marcas</a></li>
           <li><a href="https://chat.whatsapp.com/HiWnnU9bLOwJQwbIWMs6zj" target="_blank" rel="noopener">Grupo no WhatsApp</a></li>
-          <li><a href="https://construexpert.substack.com/subscribe?utm_source=site&amp;utm_medium=rodape" target="_blank" rel="noopener">Newsletter no Substack</a></li>
+          <li><a href="https://construexpert.substack.com/subscribe?utm_source=site&amp;utm_medium=relatorio" target="_blank" rel="noopener">Newsletter</a></li>
         </ul>
       </div>
     </div>
-    <div class="foot-base">
+    <div class="rodape-base">
       <span>© 2026 ConstruExpert.</span>
       <span>Leitura analítica do setor com dados públicos. Não é recomendação de investimento.</span>
     </div>
   </div>
 </footer>
-<script src="../assets/site.js" defer></script>
+
+<dialog class="modal" id="modal" aria-labelledby="modal-titulo">
+  <button class="fechar" type="button" aria-label="Fechar">×</button>
+  <div class="form-box" id="form-modal"></div>
+</dialog>
+
+<!-- Modelo do formulário: clonado na página (#form-inline) e na janela (#form-modal). Os ids ganham prefixo no clone. -->
+<template id="tpl-form">
+  <h3 data-titulo>Baixar o relatório grátis</h3>
+  <p>Preencha e o PDF é liberado na hora.</p>
+  <form class="form" novalidate>
+    <div class="campo"><label for="nome">Nome</label><input id="nome" name="nome" type="text" autocomplete="name" required maxlength="120"></div>
+    <div class="campo"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="160"></div>
+    <div class="campo"><label for="whatsapp">WhatsApp <span class="opc">(opcional)</span></label><input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="(51) 99999-9999"></div>
+    <div class="duas">
+      <div class="campo"><label for="perfil">Você é</label>
+        <select id="perfil" name="perfil" required>
+          <option value="">Escolha</option>
+          <option>Profissional de obra</option>
+          <option>Engenheiro(a) ou arquiteto(a)</option>
+          <option>Loja ou indústria de materiais</option>
+          <option>Construtora ou incorporadora</option>
+          <option>Marca ou imprensa</option>
+          <option>Outro</option>
+        </select>
+      </div>
+      <div class="campo"><label for="uf">UF <span class="opc">(opcional)</span></label>
+        <select id="uf" name="uf">
+          <option value="">–</option>
+          <option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option>
+        </select>
+      </div>
+    </div>
+    <div class="isca" aria-hidden="true"><label for="site">Não preencha</label><input id="site" name="site" type="text" tabindex="-1" autocomplete="off"></div>
+    <label class="check"><input type="checkbox" name="consentimento" value="1"><span>Quero receber as próximas edições e conteúdos do ConstruExpert.</span></label>
+    <p class="erro-form" role="alert" data-erro></p>
+    <button class="btn btn-laranja btn-grande btn-bloco" type="submit">Baixar agora (PDF)</button>
+    <p class="nota">Grátis. Seus dados ficam só com o ConstruExpert (LGPD). Você pode sair quando quiser.</p>
+  </form>
+</template>
+
+<template id="tpl-obrigado">
+  <div class="obrigado">
+    <div class="ok" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#0B0B0B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h3 data-titulo tabindex="-1">Pronto! Seu download começou.</h3>
+    <p data-texto>Se o PDF não abriu, use o botão abaixo.</p>
+    <a class="btn btn-preto btn-bloco" style="margin-top:16px" data-baixar href="#">Baixar o PDF</a>
+    <div class="bloco">
+      <p class="rotulo">Compartilhe com a equipe</p>
+      <div class="compartilhar">
+        <a class="btn btn-wa" data-share="whatsapp" href="#" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn btn-contorno" data-share="linkedin" href="#" target="_blank" rel="noopener">LinkedIn</a>
+        <button class="btn btn-contorno" type="button" data-share="copiar">Copiar link</button>
+      </div>
+    </div>
+    <div class="bloco">
+      <p class="rotulo">Receba a próxima edição</p>
+      <div class="convites">
+        <a data-convite="newsletter" href="#" target="_blank" rel="noopener">Assinar a newsletter <span>Substack ↗</span></a>
+        <a data-convite="grupo" href="#" target="_blank" rel="noopener">Entrar no grupo do WhatsApp <span>gratuito ↗</span></a>
+      </div>
+    </div>
+    <button class="trocar" type="button" data-trocar hidden>Não é você? Usar outro cadastro</button>
+  </div>
+</template>
+
+<script src="../assets/config.js"></script>
+<script src="../assets/comercial.js" defer></script>
+<script src="../assets/relatorio.js" defer></script>
+<script src="../assets/plataforma.js" defer data-raiz="../"></script>
 </body>
 </html>
