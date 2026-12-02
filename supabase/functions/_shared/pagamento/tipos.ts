@@ -45,9 +45,6 @@ export interface Gateway {
   criarCobranca(d: DadosCobranca): Promise<Cobranca>;
   webhookAutentico(headers: Headers): boolean;
   interpretarEvento(corpo: unknown): EventoPagamento | null;
-  /** Confere o evento direto na API do gateway (usado quando o token do webhook não bate).
-   *  Devolve o evento com ação, referência e valor tirados da API, ou null se a cobrança não existe. */
-  confirmarEvento(ev: EventoPagamento): Promise<EventoPagamento | null>;
 }
 
 export class ErroGateway extends Error {
