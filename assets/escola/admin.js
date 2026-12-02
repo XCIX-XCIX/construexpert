@@ -11,7 +11,7 @@
   var STATUS = {aguardando:"Aguardando pagamento", pago:"Pago", erro:"Erro na cobrança", cancelado:"Cancelado", estornado:"Estornado", expirado:"Expirado"};
   var ERROS = {
     sem_permissao:"Sua conta não tem acesso à área do fundador.", titulo_obrigatorio:"Preencha o título.",
-    video_nao_permitido:"Link de vídeo não aceito. Use o link de incorporação (embed) do Panda Video ou do Bunny Stream.",
+    video_nao_permitido:"Link de vídeo não aceito. Cole o link do vídeo no YouTube (ex.: https://youtu.be/...), ou o link de incorporação do Panda Video ou do Bunny Stream.",
     email_sem_cadastro:"Esse e-mail ainda não tem cadastro. Peça para a pessoa entrar uma vez em /entrar/ e tente de novo.",
     nao_pode_tirar_o_proprio_admin:"Você não pode tirar o seu próprio acesso de fundador.",
     produtos_preco_coerente:"Produto pago precisa de preço maior que zero.", produtos_slug_key:"Já existe um produto com esse endereço (slug)."
@@ -245,7 +245,7 @@
   function blocoAulas(p){
     var box = el("div", {});
     box.appendChild(el("h2", {class:"adm-sub", text:"Módulos e aulas"}));
-    box.appendChild(el("p", {class:"suave pequeno", text:"Vídeo: envie o vídeo no Panda Video (ou Bunny Stream), copie o link de incorporação (embed) e cole na aula. Material: escolha o arquivo e ele sobe protegido, só para quem tem acesso."}));
+    box.appendChild(el("p", {class:"suave pequeno", text:"Vídeo: suba no YouTube como \"Não listado\", copie o link (botão Compartilhar) e cole na aula. Material: escolha o arquivo e ele sobe protegido, só para quem tem acesso."}));
     // módulos
     var mods = el("div", {class:"adm-lista", style:"margin:14px 0"});
     p.modulos.forEach(function(m){
@@ -276,7 +276,7 @@
     d.appendChild(el("summary", {}, [el("span", {text:(a.ordem != null ? a.ordem + " · " : "") + (a.titulo || "Nova aula")}), el("span", {class:"pequeno suave", text:tipoTxt + (a.publicado === false ? " · oculta" : "") + (a.previa ? " · prévia grátis" : "")})]));
     var titulo = inp({value:a.titulo || ""}), ordem = inp({type:"number", value:a.ordem == null ? "" : a.ordem}), dur = inp({type:"number", value:a.duracao_min == null ? "" : a.duracao_min});
     var modulo = sel([["", "Sem módulo"]].concat(p.modulos.map(function(m){ return [m.id, m.titulo]; })), a.modulo_id || "");
-    var video = inp({value:a.video_embed_url || "", placeholder:"https://player-vz-…tv.pandavideo.com.br/embed/?v=…"});
+    var video = inp({value:a.video_embed_url || "", placeholder:"https://youtu.be/…"});
     var texto = el("textarea", {}); texto.value = a.texto || "";
     var aviso = inp({value:a.aviso || "", placeholder:"Ex.: vídeo em gravação, chega na semana que vem"});
     var arqPath = a.arquivo_path || "", arqNome = a.arquivo_nome || "";
@@ -295,7 +295,7 @@
     d.appendChild(el("div", {class:"adm-form"}, [
       campo("Título da aula", titulo, null, "inteiro"), campo("Módulo", modulo), campo("Ordem", ordem), campo("Duração (min)", dur),
       el("div", {class:"campo"}, [publ.el, prev.el]),
-      campo("Vídeo: link de incorporação (embed) do Panda Video ou Bunny Stream", video, "No Panda: vídeo → Incorporar → copie só o endereço que está em src=\"…\".", "inteiro"),
+      campo("Vídeo: link do YouTube", video, "No YouTube, deixe o vídeo como Não listado, toque em Compartilhar e copie o link. Também aceita link do Panda Video ou Bunny Stream.", "inteiro"),
       el("div", {class:"campo inteiro"}, [el("span", {class:"lbl", text:"Material para baixar (PDF, planilha, modelo)"}), arq, arqInfo, arqPath ? tirarArq : null]),
       campo("Texto da aula (opcional). Use \"## \" para subtítulo e \"- \" para lista", texto, null, "inteiro"),
       campo("Aviso no topo da aula (opcional)", aviso, null, "inteiro")
