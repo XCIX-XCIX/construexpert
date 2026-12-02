@@ -1,5 +1,5 @@
 import { criarHandlerWebhook } from "../asaas-webhook/handler.ts";
-import { acaoDoEvento, criarGatewayAsaas } from "../_shared/pagamento/asaas.ts";
+import { acaoConfirmada, acaoDoEvento, criarGatewayAsaas } from "../_shared/pagamento/asaas.ts";
 import { bancoFalso, igual, verdade } from "./apoio.ts";
 
 const TOKEN = "token-do-webhook-de-teste";
@@ -11,12 +11,27 @@ function evento(id: string, tipo: string, extra: Record<string, unknown> = {}) {
                status: "RECEIVED", externalReference: PEDIDO, ...extra } };
 }
 
-function montar(op: Parameters<typeof bancoFalso>[0] = {}) {
+/** API do Asaas falsa para GET /payments/{id}: situação e valores "verdadeiros" da cobrança. */
+function apiPagamentos(cobrancas: Record<string, { status: string; value: number; externalReference: string }>, fora = false) {
+  const consultas: string[] = [];
+  const fetchFn: typeof fetch = async (input) => {
+    const url = String(input);
+    consultas.push(url);
+    if (fora) return new Response("erro", { status: 503 });
+    const id = decodeURIComponent(url.split("/").pop() ?? "");
+    const c = cobrancas[id];
+    return c ? new Response(JSON.stringify({ id, ...c }), { status: 200 })
+             : new Response(JSON.stringify({ errors: [{ description: "not found" }] }), { status: 404 });
+  };
+  return { fetchFn, consultas };
+}
+
+function montar(op: Parameters<typeof bancoFalso>[0] = {}, fetchFn?: typeof fetch) {
   const b = bancoFalso(op);
   const notas: string[] = [];
   const h = criarHandlerWebhook({
     banco: b.banco,
-    gateway: criarGatewayAsaas({ apiKey: "", webhookToken: TOKEN }),
+    gateway: criarGatewayAsaas({ apiKey: "$aact_teste", webhookToken: TOKEN }, fetchFn),
     emitirNotaFiscal: async (id) => { notas.push(id); return { status: "pendente" }; },
   });
   const post = (corpo: unknown, token = TOKEN) => h(new Request("https://fn/asaas-webhook", {
@@ -30,11 +45,42 @@ Deno.test("mapa de eventos do Asaas", () => {
         ["liberar", "liberar", "revogar", "revogar", "nenhuma", "nenhuma"]);
 });
 
-Deno.test("token errado ou ausente: 401 sem tocar no banco", async () => {
-  const { b, post, h } = montar();
+Deno.test("token errado e cobrança inexistente na API: 401 sem tocar no banco", async () => {
+  const api = apiPagamentos({});
+  const { b, post, h } = montar({}, api.fetchFn);
   igual((await post(evento("evt_1", "PAYMENT_RECEIVED"), "errado")).status, 401);
   igual((await h(new Request("https://fn", { method: "POST", body: "{}" }))).status, 401);
+  igual((await h(new Request("https://fn", { method: "POST", body: "não é json" }))).status, 401);
   igual(b.rpcs.length, 0);
+  igual(api.consultas.length, 1);
+});
+
+Deno.test("token errado: vale o que a API diz (situação, referência e valor), não o corpo", async () => {
+  const api = apiPagamentos({ pay_123: { status: "RECEIVED", value: 5, externalReference: PEDIDO } });
+  const { b, post } = montar({}, api.fetchFn);
+  const forjado = evento("evt_f", "PAYMENT_RECEIVED", { value: 0.01, externalReference: "outro-pedido" });
+  const r = await post(forjado, "errado");
+  igual([r.status, (await r.json()).resultado], [200, "acesso_liberado"]);
+  const a = b.rpcs[0].args;
+  igual([a.p_acao, a.p_referencia, a.p_valor_centavos], ["liberar", PEDIDO, 500]);
+});
+
+Deno.test("token errado e cobrança ainda pendente na API: não libera", async () => {
+  const api = apiPagamentos({ pay_123: { status: "PENDING", value: 5, externalReference: PEDIDO } });
+  const { post } = montar({}, api.fetchFn);
+  igual((await (await post(evento("evt_p", "PAYMENT_RECEIVED"), "errado")).json()).resultado, "ignorado");
+});
+
+Deno.test("token errado e API fora do ar: 503 para o Asaas tentar de novo", async () => {
+  const api = apiPagamentos({}, true);
+  const { b, post } = montar({}, api.fetchFn);
+  igual((await post(evento("evt_1", "PAYMENT_RECEIVED"), "errado")).status, 503);
+  igual(b.rpcs.length, 0);
+});
+
+Deno.test("ação confirmada pela situação da cobrança", () => {
+  igual([acaoConfirmada("liberar", "CONFIRMED"), acaoConfirmada("liberar", "PENDING"), acaoConfirmada("revogar", "REFUNDED"),
+         acaoConfirmada("revogar", "RECEIVED"), acaoConfirmada("nenhuma", "RECEIVED")], ["liberar", "nenhuma", "revogar", "nenhuma", "nenhuma"]);
 });
 
 Deno.test("PAYMENT_RECEIVED libera; repetido é duplicado; nota fiscal chamada uma vez", async () => {
