@@ -21,6 +21,16 @@ const LIBERAR = new Set(["PAYMENT_CONFIRMED", "PAYMENT_RECEIVED"]);
 const REVOGAR = new Set(["PAYMENT_REFUNDED", "PAYMENT_CHARGEBACK_REQUESTED"]);
 // PAYMENT_PARTIALLY_REFUNDED, PAYMENT_CHARGEBACK_DISPUTE etc. ficam registrados e são decididos à mão.
 
+// Situações da cobrança (GET /payments/{id}) que confirmam a ação pedida pelo evento.
+const PAGO = new Set(["RECEIVED", "CONFIRMED", "RECEIVED_IN_CASH"]);
+const DESFEITO = new Set(["REFUNDED", "CHARGEBACK_REQUESTED", "CHARGEBACK_DISPUTE", "AWAITING_CHARGEBACK_REVERSAL"]);
+
+export function acaoConfirmada(acaoDoAviso: Acao, situacao: string): Acao {
+  if (acaoDoAviso === "liberar" && PAGO.has(situacao)) return "liberar";
+  if (acaoDoAviso === "revogar" && DESFEITO.has(situacao)) return "revogar";
+  return "nenhuma";
+}
+
 export function acaoDoEvento(evento: string): Acao {
   if (LIBERAR.has(evento)) return "liberar";
   if (REVOGAR.has(evento)) return "revogar";
@@ -105,6 +115,23 @@ export function criarGatewayAsaas(cfg: ConfigAsaas, fetchFn: typeof fetch = fetc
     webhookAutentico(headers: Headers): boolean {
       const recebido = headers.get("asaas-access-token") ?? "";
       return !!cfg.webhookToken && iguaisTempoConstante(recebido, cfg.webhookToken);
+    },
+
+    async confirmarEvento(ev: EventoPagamento): Promise<EventoPagamento | null> {
+      if (!ev.cobrancaRef) return null;
+      let p: { id: string; status?: string; externalReference?: string | null; value?: number };
+      try {
+        p = await chamar("GET", `/payments/${encodeURIComponent(ev.cobrancaRef)}`);
+      } catch (e) {
+        if (e instanceof ErroGateway && e.status === 404) return null;
+        throw e;
+      }
+      return {
+        ...ev,
+        acao: acaoConfirmada(ev.acao, String(p.status ?? "")),
+        referencia: p.externalReference ?? null,
+        valorCentavos: typeof p.value === "number" ? Math.round(p.value * 100) : null,
+      };
     },
 
     interpretarEvento(corpo: unknown): EventoPagamento | null {
