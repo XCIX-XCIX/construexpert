@@ -71,7 +71,8 @@
       ]),
       el("label", {class:"check"}, [ce, el("span", {}, [el("b", {text:"Quero receber conteúdos do ConstruExpert"}), " (aviso de aulas novas e do Relatório de Mercado)."])]),
       el("label", {class:"check"}, [cp, el("span", {}, [el("b", {text:"Aceito ser contatado por marcas parceiras"}), " das trilhas em que eu me inscrever. Sem isso, as marcas veem só números gerais, sem o seu nome."])]),
-      erro, bt
+      erro, bt,
+      el("p", {class:"pequeno suave", style:"margin-top:10px"}, ["Ao continuar, você concorda com os ", el("a", {href:"../termos/", target:"_blank", rel:"noopener", text:"Termos de uso"}), " e a ", el("a", {href:"../privacidade/", target:"_blank", rel:"noopener", text:"Política de Privacidade"}), "."])
     ]);
     f.addEventListener("submit", function(ev){
       ev.preventDefault();

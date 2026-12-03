@@ -52,6 +52,8 @@
       ])
     ]));
     form.appendChild(parcelas);
+    var aceite = el("input", {type:"checkbox", name:"aceite", required:true});
+    form.appendChild(el("label", {class:"check aceite-termos"}, [aceite, el("span", {}, ["Li e aceito os ", el("a", {href:"../termos/", target:"_blank", rel:"noopener", text:"Termos de uso e compra"}), " e a ", el("a", {href:"../privacidade/", target:"_blank", rel:"noopener", text:"Política de Privacidade"}), ". Você tem 7 dias para desistir e receber o dinheiro de volta."])]));
     form.appendChild(erro);
     var bt = el("button", {class:"btn btn-laranja btn-grande btn-bloco", type:"submit", text:"Gerar Pix"});
     form.appendChild(bt);
@@ -66,6 +68,8 @@
       var nome = form.nome.value.trim(), doc = form.doc.value.replace(/\D/g, "");
       if(!nome){ erro.textContent = "Preencha o nome."; form.nome.focus(); return; }
       if(doc.length !== 11 && doc.length !== 14){ erro.textContent = "Confira o CPF ou CNPJ."; form.doc.focus(); return; }
+      if(!aceite.checked){ erro.textContent = "Para continuar, marque que leu e aceita os Termos."; aceite.focus(); return; }
+      CE.track("aceite_termos", {produto:slug});
       bt.disabled = true; bt.textContent = "Gerando…";
       var forma = form.forma.value;
       var janela = forma === "CREDIT_CARD" ? window.open("", "_blank") : null;   // abre já no clique (evita bloqueio de pop-up)

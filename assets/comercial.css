@@ -195,3 +195,8 @@ h3{font-family:var(--titulo);font-weight:700;letter-spacing:-.015em;line-height:
   .top-in .btn-sm{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* Linha legal do rodapé (empresa, CNPJ, Termos, Privacidade) */
+.rodape-legal{display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;margin-top:12px;font-size:.78rem;color:var(--texto-fraco);line-height:1.5}
+.rodape-legal a{color:inherit}
+.rodape-legal a:hover{color:var(--texto)}

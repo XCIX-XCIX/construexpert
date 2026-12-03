@@ -10,7 +10,11 @@ Páginas:
 - `supabase/`: migrations (leads, plataforma, Storage), `seed.sql` (dados de exemplo), funções `checkout` e `asaas-webhook` (Deno) com o gateway isolado em `functions/_shared/pagamento/`.
 - `docs/SITE-COMERCIAL.md` (relatório e leads) e `docs/PLATAFORMA.md` (escola, pagamentos, patrocinadores).
 
-Escola e cadastro: tudo pela escola própria (Supabase). O cadastro antigo na Eduzz (`https://chk.eduzz.com/89AXY5GE0D`) ainda aparece na home e nas páginas escuras.
+Escola e cadastro: tudo pela escola própria (Supabase); o site não tem mais links da Eduzz.
+
+Páginas legais: `termos/` e `privacidade/` (textos-fonte em `scripts/legal/`, gerar com `python3 scripts/legal/gerar.py`). Dados da empresa (razão social, CNPJ, endereço) num lugar só: `assets/empresa.js`.
+
+Hospedagem: Cloudflare Pages com `python3 scripts/montar_site.py` (pasta `_site/`). Passo a passo em `docs/HOSPEDAGEM.md`. Revisão do site: `python3 supabase/tests/site_teste.py`.
 
 ## Termômetro
 

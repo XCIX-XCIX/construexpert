@@ -250,3 +250,17 @@ a.extra-card:hover{border-color:#cfcac0}
   .cert{border-width:1px}
   body{font-size:12pt}
 }
+
+/* Páginas legais: Termos e Privacidade */
+.legal{max-width:42em;line-height:1.65}
+.legal h1{font-size:clamp(1.8rem,4vw,2.4rem);margin:4px 0 14px}
+.legal h2{font-size:1.2rem;margin:34px 0 10px}
+.legal h3{font-size:1rem;margin:20px 0 6px}
+.legal p{margin:0 0 12px}
+.legal ul{margin:0 0 14px;padding-left:22px}
+.legal li{margin:6px 0}
+.legal-sobre{font-size:.82rem;color:var(--texto-fraco);text-transform:uppercase;letter-spacing:.06em}
+.legal-lead{font-size:1.06rem;color:var(--texto-suave)}
+.legal-ver{margin-top:36px;padding-top:18px;border-top:1px solid var(--linha);font-weight:600}
+.aceite-termos{font-size:.88rem}
+.aceite-termos a{font-weight:600}
