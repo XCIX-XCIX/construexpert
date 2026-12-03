@@ -19,6 +19,52 @@
     ]), acao]);
   }
 
+  /* Pontos, indique e ganhe e diagnóstico (recursos novos: se o banco ainda não tiver, a área funciona sem eles). */
+  function extras(p){
+    var alvo = document.getElementById("extras-aluno");
+    var pend = null; try{ pend = JSON.parse(localStorage.getItem("ce-diagnostico") || "null"); }catch(e){}
+    var salvar = pend ? CE.rpc("salvar_diagnostico", {p_respostas:pend}).then(function(){ try{ localStorage.removeItem("ce-diagnostico"); }catch(e){} CE.track("diagnostico_salvo", {depois_do_login:true}); }).catch(function(){}) : Promise.resolve();
+    salvar.then(function(){
+      return Promise.all([
+        CE.rpc("ranking", {p_escopo:"geral", p_periodo:"mes"}).catch(function(){ return null; }),
+        CE.rpc("minhas_indicacoes").catch(function(){ return null; }),
+        CE.rpc("meu_diagnostico").catch(function(){ return undefined; })
+      ]);
+    }).then(function(r){
+      var rk = r[0], ind = r[1], dg = r[2];
+      if(rk && rk.eu){
+        alvo.appendChild(el("a", {class:"extra-card", href:"../ranking/"}, [
+          el("span", {class:"rotulo", text:"Seus pontos neste mês"}),
+          el("b", {class:"extra-num", text:String(rk.eu.pontos || 0)}),
+          el("span", {class:"suave", text: rk.eu.posicao ? rk.eu.posicao + "º lugar entre " + rk.eu.participantes + " alunos · ver o ranking" : "Responda os testes das aulas para entrar no ranking"})]));
+      }
+      if(ind && ind.ativo && ind.codigo){
+        var link = new URL(CE.raiz + "escola/?ref=" + ind.codigo, location.href).href;
+        var copiar = el("button", {class:"btn btn-contorno btn-sm", type:"button", text:"Copiar link"});
+        copiar.addEventListener("click", function(){
+          (navigator.clipboard ? navigator.clipboard.writeText(link) : Promise.reject()).then(function(){ copiar.textContent = "Copiado"; CE.track("indicacao_copiada", {}); setTimeout(function(){ copiar.textContent = "Copiar link"; }, 2000); }, function(){ prompt("Copie o link:", link); });
+        });
+        var wpp = el("a", {class:"btn btn-preto btn-sm", target:"_blank", rel:"noopener", href:"https://wa.me/?text=" + encodeURIComponent("Estou estudando na Escola ConstruExpert, cursos grátis para quem trabalha com obra. Entra pelo meu link: " + link), text:"Mandar no WhatsApp"});
+        wpp.addEventListener("click", function(){ CE.track("indicacao_whatsapp", {}); });
+        var pct = Math.min(100, Math.round(100 * (ind.valendo || 0) / Math.max(1, ind.meta)));
+        alvo.appendChild(el("div", {class:"extra-card"}, [
+          el("span", {class:"rotulo", text:"Indique e ganhe"}),
+          el("p", {style:"margin:6px 0 10px", text: ind.premio_texto || ("Indique " + ind.meta + " colegas.")}),
+          el("div", {class:"barra", role:"progressbar", "aria-valuemin":"0", "aria-valuemax":String(ind.meta), "aria-valuenow":String(ind.valendo || 0), "aria-label":"Indicações que já valem"}, [el("i", {style:"width:" + pct + "%"})]),
+          el("p", {class:"pequeno suave", style:"margin-top:6px", text:(ind.valendo || 0) + " de " + ind.meta + " já valem · " + (ind.convidados || 0) + " cadastrados pelo seu link. Vale quando o colega conclui a primeira aula."}),
+          (ind.premios && ind.premios.length) ? el("p", {class:"pequeno", style:"margin-top:6px"}, [el("b", {text:"Prêmio liberado: "}), ind.premios.map(function(x){ return x.produto; }).join(", "), "."]) : null,
+          el("div", {style:"display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"}, [wpp, copiar]),
+          el("p", {class:"pequeno suave", style:"margin-top:8px;word-break:break-all", text:link})]));
+      }
+      if(dg === null){
+        alvo.appendChild(el("a", {class:"extra-card extra-destaque", href:"../diagnostico/"}, [
+          el("span", {class:"rotulo", text:"1 minuto"}),
+          el("b", {style:"font-family:var(--titulo);font-size:1.25rem;display:block;margin:6px 0", text:"Descubra por onde começar"}),
+          el("span", {text:"Responda 5 perguntas e a escola monta o seu caminho."})]));
+      }
+    });
+  }
+
   CE.sessao().then(function(s){
     if(!s){ CE.irParaLogin(location.pathname); return; }
     return CE.rpc("minha_area").then(function(d){
@@ -40,6 +86,8 @@
       if(!cursos.length) sec.appendChild(el("div", {class:"vazio"}, ["Você ainda não começou nada. ", el("a", {class:"link", href:"../escola/", text:"Ver o catálogo da escola"})]));
       else sec.appendChild(el("div", {class:"cursos"}, cursos.map(linhaCurso)));
       raiz.appendChild(sec);
+      raiz.appendChild(el("div", {id:"extras-aluno", class:"extras-aluno"}));
+      extras(p);
       var certs = d.certificados || [];
       var sc = el("section", {style:"margin-top:44px"}, [el("h2", {class:"t-disp", style:"font-size:1.6rem;margin-bottom:16px", text:"Certificados"})]);
       if(!certs.length) sc.appendChild(el("p", {class:"suave", text:"Conclua todas as aulas de um minicurso, curso ou trilha e o certificado aparece aqui."}));

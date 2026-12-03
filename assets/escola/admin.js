@@ -7,14 +7,21 @@
   var C = window.CE_CONFIG || {}, URL_SB = (C.SUPABASE_URL || "").replace(/\/+$/, ""), CHAVE = C.SUPABASE_ANON_KEY || "";
   if(!CE.configurado()){ CE.avisoNaoConfigurado(raiz); return; }
 
-  var ABAS = [["resumo","Resumo"],["alunos","Alunos"],["vendas","Vendas"],["relatorio","Cadastros do Relatório"],["cursos","Cursos e materiais"],["equipe","Acessos e equipe"]];
+  var ABAS = [["resumo","Resumo"],["alunos","Alunos"],["vendas","Vendas"],["relatorio","Cadastros do Relatório"],["cursos","Cursos e materiais"],["equipe","Acessos e equipe"],["escola","Proteção e indicação"]];
+  var FUNCOES = (C.FUNCOES_URL || (URL_SB ? URL_SB + "/functions/v1" : "")).replace(/\/+$/, "");
+  var OBJETIVOS = [["cobrar-melhor","Cobrar melhor"],["mais-clientes","Conseguir mais clientes"],["seguranca","Segurança"],["ler-projeto","Ler planta e projeto"],["gestao-obra","Organizar a obra"],["tecnica","Técnica de execução"]];
+  var VOZES = [["a","Ana"],["b","Bruno"],["c","Carla"]];
   var STATUS = {aguardando:"Aguardando pagamento", pago:"Pago", erro:"Erro na cobrança", cancelado:"Cancelado", estornado:"Estornado", expirado:"Expirado"};
   var ERROS = {
     sem_permissao:"Sua conta não tem acesso à área do fundador.", titulo_obrigatorio:"Preencha o título.",
     video_nao_permitido:"Link de vídeo não aceito. Cole o link do vídeo no YouTube (ex.: https://youtu.be/...), ou o link de incorporação do Panda Video ou do Bunny Stream.",
     email_sem_cadastro:"Esse e-mail ainda não tem cadastro. Peça para a pessoa entrar uma vez em /entrar/ e tente de novo.",
     nao_pode_tirar_o_proprio_admin:"Você não pode tirar o seu próprio acesso de fundador.",
-    produtos_preco_coerente:"Produto pago precisa de preço maior que zero.", produtos_slug_key:"Já existe um produto com esse endereço (slug)."
+    produtos_preco_coerente:"Produto pago precisa de preço maior que zero.", produtos_slug_key:"Já existe um produto com esse endereço (slug).",
+    caminho_invalido:"Arquivo de áudio inválido (use MP3, M4A ou OGG).", audios_invalidos:"No máximo 3 vozes por aula.",
+    produto_invalido:"Produto do prêmio não encontrado.", quiz_correta_dentro:"Marque qual alternativa é a certa.",
+    sem_chave_voz:"O gerador de voz ainda não foi ligado: falta a chave do serviço de voz no Supabase (veja a aba Proteção e indicação).",
+    aula_sem_texto:"Esta aula não tem texto para virar áudio. Escreva o texto (ou o roteiro) da aula e salve antes."
   };
   var painel, abaAtual = "resumo", dados = {};
 
@@ -82,7 +89,7 @@
   }
   function abrir(){
     painel.innerHTML = ""; painel.appendChild(el("p", {class:"carregando", text:"Carregando…"}));
-    ({resumo:resumo, alunos:alunos, vendas:vendas, relatorio:relatorio, cursos:cursos, equipe:equipe})[abaAtual]()
+    ({resumo:resumo, alunos:alunos, vendas:vendas, relatorio:relatorio, cursos:cursos, equipe:equipe, escola:escola})[abaAtual]()
       .catch(function(e){ painel.innerHTML = ""; CE.aviso(painel, msgErro(e), "erro"); console.warn(e); });
   }
 
@@ -95,7 +102,10 @@
         n(r.cadastros_relatorio, "cadastros do Relatório"), n(r.cadastros_relatorio_7d, "do Relatório em 7 dias"),
         n(r.vendas_pagas, "vendas pagas"), n(CE.reais2(r.receita_centavos), "receita"),
         n(r.aulas_concluidas, "aulas concluídas"), n(r.certificados, "certificados emitidos")
-      ]));
+      ].concat(r.quiz_respondidos == null ? [] : [
+        n(r.quiz_respondidos, "testes respondidos"), n(r.quiz_acerto_pct == null ? "–" : r.quiz_acerto_pct + "%", "de acerto na 1ª tentativa"),
+        n(r.diagnosticos, "diagnósticos feitos"), n(r.indicacoes_valendo + " de " + r.indicacoes, "indicações que já valem")
+      ])));
       painel.appendChild(el("p", {class:"pequeno suave", style:"margin-top:14px", text:"Números ao vivo do banco. As vendas também aparecem no painel do Asaas."}));
     });
   }
@@ -193,6 +203,7 @@
     f.slug.addEventListener("input", function(){ slugTocado = true; });
     f.titulo.addEventListener("input", function(){ if(!slugTocado) f.slug.value = slugify(f.titulo.value); });
     var profs = dados.profissoes.map(function(x){ return {id:x.id, c:chk(x.nome, (p.profissoes || []).indexOf(x.id) >= 0)}; });
+    var objs = OBJETIVOS.map(function(x){ return {id:x[0], c:chk(x[1], (p.objetivos || []).indexOf(x[0]) >= 0)}; });
 
     var capaUrl = p.capa_url || "", capaImg = el("img", {class:"adm-capa", alt:"Capa", src:capaUrl || null, style:capaUrl ? null : "display:none"});
     var capaFile = el("input", {type:"file", accept:"image/jpeg,image/png,image/webp"});
@@ -216,6 +227,7 @@
       el("div", {class:"campo inteiro"}, [gratis.el]),
       campo("Preço à vista no Pix (R$)", f.preco), campo("Parcelas máximas no cartão", f.parcelas),
       el("div", {class:"campo inteiro"}, [el("span", {class:"lbl", text:"Profissões (onde aparece no catálogo)"}), el("div", {class:"adm-checks"}, profs.map(function(x){ return x.c.el; }))]),
+      el("div", {class:"campo inteiro"}, [el("span", {class:"lbl", text:"Objetivos que atende (o diagnóstico usa para recomendar)"}), el("div", {class:"adm-checks"}, objs.map(function(x){ return x.c.el; }))]),
       el("div", {class:"campo"}, [cert.el]), campo("Carga horária (horas)", f.carga),
       campo("Marca parceira (trilha patrocinada)", f.patrocinador), campo("Ordem no catálogo (menor aparece antes)", f.ordem),
       campo("Link externo (opcional)", f.link, "Se preencher, o card leva para esse endereço em vez da página do curso.", "inteiro"),
@@ -232,7 +244,8 @@
         id:p.id || null, titulo:f.titulo.value, slug:slugify(f.slug.value || f.titulo.value), tipo:f.tipo.value, subtitulo:f.subtitulo.value, descricao:f.descricao.value,
         capa_url:capaUrl, link_externo:f.link.value, gratuito:gratis.input.checked, preco_centavos:centavos(f.preco.value), parcelas_max:parseInt(f.parcelas.value, 10) || 1,
         patrocinador_id:f.patrocinador.value || null, emite_certificado:cert.input.checked, carga_horaria_horas:f.carga.value, oferta:o,
-        publicado:publ.input.checked, ordem:parseInt(f.ordem.value, 10) || 0, profissoes:profs.filter(function(x){ return x.c.input.checked; }).map(function(x){ return x.id; })
+        publicado:publ.input.checked, ordem:parseInt(f.ordem.value, 10) || 0, profissoes:profs.filter(function(x){ return x.c.input.checked; }).map(function(x){ return x.id; }),
+        objetivos:objs.filter(function(x){ return x.c.input.checked; }).map(function(x){ return x.id; })
       }}).then(function(id){
         return CE.rpc("admin_produtos").then(function(d){ dados = d; var np = d.produtos.filter(function(x){ return x.id === id; })[0]; editarProduto(np); avisar(painel, "Produto salvo.", "ok"); });
       }).catch(function(e){ salvar.disabled = false; avisar(painel, msgErro(e), "erro"); });
@@ -273,7 +286,7 @@
   function formAula(p, a, aberto){
     var d = el("details", {class:"adm-aula"}); if(aberto) d.open = true;
     var tipoTxt = a.video_embed_url ? "vídeo" : a.arquivo_path ? "material" : a.texto ? "texto" : "vazia";
-    d.appendChild(el("summary", {}, [el("span", {text:(a.ordem != null ? a.ordem + " · " : "") + (a.titulo || "Nova aula")}), el("span", {class:"pequeno suave", text:tipoTxt + (a.publicado === false ? " · oculta" : "") + (a.previa ? " · prévia grátis" : "")})]));
+    d.appendChild(el("summary", {}, [el("span", {text:(a.ordem != null ? a.ordem + " · " : "") + (a.titulo || "Nova aula")}), el("span", {class:"pequeno suave", text:tipoTxt + (a.publicado === false ? " · oculta" : "") + (a.previa ? " · prévia grátis" : "") + (a.quiz ? " · teste com " + a.quiz : "") + (a.audios && a.audios.length ? " · áudio" : "")})]));
     var titulo = inp({value:a.titulo || ""}), ordem = inp({type:"number", value:a.ordem == null ? "" : a.ordem}), dur = inp({type:"number", value:a.duracao_min == null ? "" : a.duracao_min});
     var modulo = sel([["", "Sem módulo"]].concat(p.modulos.map(function(m){ return [m.id, m.titulo]; })), a.modulo_id || "");
     var video = inp({value:a.video_embed_url || "", placeholder:"https://youtu.be/…"});
@@ -314,7 +327,102 @@
       acoes.appendChild(botao("Excluir aula", "btn-contorno", function(){ if(confirm("Excluir a aula \"" + a.titulo + "\"? O progresso dos alunos nela também sai.")) CE.rpc("admin_excluir_aula", {p_id:a.id}).then(recarregar(p.id, "Aula excluída.")).catch(function(e){ avisar(painel, msgErro(e), "erro"); }); }));
     }
     d.appendChild(acoes);
+    if(a.id){ d.appendChild(blocoAudio(p, a)); d.appendChild(blocoQuiz(p, a)); }
     return d;
+  }
+
+  /* ---------- áudio da aula (até 3 vozes) ---------- */
+  function blocoAudio(p, a){
+    var box = el("div", {class:"adm-sub-bloco"});
+    var lista = (a.audios || []).slice();
+    box.appendChild(el("h4", {text:"Áudio da aula"}));
+    box.appendChild(el("p", {class:"pequeno suave", text:"O aluno escolhe a voz e ouve no carro ou na obra. Gere a partir do texto da aula ou envie um MP3 gravado."}));
+    var ul = el("ul", {class:"adm-mini-lista"});
+    function desenhar(){
+      ul.innerHTML = "";
+      if(!lista.length) ul.appendChild(el("li", {class:"suave", text:"Nenhum áudio ainda."}));
+      lista.forEach(function(v, i){
+        ul.appendChild(el("li", {}, [el("b", {text:v.nome || v.voz}), " · " + v.path + (v.duracao_s ? " · " + Math.round(v.duracao_s / 60) + " min" : "") + " ",
+          botao("Tirar", "btn-contorno", function(){ lista.splice(i, 1); gravar("Áudio retirado."); })]));
+      });
+    }
+    function gravar(msg){
+      return CE.rpc("admin_salvar_audios", {p_aula:a.id, p_audios:lista}).then(function(){ a.audios = lista.slice(); desenhar(); avisar(painel, msg, "ok"); })
+        .catch(function(e){ avisar(painel, msgErro(e), "erro"); });
+    }
+    desenhar(); box.appendChild(ul);
+    var gerar = botao("Gerar as 3 vozes a partir do texto", "btn-preto", function(){
+      gerar.disabled = true; gerar.textContent = "Gerando (pode levar 1 minuto)…";
+      CE.sessao().then(function(s){
+        return fetch(FUNCOES + "/gerar-audio", {method:"POST", headers:{"Content-Type":"application/json", apikey:CHAVE, Authorization:"Bearer " + s.access_token}, body:JSON.stringify({aula_id:a.id})});
+      }).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if(!r.ok) throw Object.assign(new Error(j.erro || ("HTTP " + r.status)), {codigo:j.erro}); return j; }); })
+        .then(function(j){ lista = j.audios || []; a.audios = lista.slice(); desenhar(); avisar(painel, "Áudio gerado em " + lista.length + " vozes.", "ok"); })
+        .catch(function(e){ avisar(painel, msgErro(e), "erro"); })
+        .then(function(){ gerar.disabled = false; gerar.textContent = "Gerar as 3 vozes a partir do texto"; });
+    });
+    var voz = sel(VOZES.map(function(v){ return [v[0], "Voz " + v[1]]; })), arq = el("input", {type:"file", accept:"audio/mpeg,audio/mp4,audio/ogg,.mp3,.m4a,.ogg"});
+    var enviar = botao("Enviar MP3", "btn-contorno", function(){
+      var f = arq.files[0]; if(!f){ avisar(painel, "Escolha o arquivo de áudio.", "erro"); return; }
+      if(f.size > 50 * 1024 * 1024){ avisar(painel, "Áudio acima de 50 MB.", "erro"); return; }
+      var ext = (f.name.split(".").pop() || "mp3").toLowerCase().replace(/[^a-z0-9]/g, "");
+      if(["mp3","m4a","ogg"].indexOf(ext) < 0){ avisar(painel, "Use MP3, M4A ou OGG.", "erro"); return; }
+      enviar.disabled = true;
+      enviarArquivo("conteudo", "audios/" + a.id + "/" + voz.value + "-" + Date.now() + "." + ext, f).then(function(caminho){
+        var nome = VOZES.filter(function(v){ return v[0] === voz.value; })[0][1];
+        lista = lista.filter(function(x){ return x.voz !== voz.value; }).concat([{voz:voz.value, nome:nome, path:caminho}]);
+        lista.sort(function(x, y){ return x.voz < y.voz ? -1 : 1; });
+        return gravar("Áudio enviado.");
+      }).catch(function(e){ avisar(painel, msgErro(e), "erro"); }).then(function(){ enviar.disabled = false; });
+    });
+    box.appendChild(el("div", {class:"adm-acoes", style:"margin-top:8px;flex-wrap:wrap"}, [gerar, voz, arq, enviar]));
+    return box;
+  }
+
+  /* ---------- teste (quiz) da aula ---------- */
+  function blocoQuiz(p, a){
+    var box = el("div", {class:"adm-sub-bloco"});
+    box.appendChild(el("h4", {text:"Teste da aula"}));
+    box.appendChild(el("p", {class:"pequeno suave", text:"3 a 5 perguntas de múltipla escolha. Cada acerto na primeira tentativa vale 10 pontos no ranking. A resposta certa nunca vai para o navegador do aluno."}));
+    var area = el("div", {});
+    var abrir = botao("Abrir o teste (" + (a.quiz || 0) + " pergunta" + (a.quiz === 1 ? "" : "s") + ")", "btn-contorno", function(){ abrir.remove(); carregar(); });
+    box.appendChild(abrir); box.appendChild(area);
+    function carregar(){
+      area.innerHTML = ""; area.appendChild(el("p", {class:"carregando", text:"Carregando…"}));
+      CE.rpc("admin_quiz", {p_aula:a.id}).then(function(qs){
+        area.innerHTML = "";
+        qs.forEach(function(q, i){ area.appendChild(formPergunta(q, i)); });
+        area.appendChild(botao("+ Nova pergunta", "btn-preto", function(){ this.remove(); area.appendChild(formPergunta({ordem:(qs.length + 1) * 10, opcoes:["", "", ""], correta:0, publicado:true}, qs.length)); }));
+      }).catch(function(e){ area.innerHTML = ""; avisar(painel, msgErro(e), "erro"); });
+    }
+    function formPergunta(q, i){
+      var en = el("textarea", {rows:"2"}); en.value = q.enunciado || "";
+      var ops = el("textarea", {rows:"4", placeholder:"Uma alternativa por linha (2 a 5)"}); ops.value = (q.opcoes || []).join("\n");
+      var cer = el("select", {});
+      function opcoesCerta(){
+        var ls = linhas(ops.value), v = cer.value === "" ? String(q.correta || 0) : cer.value; cer.innerHTML = "";
+        ls.forEach(function(t, j){ var o = el("option", {value:String(j), text:(j + 1) + ". " + t.slice(0, 60)}); if(String(j) === v) o.selected = true; cer.appendChild(o); });
+      }
+      ops.addEventListener("input", opcoesCerta); opcoesCerta();
+      var exp = el("textarea", {rows:"2", placeholder:"Por que essa é a certa (aparece depois que o aluno responde)"}); exp.value = q.explicacao || "";
+      var ord = inp({type:"number", value:q.ordem == null ? (i + 1) * 10 : q.ordem});
+      var pub = chk("Publicada", q.publicado !== false);
+      var salvar = botao("Salvar pergunta", "btn-preto", function(){
+        var ls = linhas(ops.value);
+        if(en.value.trim().length < 5){ avisar(painel, "Escreva a pergunta.", "erro"); return; }
+        if(ls.length < 2 || ls.length > 5){ avisar(painel, "Use de 2 a 5 alternativas, uma por linha.", "erro"); return; }
+        salvar.disabled = true;
+        CE.rpc("admin_salvar_pergunta", {p:{id:q.id || null, aula_id:a.id, ordem:parseInt(ord.value, 10) || 0, enunciado:en.value, opcoes:ls, correta:parseInt(cer.value, 10) || 0, explicacao:exp.value, publicado:pub.input.checked}})
+          .then(function(){ avisar(painel, "Pergunta salva.", "ok"); carregar(); })
+          .catch(function(e){ salvar.disabled = false; avisar(painel, msgErro(e), "erro"); });
+      });
+      var acoes = el("div", {class:"adm-acoes"}, [salvar]);
+      if(q.id) acoes.appendChild(botao("Excluir", "btn-contorno", function(){ if(confirm("Excluir esta pergunta?")) CE.rpc("admin_excluir_pergunta", {p_id:q.id}).then(function(){ avisar(painel, "Pergunta excluída.", "ok"); carregar(); }).catch(function(e){ avisar(painel, msgErro(e), "erro"); }); }));
+      return el("div", {class:"adm-item", style:"display:block"}, [
+        el("p", {class:"pequeno suave", text:"Pergunta " + (i + 1) + (q.respostas ? " · respondida " + q.respostas + " vez(es)" : "")}),
+        el("div", {class:"adm-form"}, [campo("Pergunta", en, null, "inteiro"), campo("Alternativas", ops, null, "inteiro"), campo("Alternativa certa", cer), campo("Ordem", ord),
+          campo("Explicação", exp, null, "inteiro"), el("div", {class:"campo"}, [pub.el])]), acoes]);
+    }
+    return box;
   }
 
   function recarregar(id, msg){
@@ -345,6 +453,56 @@
       painel.appendChild(el("div", {class:"form-box", style:"margin-top:18px"}, [el("h3", {text:"Equipe e marcas parceiras"}),
         el("p", {text:"Dê acesso a esta área para alguém da equipe, ou ligue a pessoa de uma marca ao painel da trilha dela."}),
         el("div", {class:"adm-form", style:"margin-top:14px"}, [campo("E-mail", email2), campo("Papel", papel), campo("Marca (se for parceira)", marca)]), b2]));
+    });
+  }
+
+  /* ---------- proteção e indicação ---------- */
+  function escola(){
+    return Promise.all([CE.rpc("admin_config"), CE.rpc("admin_produtos")]).then(function(r){
+      var cfg = r[0], d = r[1]; dados = d; painel.innerHTML = "";
+      var pr = cfg.protecao || {}, ind = cfg.indicacao || {};
+      // Proteção
+      var lim = inp({type:"number", min:"1", max:"10", value:pr.limite_aparelhos || 2});
+      var marca = sel([["protegidos","Só nos vídeos protegidos (Bunny)"],["todos","Em todos os vídeos"],["nenhum","Não mostrar"]], pr.marca_dagua || "protegidos");
+      var b1 = botao("Salvar proteção", "btn-preto", function(){
+        CE.rpc("admin_salvar_config", {p_chave:"protecao", p_valor:{limite_aparelhos:parseInt(lim.value, 10) || 2, marca_dagua:marca.value}})
+          .then(function(){ avisar(painel, "Proteção salva.", "ok"); }).catch(function(e){ avisar(painel, msgErro(e), "erro"); });
+      });
+      painel.appendChild(el("div", {class:"form-box"}, [el("h3", {text:"Vídeo protegido"}),
+        el("p", {text:"Para cursos pagos: o vídeo fica no Bunny Stream, o link expira em 5 minutos, o e-mail do aluno aparece por cima e cada conta abre em poucos aparelhos. Os vídeos do YouTube seguem como estão."}),
+        el("p", {class:"pequeno", style:"margin-top:8px"}, [el("b", {text:"Assinatura do Bunny: "}), cfg.bunny_assinatura ? "ligada." : "ainda não ligada. No Bunny, em Stream > sua biblioteca > Security, ative Embed view token authentication e copie a chave. No Supabase, em Project Settings > Vault, crie um segredo com o nome bunny_token_key e cole a chave."]),
+        el("div", {class:"adm-form", style:"margin-top:14px"}, [campo("Aparelhos por conta", lim, "Recomendado: 2."), campo("Marca d'água com o e-mail do aluno", marca)]), b1]));
+      // Aparelhos de um aluno
+      var em = inp({type:"email", placeholder:"email@exemplo.com"}), saida = el("div", {});
+      var ver = botao("Ver aparelhos", "btn-contorno", function(){
+        CE.rpc("admin_aparelhos", {p_email:em.value}).then(function(x){
+          if(!x.ok) throw Object.assign(new Error(x.erro), {codigo:x.erro});
+          saida.innerHTML = "";
+          saida.appendChild(x.aparelhos.length ? tabela(["Aparelho","Primeiro uso","Último uso"], x.aparelhos.map(function(a){ return [a.descricao || "–", dataCurta(a.criado_em), dataCurta(a.ultimo_uso)]; })) : el("p", {class:"suave", text:"Nenhum aparelho registrado."}));
+        }).catch(function(e){ avisar(painel, msgErro(e), "erro"); });
+      });
+      var liberar = botao("Liberar todos os aparelhos", "btn-preto", function(){
+        if(!confirm("Liberar os aparelhos de " + em.value + "? No próximo acesso, os aparelhos usados entram de novo na conta.")) return;
+        CE.rpc("admin_liberar_aparelhos", {p_email:em.value}).then(function(x){
+          if(!x.ok) throw Object.assign(new Error(x.erro), {codigo:x.erro}); saida.innerHTML = ""; avisar(painel, x.removidos + " aparelho(s) liberado(s).", "ok");
+        }).catch(function(e){ avisar(painel, msgErro(e), "erro"); });
+      });
+      painel.appendChild(el("div", {class:"form-box", style:"margin-top:18px"}, [el("h3", {text:"Aparelhos de um aluno"}),
+        el("p", {text:"Quando o aluno trocar de celular e pedir no WhatsApp, libere aqui."}),
+        el("div", {class:"adm-form", style:"margin-top:14px"}, [campo("E-mail do aluno", em, null, "inteiro")]), el("div", {class:"adm-acoes"}, [ver, liberar]), saida]));
+      // Indicação
+      var ativo = chk("Indique e ganhe ligado", ind.ativo !== false);
+      var meta = inp({type:"number", min:"1", max:"50", value:ind.meta || 3}), aulas = inp({type:"number", min:"1", max:"20", value:ind.aulas_para_valer || 1});
+      var premio = sel([["", "Sem prêmio automático (só o texto)"]].concat(d.produtos.filter(function(x){ return !/^teste-/.test(x.slug); }).map(function(x){ return [x.id, x.titulo + (x.publicado ? "" : " (não publicado)")]; })), ind.premio_produto_id || "");
+      var texto = el("textarea", {rows:"2"}); texto.value = ind.premio_texto || "";
+      var b2 = botao("Salvar indicação", "btn-preto", function(){
+        CE.rpc("admin_salvar_config", {p_chave:"indicacao", p_valor:{ativo:ativo.input.checked, meta:parseInt(meta.value, 10) || 3, aulas_para_valer:parseInt(aulas.value, 10) || 1, premio_produto_id:premio.value, premio_texto:texto.value}})
+          .then(function(){ avisar(painel, "Indicação salva.", "ok"); }).catch(function(e){ avisar(painel, msgErro(e), "erro"); });
+      });
+      painel.appendChild(el("div", {class:"form-box", style:"margin-top:18px"}, [el("h3", {text:"Indique e ganhe"}),
+        el("p", {text:"Cada aluno tem um link próprio. A indicação vale quando o colega conclui as aulas abaixo; ao bater a meta, o prêmio é liberado sozinho na conta de quem indicou."}),
+        el("div", {class:"adm-form", style:"margin-top:14px"}, [el("div", {class:"campo inteiro"}, [ativo.el]), campo("Meta (colegas)", meta), campo("Aulas para a indicação valer", aulas),
+          campo("Prêmio", premio, "Ex.: o Kit de gestão. Pode ser um produto ainda não publicado.", "inteiro"), campo("Texto que o aluno vê", texto, null, "inteiro")]), b2]));
     });
   }
 

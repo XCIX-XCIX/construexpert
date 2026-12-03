@@ -7,3 +7,11 @@ verify_jwt = true
 [functions.asaas-webhook]
 # O Asaas não envia JWT do Supabase: a função confere o token do webhook (cabeçalho asaas-access-token).
 verify_jwt = false
+
+[functions.gerar-audio]
+# Só o fundador: a função confere e_admin com o token de quem chamou.
+verify_jwt = true
+
+[functions.diagnostico-ia]
+# O site chama com a chave anon (JWT). Sem ANTHROPIC_API_KEY a função fica desligada.
+verify_jwt = true

@@ -105,7 +105,7 @@
 .cert-card span{color:var(--texto-fraco);font-size:.86rem}
 
 /* Aula */
-.aula-wrap{display:grid;grid-template-columns:300px minmax(0,1fr);gap:36px;align-items:start;padding:28px 0 72px}
+.aula-wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:36px;align-items:start;padding:28px 0 72px}
 .aula-lado{position:sticky;top:88px;border:1px solid var(--linha);border-radius:var(--raio);overflow:hidden;background:#fff}
 .aula-lado header{padding:16px;border-bottom:1px solid var(--linha)}
 .aula-lado header a{font-family:var(--titulo);font-weight:700;text-decoration:none}
@@ -150,6 +150,69 @@ table.tabela{width:100%;border-collapse:collapse;font-size:.9rem;min-width:640px
 .cert .dados b{color:var(--texto)}
 .cert .valido{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#1a7f37}
 
+/* Vídeo protegido: marca d'água com o e-mail do aluno, tela cheia do quadro inteiro */
+.player .marca-dagua{position:absolute;z-index:2;pointer-events:none;user-select:none;-webkit-user-select:none;color:rgba(255,255,255,.55);text-shadow:0 1px 2px rgba(0,0,0,.6);font:600 clamp(.7rem,1.6vw,.95rem)/1 var(--sans);white-space:nowrap;transition:left 1.2s ease,top 1.2s ease;transform:rotate(-8deg)}
+.player:fullscreen{border-radius:0;aspect-ratio:auto}
+.player-barra{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:8px;flex-wrap:wrap}
+
+/* Áudio da aula */
+.caixa-audio{margin-top:20px;border:1px solid var(--linha);border-radius:var(--raio);padding:16px;background:var(--fundo-2)}
+.caixa-audio-topo{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:10px}
+.caixa-audio-topo b{font-family:var(--titulo)}
+.caixa-audio-ctrl{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.vozes{display:flex;gap:6px;flex-wrap:wrap}
+.voz{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid #cfcac0;background:#fff;font:600 .9rem var(--sans);cursor:pointer}
+.voz[aria-checked="true"]{background:#0B0B0B;border-color:#0B0B0B;color:#fff}
+.vel{min-height:40px;border:1.5px solid #cfcac0;border-radius:10px;padding:0 10px;font:600 .9rem var(--sans);background:#fff}
+
+/* Quiz */
+.quiz{margin-top:30px;border:2px solid #0B0B0B;border-radius:18px;padding:clamp(18px,4vw,28px);background:#fff}
+.quiz h2{font-family:var(--titulo);font-size:1.4rem;letter-spacing:-.02em}
+.quiz > p{margin:6px 0 14px}
+.quiz-form{display:grid;gap:18px;margin-top:16px}
+.quiz-p{border:1px solid var(--linha);border-radius:14px;padding:16px;margin:0;min-width:0}
+.quiz-p legend{font-weight:600;display:flex;gap:10px;align-items:flex-start;padding:0 4px}
+.quiz-n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--marca);color:#0B0B0B;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.quiz-op{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;padding:10px 12px;border-radius:10px;cursor:pointer;margin-top:6px;border:1.5px solid transparent}
+.quiz-op:hover{background:var(--fundo-2)}
+.quiz-op input{width:20px;height:20px;margin:2px 0 0;accent-color:#0B0B0B}
+.quiz-op.op-certa{border-color:#1a7f37;background:#e9f7ee}
+.quiz-op.op-errada{border-color:#b42318;background:#fdecea}
+.quiz-p.certa{border-color:#b6e2c4}
+.quiz-p.errada{border-color:#f5c2bc}
+.quiz-exp{margin:10px 4px 0;font-size:.92rem;color:var(--texto-suave)}
+.quiz-placar{display:flex;flex-direction:column;gap:2px;margin:14px 0 4px;padding:14px 16px;border-radius:12px;background:var(--marca-fundo);border:1px solid #ffd9a3}
+.quiz-placar b{font-family:var(--titulo);font-size:1.6rem;letter-spacing:-.02em}
+
+/* Área do aluno: pontos, indicação, diagnóstico */
+.extras-aluno{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:22px}
+.extras-aluno:empty{display:none}
+.extra-card{display:block;border:1px solid var(--linha);border-radius:var(--raio);padding:18px;background:#fff;text-decoration:none;color:inherit}
+a.extra-card:hover{border-color:#cfcac0}
+.extra-num{display:block;font-family:var(--titulo);font-weight:800;font-size:2.6rem;letter-spacing:-.03em;line-height:1;margin:8px 0 6px}
+.extra-destaque{background:#0B0B0B;color:#fff;border-color:#0B0B0B}
+.extra-destaque .rotulo{color:var(--marca)}
+
+/* Diagnóstico */
+.diag-opcoes{grid-template-columns:1fr 1fr}
+.diag-lista{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px;counter-reset:diag}
+.diag-lista li{counter-increment:diag;display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start}
+.diag-lista li::before{content:counter(diag);width:36px;height:36px;border-radius:50%;background:#0B0B0B;color:var(--marca);font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:12px}
+.diag-rec{display:flex;flex-direction:column;gap:4px;border:1px solid var(--linha);border-radius:var(--raio);padding:16px 18px;background:#fff;text-decoration:none;color:inherit}
+.diag-rec:hover{border-color:#0B0B0B}
+.diag-rec b{font-family:var(--titulo);font-size:1.15rem}
+.diag-motivo{font-size:.88rem;font-weight:600;color:#1a7f37}
+.diag-cta{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px solid var(--linha);border-radius:var(--raio);padding:16px 18px;background:var(--marca-fundo);margin-bottom:22px}
+
+/* Ranking */
+.ranking-tabela tr.eu td{background:var(--marca-fundo)}
+.ranking-tabela{min-width:520px}
+
+/* Certificado com QR */
+.cert-confere{display:flex;gap:16px;align-items:center;margin-top:22px}
+.cert-qr{width:96px;height:96px;flex:none}
+.cert-qr svg{width:100%;height:100%;display:block}
+
 @media (max-width:900px){
   .grade{grid-template-columns:1fr 1fr}
   .oferta-grid{grid-template-columns:1fr;gap:28px}
@@ -172,7 +235,7 @@ table.tabela{width:100%;border-collapse:collapse;font-size:.9rem;min-width:640px
   .produto h3{font-size:1.05rem}
   .produto .sub{font-size:.88rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .produto .preco b{font-size:1.15rem}
-  .duas-col,.opcoes{grid-template-columns:1fr}
+  .duas-col,.opcoes,.diag-opcoes{grid-template-columns:1fr}
   .form-box{padding:22px 18px}
   .pix{grid-template-columns:1fr}
   .curso-linha{grid-template-columns:56px minmax(0,1fr)}

@@ -14,6 +14,16 @@
       el("button", {class:"btn btn-preto", type:"submit", text:"Verificar"})
     ]);
   }
+  /* QR code da página de verificação (biblioteca local assets/vendor/qrcode.js; sem ela, o certificado sai sem o QR). */
+  function qr(url){
+    var box = el("div", {class:"cert-qr", role:"img", "aria-label":"QR code para verificar este certificado"});
+    try{
+      if(typeof window.qrcode !== "function") return null;
+      var q = window.qrcode(0, "M"); q.addData(url); q.make();
+      box.innerHTML = q.createSvgTag({cellSize:4, margin:0, scalable:true});
+      return box;
+    }catch(e){ return null; }
+  }
   if(!codigo){ raiz.innerHTML = ""; raiz.appendChild(formulario()); return; }
   CE.rpc("verificar_certificado", {p_codigo:codigo}).then(function(v){
     raiz.innerHTML = "";
@@ -34,7 +44,8 @@
       el("p", {class:"curso", text:v.produto}),
       v.entidade_chanceladora ? el("p", {class:"suave", style:"margin-top:10px"}, ["Com chancela de ", el("b", {text:v.entidade_chanceladora})]) : null,
       el("div", {class:"dados"}, dados),
-      el("p", {class:"pequeno suave", style:"margin-top:18px", text:"Confira em " + location.origin + location.pathname + "?c=" + v.codigo})
+      el("div", {class:"cert-confere"}, [qr(location.origin + location.pathname + "?c=" + encodeURIComponent(v.codigo)),
+        el("p", {class:"pequeno suave", text:"Aponte a câmera para o código ou confira em " + location.origin + location.pathname + "?c=" + v.codigo})])
     ]));
     var imp = el("button", {class:"btn btn-contorno", type:"button", text:"Imprimir ou salvar em PDF"});
     imp.addEventListener("click", function(){ window.print(); });

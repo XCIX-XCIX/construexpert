@@ -15,7 +15,7 @@
 .adm-form textarea,.adm-aula textarea{width:100%;min-height:110px;padding:12px 14px;font:15px/1.45 var(--sans);border:1.5px solid #d4d1ca;border-radius:12px;resize:vertical}
 .adm-form textarea:focus,.adm-aula textarea:focus{outline:none;border-color:#0B0B0B;box-shadow:0 0 0 3px rgba(255,159,28,.45)}
 .adm-check{display:flex;gap:10px;align-items:center;font-weight:500;margin:10px 0}
-.adm-check input{width:20px;height:20px;min-height:0}
+.adm-check input{width:20px;height:20px;min-height:0;padding:0;appearance:auto;-webkit-appearance:checkbox;accent-color:#0B0B0B;flex:none}
 .adm-checks{display:flex;flex-wrap:wrap;gap:4px 18px}
 .adm-aula{border:1px solid var(--linha);border-radius:var(--raio);padding:18px;background:var(--fundo-2);margin-top:12px}
 .adm-aula summary{cursor:pointer;font-weight:600;display:flex;gap:10px;align-items:center;justify-content:space-between}
@@ -24,3 +24,10 @@
 .adm-ok{color:#1a7f37;font-weight:600}
 .adm-sub{font-family:var(--titulo);font-weight:700;font-size:1.25rem;margin:28px 0 10px}
 @media (max-width:760px){.adm-num{grid-template-columns:1fr 1fr}.adm-form{grid-template-columns:1fr}}
+/* Áudio e teste dentro da aula */
+.adm-sub-bloco{margin-top:16px;padding-top:14px;border-top:1px dashed #d4d1ca}
+.adm-sub-bloco h4{font-family:var(--titulo);font-size:1.02rem;margin:0 0 4px}
+.adm-mini-lista{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px;font-size:.88rem}
+.adm-mini-lista li{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.adm-sub-bloco select,.adm-sub-bloco input[type=file]{min-height:38px;max-width:100%}
+.adm-sub-bloco .adm-item textarea{min-height:64px}

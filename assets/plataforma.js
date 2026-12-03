@@ -7,7 +7,7 @@
   var URL_SB = (C.SUPABASE_URL || "").trim().replace(/\/+$/, "");
   var CHAVE = (C.SUPABASE_ANON_KEY || "").trim();
   var FUNCOES = (C.FUNCOES_URL || (URL_SB ? URL_SB + "/functions/v1" : "")).replace(/\/+$/, "");
-  var K_SESSAO = "ce-sessao";
+  var K_SESSAO = "ce-sessao", K_REF = "ce-ref", K_APARELHO = "ce-aparelho";
   var raiz = (document.currentScript && document.currentScript.getAttribute("data-raiz")) || "../";
 
   function configurado(){ return !!(URL_SB && CHAVE); }
@@ -40,6 +40,40 @@
     return Promise.resolve(s);
   }
 
+  /* ---------- Convite (indique e ganhe) ----------
+     ?ref=CODIGO em qualquer página fica guardado por 60 dias e vai junto no pedido do link mágico,
+     então vale mesmo se a pessoa abrir o e-mail em outro aparelho. */
+  function guardarConvite(){
+    try{
+      var r = (new URLSearchParams(location.search).get("ref") || "").trim().toUpperCase();
+      if(/^[A-Z0-9]{6}$/.test(r)) localStorage.setItem(K_REF, JSON.stringify({c:r, t:Date.now()}));
+    }catch(e){}
+  }
+  function convite(){
+    try{ var v = JSON.parse(localStorage.getItem(K_REF) || "null");
+      if(v && v.c && Date.now() - v.t < 60 * 864e5) return v.c; }catch(e){}
+    return null;
+  }
+  guardarConvite();
+
+  /* ---------- Aparelho (limite de aparelhos dos vídeos protegidos) ---------- */
+  function aparelho(){
+    try{
+      var a = localStorage.getItem(K_APARELHO);
+      if(!a || !/^[A-Za-z0-9-]{8,64}$/.test(a)){
+        a = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : ("ap-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 12));
+        localStorage.setItem(K_APARELHO, a);
+      }
+      return a;
+    }catch(e){ return null; }
+  }
+  function descricaoAparelho(){
+    var u = navigator.userAgent || "";
+    var nav = /Edg\//.test(u) ? "Edge" : /SamsungBrowser/.test(u) ? "Samsung Internet" : /Firefox\//.test(u) ? "Firefox" : /Chrome\//.test(u) ? "Chrome" : /Safari\//.test(u) ? "Safari" : "Navegador";
+    var so = /Android/.test(u) ? "Android" : /iPhone|iPad|iPod/.test(u) ? "iPhone ou iPad" : /Windows/.test(u) ? "Windows" : /Mac OS X/.test(u) ? "Mac" : /Linux/.test(u) ? "Linux" : "outro sistema";
+    return nav + " no " + so;
+  }
+
   /* ---------- Login por link mágico ---------- */
   function urlVolta(volta){
     var base = new URL(raiz + "entrar/", location.href);
@@ -49,6 +83,7 @@
   function enviarLink(email, volta){
     var o = (typeof window.ceOrigem === "function" ? window.ceOrigem() : {}) || {};
     var dados = {origem: "escola", utm_source: o.utm_source || null, utm_medium: o.utm_medium || null, utm_campaign: o.utm_campaign || null, referrer: o.referrer || null};
+    var ref = convite(); if(ref) dados.ref = ref;
     return fetch(URL_SB + "/auth/v1/otp?redirect_to=" + encodeURIComponent(urlVolta(volta)), {
       method:"POST", headers:cab(), body:JSON.stringify({email:email, create_user:true, data:dados})
     }).then(function(r){
@@ -102,11 +137,11 @@
   }
 
   /* ---------- Arquivo privado (URL assinada de 60 s) ---------- */
-  function assinarArquivo(caminho, nome){
+  function assinarArquivo(caminho, nome, segundos){
     return sessao().then(function(s){
       if(!s) throw Object.assign(new Error("login_necessario"), {codigo:"login_necessario"});
       var url = URL_SB + "/storage/v1/object/sign/conteudo/" + caminho.split("/").map(encodeURIComponent).join("/");
-      return fetch(url, {method:"POST", headers:cab(s.access_token), body:JSON.stringify({expiresIn:60})})
+      return fetch(url, {method:"POST", headers:cab(s.access_token), body:JSON.stringify({expiresIn: segundos || 60})})
         .then(function(r){ if(!r.ok) throw Object.assign(new Error("arquivo_indisponivel"), {codigo:"arquivo_indisponivel"}); return r.json(); })
         .then(function(d){
           var u = URL_SB + "/storage/v1" + (d.signedURL || d.signedUrl);
@@ -190,6 +225,7 @@
     configurado: configurado, sessao: sessao, enviarLink: enviarLink, processarRetorno: processarRetorno, sair: sair,
     irParaLogin: irParaLogin, rpc: rpc, assinarArquivo: assinarArquivo, checkout: checkout,
     el: el, reais: reais, reais2: reais2, preco: preco, TIPOS: TIPOS, PERFIS: PERFIS, data: data, textoAula: textoAula,
-    videoPermitido: videoPermitido, aviso: aviso, avisoNaoConfigurado: avisoNaoConfigurado, raiz: raiz, track: track
+    videoPermitido: videoPermitido, aviso: aviso, avisoNaoConfigurado: avisoNaoConfigurado, raiz: raiz, track: track,
+    convite: convite, aparelho: aparelho, descricaoAparelho: descricaoAparelho
   };
 })();
