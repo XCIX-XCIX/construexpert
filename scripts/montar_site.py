@@ -68,7 +68,11 @@ def extras(url):
            ""]
     for p in PRIVADAS:
         cab += [p + "*", "  X-Robots-Tag: noindex", ""]
-    cab += ["/termometro/dados.json", "  Cache-Control: no-cache", "",
+    # Scripts e estilos sem nome versionado: o navegador confere a versão a cada visita (resposta 304 é leve),
+    # para nunca juntar HTML novo com JS antigo depois de uma publicação.
+    cab += ["/assets/*", "  Cache-Control: no-cache", "",
+            "/*.html", "  Cache-Control: no-cache", "",
+            "/termometro/dados.json", "  Cache-Control: no-cache", "",
             "/marca/*", "  Cache-Control: public, max-age=604800", ""]
     (SAIDA / "_headers").write_text("\n".join(cab), encoding="utf-8")
 
