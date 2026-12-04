@@ -7,12 +7,15 @@ Nada muda no código do site: os caminhos são relativos. A etapa `scripts/monta
 para `_site/`, troca o endereço antigo pelo domínio novo (canonical, og:url, og:image) e gera `robots.txt`,
 `sitemap.xml` e `_headers` (cabeçalhos de segurança; as áreas de aluno, aula, admin e patrocinador ficam fora do Google).
 
-## Situação em 04/12/2026
-- FEITO: domínio construexpert.org (GoDaddy) com servidores de nomes do Cloudflare; projeto Pages `construexpert`
-  (construexpert.pages.dev) ligado ao GitHub só no repositório construexpert, branch main; construexpert.org ativo com SSL;
-  www.construexpert.org em verificação; Supabase Auth com Site URL https://construexpert.org/ e Redirect URLs do .org, www e
-  github.io; SITE_ORIGINS = construexpert.org, www, construexpert.pages.dev e xcix-xcix.github.io.
-- FALTA: redirecionar o endereço antigo (GitHub Pages) para o .org; trocar o endereço no Substack e redes.
+## Situação em 04/12/2026 (fim do dia)
+- NO AR em https://construexpert.org/ e www (Cloudflare Pages, projeto `construexpert`, branch main): diferenciais, Termos,
+  Privacidade e CNPJ da SUL EVENTOS no rodapé. Banco com a migração 20261203100000_diferenciais completa.
+- Endereço antigo: GitHub Pages publica a branch `redirecionar` (index.html e 404.html), que leva cada página para a mesma
+  página no .org mantendo ?utm e #. Testado com /construexpert/relatorio/?utm_source=teste.
+- Cloudflare: Browser Cache TTL = "Respect Existing Headers"; _headers manda revalidar /assets/* a cada visita.
+- Supabase: Site URL https://construexpert.org/; Redirect URLs .org, www e github.io; SITE_ORIGINS .org, www, pages.dev, github.io.
+- FALTA: endereço comercial em assets/empresa.js; Instagram (só no app do celular) e LinkedIn; funções gerar-audio e
+  diagnostico-ia (implantar quando houver TTS_API_KEY / ANTHROPIC_API_KEY).
 
 ## O que o fundador faz (contas, pagamento e senhas são sempre dele)
 
