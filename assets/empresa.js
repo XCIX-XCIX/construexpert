@@ -4,7 +4,7 @@
    Campo vazio ("") não aparece no site. */
 window.CE_EMPRESA = {
   razao_social: "SUL EVENTOS FEIRAS PROFISSIONAIS LTDA",
-  cnpj: "",            /* preencher, ex.: 00.000.000/0000-00 */
+  cnpj: "08.151.547/0001-08",
   endereco: "",        /* preencher, ex.: Rua Tal, 100, sala 2, Bairro, Porto Alegre/RS, CEP 90000-000 */
   email: "contato.construexpert@gmail.com",
   whatsapp: "(51) 99971-3119",
