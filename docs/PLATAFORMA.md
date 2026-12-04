@@ -65,7 +65,7 @@ SUPABASE_ANON_KEY: "a-chave-anon-public",
    - **Site URL**: o endereço do site (hoje `https://xcix-xcix.github.io/construexpert/`, depois o domínio próprio).
    - **Redirect URLs**: acrescente `https://xcix-xcix.github.io/construexpert/entrar/**` (e o mesmo para o domínio próprio).
 3. **Authentication → Emails → Magic Link**: troque o texto para português. Sugestão: assunto "Seu link de acesso à Escola ConstruExpert"; corpo com o botão `{{ .ConfirmationURL }}`.
-4. **Remetente próprio (obrigatório antes de abrir ao público):** o e-mail padrão do Supabase tem limite baixo de envios por hora e serve só para teste. Em **Authentication → Emails → SMTP Settings**, ligue o **Custom SMTP** com um serviço como Resend, Brevo ou Amazon SES, usando um remetente do domínio próprio (ex.: `escola@construexpert.com.br`). No provedor, valide SPF e DKIM do domínio.
+4. **Remetente próprio (obrigatório antes de abrir ao público):** o e-mail padrão do Supabase tem limite baixo de envios por hora e serve só para teste. Em **Authentication → Emails → SMTP Settings**, ligue o **Custom SMTP** com um serviço como Resend, Brevo ou Amazon SES, usando um remetente do domínio próprio (ex.: `escola@construexpert.org`). No provedor, valide SPF e DKIM do domínio.
 5. Se usar um domínio próprio no site, configure o CNAME no GitHub Pages e atualize Site URL e Redirect URLs.
 
 ## 4. Arquivos privados (e-books e materiais)

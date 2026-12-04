@@ -9,7 +9,7 @@ RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 SITE = os.path.join(RAIZ, "_site")
 SAIDA = os.environ.get("SAIDA_TELAS", "/tmp")
 subprocess.run([sys.executable, os.path.join(RAIZ, "scripts", "montar_site.py")], check=True,
-               env={**os.environ, "SITE_URL": "https://construexpert.com.br/"})
+               env={**os.environ, "SITE_URL": "https://construexpert.org/"})
 
 falhas = []
 def checa(cond, msg):

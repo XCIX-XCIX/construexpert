@@ -127,7 +127,7 @@ Links de divulgação com origem: acrescente `?utm_source=instagram&utm_medium=b
 ## Fase 2 sugerida
 
 1. **E-mail automático com o PDF.** Uma Edge Function do Supabase disparada a cada lead novo (Database Webhook em `insert` na tabela `leads`) envia pelo Resend um e-mail com o link do PDF e o convite para a newsletter. Precisa: conta no Resend, domínio verificado (SPF/DKIM) e a chave do Resend guardada como *secret* da função, nunca no site.
-2. **Domínio próprio.** Apontar `construexpert.com.br` (ou similar) para o GitHub Pages (arquivo `CNAME` + DNS) e trocar os endereços `xcix-xcix.github.io/construexpert` das tags `canonical` e `og:`. O mesmo domínio serve para o remetente do Resend.
+2. **Domínio próprio.** Apontar `construexpert.org` (ou similar) para o GitHub Pages (arquivo `CNAME` + DNS) e trocar os endereços `xcix-xcix.github.io/construexpert` das tags `canonical` e `og:`. O mesmo domínio serve para o remetente do Resend.
 3. **Integração com a newsletter.** Exportar quem tem consentimento para o Substack (importação de lista) uma vez por mês.
 4. **Vídeo de 60 a 90 segundos** com os achados da edição no topo da página do relatório.
 5. **Política de privacidade** em página própria, com link no rodapé e no formulário.

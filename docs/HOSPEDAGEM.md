@@ -9,29 +9,31 @@ para `_site/`, troca o endereço antigo pelo domínio novo (canonical, og:url, o
 
 ## O que o fundador faz (contas, pagamento e senhas são sempre dele)
 
-1. **Registrar o domínio** em https://registro.br (sugestão: `construexpert.com.br`, cerca de R$ 40 por ano).
-   Titular: a empresa que vende (hoje a SUL EVENTOS) ou o fundador como pessoa física.
+1. ~~Registrar o domínio~~ **Feito em 04/12: `construexpert.org`, registrado na GoDaddy.**
 2. **Criar a conta grátis no Cloudflare** (https://dash.cloudflare.com/sign-up) com contato.construexpert@gmail.com.
-3. **Pôr o domínio no Cloudflare**: Add a domain → `construexpert.com.br` → plano Free. O Cloudflare mostra
-   2 servidores DNS (algo como `ana.ns.cloudflare.com`). No Registro.br: domínio → DNS → Alterar servidores DNS →
-   colar os 2 do Cloudflare. Leva de minutos a algumas horas.
+3. **Pôr o domínio no Cloudflare**: Add a domain → `construexpert.org` → plano Free → Continue. O Cloudflare mostra
+   2 servidores de nomes (algo como `ana.ns.cloudflare.com` e `bob.ns.cloudflare.com`).
+   Na GoDaddy: Meus produtos → `construexpert.org` → DNS → aba **Servidores de nomes** → Alterar servidores de nomes →
+   "Usarei meus próprios servidores de nomes" → colar os 2 do Cloudflare → Salvar.
+   Leva de minutos a algumas horas; o Cloudflare manda um e-mail quando o domínio fica ativo.
+   (Se a GoDaddy oferecer "proteção de domínio" ou bloqueio que impeça a troca, desligue só para essa alteração.)
 4. **Criar o projeto Pages**: Workers & Pages → Create → Pages → Connect to Git → autorizar o GitHub →
    repositório `XCIX-XCIX/construexpert`, branch `main`.
    - Framework preset: None
    - Build command: `python3 scripts/montar_site.py`
    - Build output directory: `_site`
-   - Environment variables: `SITE_URL` = `https://construexpert.com.br/`
-5. **Ligar o domínio ao projeto**: no projeto Pages → Custom domains → adicionar `construexpert.com.br` e
-   `www.construexpert.com.br`.
+   - Environment variables: `SITE_URL` = `https://construexpert.org/`
+5. **Ligar o domínio ao projeto**: no projeto Pages → Custom domains → adicionar `construexpert.org` e
+   `www.construexpert.org`.
 6. **Supabase → Edge Functions → Secrets**: trocar `SITE_ORIGINS` para
-   `https://construexpert.com.br,https://www.construexpert.com.br,https://xcix-xcix.github.io`
+   `https://construexpert.org,https://www.construexpert.org,https://xcix-xcix.github.io`
    (o endereço antigo fica até o fim da transição). O conector do Claude não grava segredos.
 
 ## O que o Claude faz depois (com o fundador avisando que os passos acima estão prontos)
 
 1. Conferir o site no domínio novo: páginas, login, checkout, aulas, certificado.
-2. **Supabase → Authentication → URL Configuration**: Site URL `https://construexpert.com.br/` e Redirect URLs
-   `https://construexpert.com.br/**`, `https://www.construexpert.com.br/**` (mantendo o endereço antigo por um tempo).
+2. **Supabase → Authentication → URL Configuration**: Site URL `https://construexpert.org/` e Redirect URLs
+   `https://construexpert.org/**`, `https://www.construexpert.org/**` (mantendo o endereço antigo por um tempo).
    Pelo navegador do app, com o fundador logado.
 3. Testar compra por Pix no domínio novo.
 4. **Endereço antigo**: trocar a fonte do GitHub Pages para uma branch `redirecionar` só com `index.html` e `404.html`
@@ -43,5 +45,5 @@ para `_site/`, troca o endereço antigo pelo domínio novo (canonical, og:url, o
 
 ## Testar a montagem no computador
 
-    SITE_URL=https://construexpert.com.br/ python3 scripts/montar_site.py
+    SITE_URL=https://construexpert.org/ python3 scripts/montar_site.py
     python3 -m http.server -d _site 8080

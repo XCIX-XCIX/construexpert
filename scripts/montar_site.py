@@ -4,7 +4,7 @@
 - Troca o endereço antigo (GitHub Pages) pelo domínio novo nos HTML (canonical, og:url, og:image).
 - Gera robots.txt, sitemap.xml e _headers (cabeçalhos de segurança do Cloudflare).
 
-Uso:  SITE_URL=https://construexpert.com.br/ python3 scripts/montar_site.py
+Uso:  SITE_URL=https://construexpert.org/ python3 scripts/montar_site.py
 No Cloudflare Pages: comando de build "python3 scripts/montar_site.py", pasta de saída "_site",
 variável de ambiente SITE_URL com o domínio novo."""
 import os, pathlib, shutil, sys, datetime
@@ -22,7 +22,7 @@ PUBLICAS = ["", "escola/", "relatorio/", "termometro/", "para-marcas/", "metodol
 def site_url():
     u = os.environ.get("SITE_URL", "").strip() or ANTIGO
     if not u.startswith("https://"):
-        sys.exit("SITE_URL precisa começar com https:// (ex.: https://construexpert.com.br/)")
+        sys.exit("SITE_URL precisa começar com https:// (ex.: https://construexpert.org/)")
     return u if u.endswith("/") else u + "/"
 
 
