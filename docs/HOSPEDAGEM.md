@@ -7,6 +7,13 @@ Nada muda no código do site: os caminhos são relativos. A etapa `scripts/monta
 para `_site/`, troca o endereço antigo pelo domínio novo (canonical, og:url, og:image) e gera `robots.txt`,
 `sitemap.xml` e `_headers` (cabeçalhos de segurança; as áreas de aluno, aula, admin e patrocinador ficam fora do Google).
 
+## Situação em 04/12/2026
+- FEITO: domínio construexpert.org (GoDaddy) com servidores de nomes do Cloudflare; projeto Pages `construexpert`
+  (construexpert.pages.dev) ligado ao GitHub só no repositório construexpert, branch main; construexpert.org ativo com SSL;
+  www.construexpert.org em verificação; Supabase Auth com Site URL https://construexpert.org/ e Redirect URLs do .org, www e
+  github.io; SITE_ORIGINS = construexpert.org, www, construexpert.pages.dev e xcix-xcix.github.io.
+- FALTA: redirecionar o endereço antigo (GitHub Pages) para o .org; trocar o endereço no Substack e redes.
+
 ## O que o fundador faz (contas, pagamento e senhas são sempre dele)
 
 1. ~~Registrar o domínio~~ **Feito em 04/12: `construexpert.org`, registrado na GoDaddy.**
