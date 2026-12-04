@@ -14,7 +14,7 @@ SAIDA = RAIZ / "_site"
 ANTIGO = "https://xcix-xcix.github.io/construexpert/"
 FORA = {".git", ".github", "docs", "scripts", "supabase", "node_modules", "_site", ".wrangler"}
 FORA_ARQ = {"README.md", "manual.json", ".gitignore", ".DS_Store"}
-PRIVADAS = ["/admin/", "/aluno/", "/aula/", "/patrocinador/", "/entrar/"]   # fora do Google
+PRIVADAS = ["/admin/", "/aluno/", "/aula/", "/patrocinador/", "/entrar/", "/redes/"]   # fora do Google (/redes/: mídia das redes sociais para o Metricool)
 PUBLICAS = ["", "escola/", "relatorio/", "termometro/", "para-marcas/", "metodologia/", "diagnostico/",
             "ranking/", "certificado/", "privacidade/", "termos/"]
 

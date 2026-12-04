@@ -1,0 +1,4 @@
+Pasta de mídia das redes sociais do ConstruExpert.
+O agente "Social media do CE" grava aqui as imagens e vídeos de cada peça (redes/AAAA-MM-DD/...),
+porque o Metricool só aceita mídia em link público. Fica fora do Google (robots.txt e noindex).
+Arquivos com mais de 21 dias são apagados pelo próprio agente.
