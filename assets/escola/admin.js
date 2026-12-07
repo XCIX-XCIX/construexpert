@@ -27,7 +27,7 @@
     aula_sem_texto:"Esta aula não tem texto para virar áudio. Escreva o texto (ou o roteiro) da aula e salve antes."
   };
   var painel, abaAtual = "resumo", dados = {}, PAPEL = null;
-  var ABAS_MARKETING = ["resumo", "relatorio", "cursos", "patrocinadores"];
+  var ABAS_GERENTE = ["resumo", "relatorio", "cursos", "patrocinadores"];
   function fundador(){ return PAPEL === "admin"; }
 
   /* ---------- utilidades ---------- */
@@ -80,9 +80,9 @@
     raiz.innerHTML = "";
     raiz.appendChild(el("p", {class:"rotulo", text:"Escola ConstruExpert"}));
     raiz.appendChild(el("h1", {class:"t-disp", id:"t-admin", style:"font-size:clamp(2rem,6vw,3rem);margin-top:10px", text: fundador() ? "Área do fundador" : "Área da equipe"}));
-    if(!fundador()) raiz.appendChild(el("p", {class:"suave", style:"margin-top:6px", text:"Acesso de marketing: conteúdo, marcas e cadastros. Vendas, alunos, preços e acessos ficam com o fundador."}));
+    if(!fundador()) raiz.appendChild(el("p", {class:"suave", style:"margin-top:6px", text:"Acesso de gerente: conteúdo, marcas e cadastros. Vendas, alunos, preços e acessos ficam com o fundador."}));
     var abas = el("div", {class:"adm-abas", role:"tablist"});
-    ABAS.filter(function(a){ return fundador() || ABAS_MARKETING.indexOf(a[0]) >= 0; }).forEach(function(a){
+    ABAS.filter(function(a){ return fundador() || ABAS_GERENTE.indexOf(a[0]) >= 0; }).forEach(function(a){
       abas.appendChild(el("button", {type:"button", role:"tab", "aria-selected": a[0] === abaAtual ? "true" : "false", text:a[1], onclick:function(){
         abaAtual = a[0]; [].forEach.call(abas.children, function(b){ b.setAttribute("aria-selected", b.textContent === a[1] ? "true" : "false"); });
         history.replaceState(null, "", "#" + a[0]); abrir();
@@ -513,7 +513,7 @@
           if(!r.ok) throw Object.assign(new Error(r.erro), {codigo:r.erro}); avisar(painel, "Acesso liberado para " + email1.value + ".", "ok"); email1.value = "";
         }).catch(function(e){ avisar(painel, msgErro(e), "erro"); });
       });
-      var email2 = inp({type:"email", placeholder:"email@exemplo.com"}), papel = sel([["marketing","Marketing (sem vendas, alunos e preços)"],["admin","Fundador (acesso total)"],["patrocinador","Marca parceira (painel da marca)"],["aluno","Aluno (tirar acessos especiais)"]]);
+      var email2 = inp({type:"email", placeholder:"email@exemplo.com"}), papel = sel([["gerente","Gerente (sem vendas, alunos e preços)"],["admin","Fundador (acesso total)"],["patrocinador","Marca parceira (painel da marca)"],["aluno","Aluno (tirar acessos especiais)"]]);
       var marca = sel([["", "Escolha a marca"]].concat(d.patrocinadores.map(function(x){ return [x.id, x.nome]; })));
       var b2 = botao("Salvar papel", "btn-preto", function(){
         if(papel.value === "patrocinador" && !marca.value){ avisar(painel, "Escolha a marca.", "erro"); return; }
@@ -529,7 +529,7 @@
         el("div", {class:"adm-form", style:"margin-top:14px"}, [campo("E-mail", email2), campo("Papel", papel), campo("Marca (se for parceira)", marca)]), b2]));
       var quem = el("div", {style:"margin-top:18px"}, [el("p", {class:"carregando", text:"Carregando acessos…"})]);
       painel.appendChild(quem);
-      var NOMES = {admin:"Fundador", marketing:"Marketing", patrocinador:"Marca parceira"};
+      var NOMES = {admin:"Fundador", gerente:"Gerente", patrocinador:"Marca parceira"};
       function listar(){
         return CE.rpc("admin_equipe").then(function(ls){
           quem.innerHTML = "";
@@ -609,7 +609,7 @@
         raiz.appendChild(el("p", {class:"lead", text:"Esta área é só da equipe ConstruExpert. Você entrou como " + (s.user && s.user.email) + "."}));
         return;
       }
-      var h = location.hash.replace("#", ""); if(ABAS.some(function(a){ return a[0] === h; }) && (fundador() || ABAS_MARKETING.indexOf(h) >= 0)) abaAtual = h;
+      var h = location.hash.replace("#", ""); if(ABAS.some(function(a){ return a[0] === h; }) && (fundador() || ABAS_GERENTE.indexOf(h) >= 0)) abaAtual = h;
       montar();
     });
   }).catch(function(e){

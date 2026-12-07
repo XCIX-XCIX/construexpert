@@ -8,7 +8,7 @@
 
   var MESES = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
   var ROTULOS_UF = {nao_informado:"Não informado", outros:"Outros (grupos pequenos)"};
-  var ERROS = {sem_permissao:"Só o fundador e a equipe de marketing geram relatórios de patrocinador.", patrocinador_nao_encontrado:"Marca não encontrada.",
+  var ERROS = {sem_permissao:"Só o fundador e o gerente geram relatórios de patrocinador.", patrocinador_nao_encontrado:"Marca não encontrada.",
                periodo_invalido:"A data inicial precisa ser antes da final.", periodo_longo:"Escolha um período de até 3 anos."};
 
   function q(n){ return new URLSearchParams(location.search).get(n) || ""; }
