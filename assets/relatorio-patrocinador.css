@@ -1,0 +1,85 @@
+/* Relatório do patrocinador: tela e impressão (A4). Uma cor de série só (a da marca), números sempre escritos. */
+.rp-ferramentas{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;padding:16px;border:1px solid var(--linha);border-radius:var(--raio);background:var(--fundo-2);margin-bottom:28px}
+.rp-ferramentas label{min-width:0;max-width:100%;display:grid;gap:4px;font-size:.8rem;font-weight:600;color:var(--texto-suave)}
+.rp-ferramentas input,.rp-ferramentas select{max-width:100%;min-width:0;font:500 .95rem var(--sans);padding:8px 10px;border:1px solid var(--linha);border-radius:10px;background:#fff;color:var(--texto)}
+.rp-atalhos{display:flex;gap:6px;flex-wrap:wrap}
+.rp-atalhos button{appearance:none;border:1px solid var(--linha);background:#fff;border-radius:999px;padding:7px 12px;font:600 .82rem var(--sans);cursor:pointer;color:var(--texto)}
+.rp-atalhos button:hover{border-color:var(--texto)}
+.rp-sep{flex:1 1 auto}
+
+.rp-capa{display:flex;justify-content:space-between;gap:24px;align-items:flex-start;padding-bottom:22px;border-bottom:2px solid var(--texto)}
+.rp-capa h1{font-family:var(--titulo);font-weight:800;font-size:clamp(1.8rem,5vw,2.6rem);letter-spacing:-.02em;line-height:1.1;margin-top:8px}
+.rp-capa .rp-periodo{margin-top:8px;color:var(--texto-suave)}
+.rp-capa img.rp-logo-ce{width:140px;height:auto}
+.rp-capa img.rp-logo-marca{max-width:140px;max-height:60px;margin-top:12px}
+
+.rp-sec{margin-top:34px;break-inside:avoid}
+.rp-sec h2{font-family:var(--titulo);font-weight:700;font-size:1.35rem;letter-spacing:-.01em;margin-bottom:6px}
+.rp-sec > p.suave{margin-bottom:16px;font-size:.92rem}
+.rp-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rp-kpi{border:1px solid var(--linha);border-radius:var(--raio);padding:16px 18px;background:#fff}
+.rp-kpi b{display:block;font-family:var(--titulo);font-weight:800;font-size:2.1rem;letter-spacing:-.03em;line-height:1.05}
+.rp-kpi span{display:block;font-size:.88rem;color:var(--texto);font-weight:600;margin-top:4px}
+.rp-kpi small{display:block;font-size:.78rem;color:var(--texto-suave);margin-top:2px;line-height:1.35}
+
+/* colunas por mês: pequenos gráficos lado a lado, uma medida em cada */
+.rp-multi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.rp-graf{border:1px solid var(--linha);border-radius:var(--raio);padding:14px 14px 10px;background:#fff}
+.rp-graf h3{font-size:.9rem;font-weight:700;margin-bottom:10px}
+.rp-cols{display:flex;align-items:flex-end;gap:2px;height:120px;border-bottom:1px solid var(--linha)}
+.rp-col{flex:1 1 0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:0}
+.rp-col i{display:block;width:min(100%,26px);background:var(--marca);border-radius:4px 4px 0 0;min-height:0}
+.rp-col em{font-style:normal;font-size:.72rem;font-weight:600;color:var(--texto);margin-bottom:3px;font-variant-numeric:tabular-nums}
+.rp-eixo{display:flex;gap:2px;margin-top:4px}
+.rp-eixo span{flex:1 1 0;text-align:center;font-size:.68rem;color:var(--texto-suave);min-width:0;overflow:hidden;white-space:nowrap}
+
+/* barras horizontais (perfil, estado, aulas) */
+.rp-barras{display:grid;gap:7px}
+.rp-barras div{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr) 46px;gap:10px;align-items:center;font-size:.88rem}
+.rp-barras span{overflow-wrap:anywhere;line-height:1.3}
+.rp-barras.rp-largo div{grid-template-columns:minmax(0,300px) minmax(0,1fr) 46px}
+.rp-barras i{display:block;height:10px;background:var(--marca);border-radius:0 4px 4px 0;min-width:2px}
+.rp-barras b{font-variant-numeric:tabular-nums;text-align:right;font-weight:600}
+.rp-duas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.rp-duas h3{font-size:.95rem;font-weight:700;margin-bottom:10px}
+
+.rp-produto{border-top:1px solid var(--linha);padding-top:24px;margin-top:28px}
+.rp-produto h3.rp-titulo{font-family:var(--titulo);font-weight:700;font-size:1.2rem;margin-bottom:14px}
+.rp-tab{width:100%;border-collapse:collapse;font-size:.85rem}
+.rp-tab th,.rp-tab td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--linha);vertical-align:top}
+.rp-tab th{font-size:.74rem;text-transform:uppercase;letter-spacing:.03em;color:var(--texto-suave);font-weight:600;background:var(--fundo-2)}
+.rp-tab td.num,.rp-tab th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rp-tab tr.rp-destaque td{font-weight:600}
+.rp-tab-wrap{overflow-x:auto;border:1px solid var(--linha);border-radius:10px}
+details.rp-tabela{margin-top:10px;font-size:.88rem}
+details.rp-tabela summary{cursor:pointer;color:var(--texto-suave);font-weight:600}
+details.rp-tabela .rp-tab-wrap{margin-top:8px}
+
+.rp-notas{margin-top:38px;padding-top:16px;border-top:1px solid var(--linha);font-size:.8rem;color:var(--texto-suave);line-height:1.5}
+.rp-notas p + p{margin-top:6px}
+.rp-lista{display:grid;gap:10px}
+.rp-lista .adm-item{align-items:center}
+
+@media (max-width:760px){
+  .rp-kpis,.rp-multi,.rp-duas{grid-template-columns:1fr 1fr}
+  .rp-barras div{grid-template-columns:minmax(0,120px) minmax(0,1fr) 40px}
+  .rp-capa{flex-direction:column-reverse}
+}
+@media (max-width:480px){ .rp-kpis,.rp-multi,.rp-duas{grid-template-columns:1fr} }
+
+@media print{
+  @page{size:A4;margin:14mm 12mm}
+  .top,.rodape,.pular-link,.nao-imprimir,.rp-ferramentas{display:none!important}
+  body{font-size:10pt;background:#fff}
+  .sec{padding:0!important}
+  .larga{max-width:none;padding:0}
+  .rp-sec,.rp-graf,.rp-kpi,.rp-produto .rp-sec{break-inside:avoid}
+  .rp-produto{break-before:page;border-top:0;padding-top:0;margin-top:0}
+  .rp-kpis{grid-template-columns:repeat(3,1fr)}
+  .rp-multi{grid-template-columns:repeat(3,1fr)}
+  .rp-duas{grid-template-columns:1fr 1fr}
+  .rp-kpi b{font-size:1.6rem}
+  .rp-col i,.rp-barras i{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  details.rp-tabela{display:none}
+  .rp-tab-wrap{border:0}
+}

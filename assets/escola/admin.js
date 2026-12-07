@@ -7,7 +7,7 @@
   var C = window.CE_CONFIG || {}, URL_SB = (C.SUPABASE_URL || "").replace(/\/+$/, ""), CHAVE = C.SUPABASE_ANON_KEY || "";
   if(!CE.configurado()){ CE.avisoNaoConfigurado(raiz); return; }
 
-  var ABAS = [["resumo","Resumo"],["alunos","Alunos"],["vendas","Vendas"],["relatorio","Cadastros do Relatório"],["cursos","Cursos e materiais"],["equipe","Acessos e equipe"],["escola","Proteção e indicação"]];
+  var ABAS = [["resumo","Resumo"],["alunos","Alunos"],["vendas","Vendas"],["relatorio","Cadastros do Relatório"],["cursos","Cursos e materiais"],["patrocinadores","Patrocinadores"],["equipe","Acessos e equipe"],["escola","Proteção e indicação"]];
   var FUNCOES = (C.FUNCOES_URL || (URL_SB ? URL_SB + "/functions/v1" : "")).replace(/\/+$/, "");
   var OBJETIVOS = [["cobrar-melhor","Cobrar melhor"],["mais-clientes","Conseguir mais clientes"],["seguranca","Segurança"],["ler-projeto","Ler planta e projeto"],["gestao-obra","Organizar a obra"],["tecnica","Técnica de execução"]];
   var VOZES = [["a","Ana"],["b","Bruno"],["c","Carla"]];
@@ -21,6 +21,8 @@
     caminho_invalido:"Arquivo de áudio inválido (use MP3, M4A ou OGG).", audios_invalidos:"No máximo 3 vozes por aula.",
     produto_invalido:"Produto do prêmio não encontrado.", quiz_correta_dentro:"Marque qual alternativa é a certa.",
     sem_chave_voz:"O gerador de voz ainda não foi ligado: falta a chave do serviço de voz no Supabase (veja a aba Proteção e indicação).",
+    nome_obrigatorio:"Preencha o nome da marca.", slug_invalido:"O endereço (slug) só pode ter letras minúsculas, números e hífen.",
+    patrocinadores_slug_key:"Já existe uma marca com esse endereço (slug).", logo_invalido:"O logo precisa ser um link https (ou envie o arquivo).",
     aula_sem_texto:"Esta aula não tem texto para virar áudio. Escreva o texto (ou o roteiro) da aula e salve antes."
   };
   var painel, abaAtual = "resumo", dados = {};
@@ -89,7 +91,7 @@
   }
   function abrir(){
     painel.innerHTML = ""; painel.appendChild(el("p", {class:"carregando", text:"Carregando…"}));
-    ({resumo:resumo, alunos:alunos, vendas:vendas, relatorio:relatorio, cursos:cursos, equipe:equipe, escola:escola})[abaAtual]()
+    ({resumo:resumo, alunos:alunos, vendas:vendas, relatorio:relatorio, cursos:cursos, patrocinadores:patrocinadores, equipe:equipe, escola:escola})[abaAtual]()
       .catch(function(e){ painel.innerHTML = ""; CE.aviso(painel, msgErro(e), "erro"); console.warn(e); });
   }
 
@@ -428,6 +430,69 @@
 
   function recarregar(id, msg){
     return function(){ return CE.rpc("admin_produtos").then(function(d){ dados = d; editarProduto(d.produtos.filter(function(x){ return x.id === id; })[0]); if(msg) avisar(painel, msg, "ok"); }); };
+  }
+
+  /* ---------- patrocinadores: cadastro e relatório ---------- */
+  function patrocinadores(){
+    return CE.rpc("admin_patrocinadores").then(function(lista){
+      painel.innerHTML = "";
+      painel.appendChild(el("div", {class:"adm-barra"}, [
+        el("p", {class:"suave", text:"Marcas que apresentam trilhas. Gere o relatório do período (PDF ou planilha) para enviar à marca. Para ligar uma trilha à marca, use Cursos e materiais > Editar > Marca parceira."}),
+        botao("+ Nova marca", "btn-preto", function(){ editarMarca(null); })]));
+      if(!lista.length){ painel.appendChild(el("p", {class:"vazio", text:"Nenhuma marca cadastrada ainda."})); return; }
+      var h = new Date(), y = h.getFullYear(), m = h.getMonth();
+      var iso = function(d){ return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+      var mesPassado = "&de=" + iso(new Date(y, m - 1, 1)) + "&ate=" + iso(new Date(y, m, 0));
+      var esteMes = "&de=" + iso(new Date(y, m, 1)) + "&ate=" + iso(h);
+      painel.appendChild(el("div", {class:"adm-lista"}, lista.map(function(p){
+        var base = "patrocinador/?p=" + encodeURIComponent(p.id);
+        return el("div", {class:"adm-item"}, [
+          el("div", {style:"display:flex;gap:14px;align-items:center"}, [
+            p.logo_url ? el("img", {src:p.logo_url, alt:"", style:"width:56px;height:40px;object-fit:contain"}) : null,
+            el("div", {}, [el("b", {text:p.nome}), el("div", {class:"meta", text:[
+              p.exemplo ? "exemplo" : (p.ativo ? "ativa" : "inativa"),
+              p.produtos.length + " trilha(s)" + (p.produtos.length ? ": " + p.produtos.map(function(x){ return x.titulo; }).join(", ") : ""),
+              p.inscritos + " inscrição(ões)"].join(" · ")})])
+          ]),
+          el("div", {class:"adm-acoes"}, [
+            el("a", {class:"btn btn-sm btn-preto", href:base + mesPassado, text:"Relatório do mês passado"}),
+            el("a", {class:"btn btn-sm btn-contorno", href:base + esteMes, text:"Este mês"}),
+            el("a", {class:"btn btn-sm btn-contorno", href:base, text:"Outro período"}),
+            p.exemplo ? null : botao("Editar", "btn-contorno", function(){ editarMarca(p); })
+          ])
+        ]);
+      })));
+    });
+  }
+
+  function editarMarca(p){
+    var novo = !p; p = p || {ativo:true};
+    painel.innerHTML = "";
+    painel.appendChild(botao("← Voltar para a lista", "btn-contorno", function(){ patrocinadores(); }));
+    painel.appendChild(el("h2", {class:"adm-sub", text: novo ? "Nova marca" : p.nome}));
+    var nome = inp({value:p.nome || "", placeholder:"Ex.: Vedacit"}), slug = inp({value:p.slug || "", placeholder:"vedacit"});
+    var site = inp({value:p.site || "", placeholder:"https://www.marca.com.br"}), logo = inp({value:p.logo_url || "", placeholder:"https://…"});
+    var ativo = chk("Marca ativa (aparece nas trilhas que ela apresenta)", p.ativo !== false);
+    nome.addEventListener("input", function(){ if(novo) slug.value = slugify(nome.value); });
+    var arq = el("input", {type:"file", accept:"image/png,image/jpeg,image/svg+xml,image/webp"});
+    var prev = el("img", {alt:"", src:p.logo_url || "", style:"max-width:160px;max-height:70px;margin-top:8px;" + (p.logo_url ? "" : "display:none")});
+    arq.addEventListener("change", function(){
+      var a = arq.files[0]; if(!a) return;
+      if(!slug.value){ avisar(painel, "Preencha o nome antes de enviar o logo.", "erro"); return; }
+      var caminho = "marcas/" + slug.value + "/" + Date.now() + "-" + nomeSeguro(a.name);
+      enviarArquivo("capas", caminho, a).then(function(){ logo.value = URL_SB + "/storage/v1/object/public/capas/" + caminho; prev.src = logo.value; prev.style.display = ""; avisar(painel, "Logo enviado. Clique em Salvar.", "ok"); })
+        .catch(function(e){ avisar(painel, msgErro(e), "erro"); });
+    });
+    painel.appendChild(el("div", {class:"adm-form"}, [
+      campo("Nome da marca", nome), campo("Endereço (slug)", slug, "Letras minúsculas, números e hífen."),
+      campo("Site", site), campo("Logo (link)", logo, "Ou envie o arquivo abaixo (PNG ou SVG, fundo transparente)."),
+      campo("Enviar logo", el("div", {}, [arq, prev])), el("div", {class:"campo"}, [ativo.el])
+    ]));
+    painel.appendChild(el("div", {style:"margin-top:18px"}, [botao("Salvar", "btn-preto", function(){
+      CE.rpc("admin_salvar_patrocinador", {p:{id:p.id || null, nome:nome.value, slug:slug.value, site:site.value, logo_url:logo.value, ativo:ativo.input.checked}})
+        .then(function(){ patrocinadores().then(function(){ avisar(painel, "Marca salva.", "ok"); }); })
+        .catch(function(e){ avisar(painel, msgErro(e), "erro"); });
+    })]));
   }
 
   /* ---------- acessos e equipe ---------- */
