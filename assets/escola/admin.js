@@ -191,7 +191,7 @@
       subtitulo: inp({value:p.subtitulo || ""}), descricao: el("textarea", {}), ordem: inp({type:"number", value:p.ordem}),
       preco: inp({value: reaisCampo(p.preco_centavos || 0), inputmode:"decimal"}), parcelas: inp({type:"number", min:"1", max:"12", value:p.parcelas_max || 1}),
       carga: inp({type:"number", step:"0.5", value:p.carga_horaria_horas == null ? "" : p.carga_horaria_horas}),
-      prazo: inp({type:"number", min:"1", max:"3650", placeholder:"vazio = vitalício", value: novo ? 180 : (p.prazo_acesso_dias == null ? "" : p.prazo_acesso_dias)}),
+      prazo: inp({type:"number", min:"1", max:"3650", placeholder:"vazio = vitalício", value: novo ? 365 : (p.prazo_acesso_dias == null ? "" : p.prazo_acesso_dias)}),
       link: inp({value:p.link_externo || ""}),
       patrocinador: sel([["", "Nenhum"]].concat(dados.patrocinadores.map(function(x){ return [x.id, x.nome]; })), p.patrocinador_id || ""),
       recebe: el("textarea", {}), paraQuem: el("textarea", {}), naoE: el("textarea", {}), faq: el("textarea", {})

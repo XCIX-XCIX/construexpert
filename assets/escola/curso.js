@@ -148,9 +148,13 @@
   }
 
   /* ---------- Página ---------- */
+  function prazoLegivel(){
+    var d = P.prazo_acesso_dias || 365;
+    return d === 365 ? "1 ano" : d === 730 ? "2 anos" : d + " dias";
+  }
   function textoPrazo(){
     if(P.gratuito) return null;
-    return P.acesso_vitalicio ? "acesso vitalício" : "acesso por " + (P.prazo_acesso_dias || 180) + " dias";
+    return P.acesso_vitalicio ? "acesso vitalício" : "acesso por " + prazoLegivel();
   }
   function textoCta(){
     if(P.meu_acesso && P.meu_acesso.status === "ativo") return P.tipo === "ebook" ? "Baixar o e-book" : "Continuar";
@@ -169,7 +173,7 @@
     return el("aside", {class:"caixa-preco", "aria-label":"Preço"}, [
       el("div", {class:"valor", text:pr.principal}),
       el("p", {class:"det", text: P.gratuito ? (P.patrocinador ? "Acesso gratuito, apresentado por " + P.patrocinador.nome : "Acesso liberado na hora") : pr.detalhe}),
-      P.gratuito ? null : el("p", {class:"pequeno suave", style:"margin:4px 0 8px"}, [P.acesso_vitalicio ? "Acesso vitalício, enquanto a escola estiver no ar." : "Acesso por " + (P.prazo_acesso_dias || 180) + " dias a partir da compra.", " 7 dias para desistir com o dinheiro de volta."]),
+      P.gratuito ? null : el("p", {class:"pequeno suave", style:"margin:4px 0 8px"}, [P.acesso_vitalicio ? "Acesso vitalício, enquanto a escola estiver no ar." : "Acesso por " + prazoLegivel() + " a partir da compra.", " 7 dias para desistir com o dinheiro de volta."]),
       P.meu_acesso && P.meu_acesso.status === "expirado" && P.meu_acesso.expira_em ? el("p", {class:"pequeno", style:"margin:0 0 8px"}, ["Seu acesso terminou em " + CE.data(P.meu_acesso.expira_em) + "."]) : null,
       itens.length ? el("ul", {}, itens.map(function(t){ return el("li", {text:t}); })) : null,
       (function(){ var b = cta(origem, "btn-laranja btn-grande btn-bloco"); return b; })(),
