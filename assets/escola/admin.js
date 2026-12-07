@@ -191,6 +191,7 @@
       subtitulo: inp({value:p.subtitulo || ""}), descricao: el("textarea", {}), ordem: inp({type:"number", value:p.ordem}),
       preco: inp({value: reaisCampo(p.preco_centavos || 0), inputmode:"decimal"}), parcelas: inp({type:"number", min:"1", max:"12", value:p.parcelas_max || 1}),
       carga: inp({type:"number", step:"0.5", value:p.carga_horaria_horas == null ? "" : p.carga_horaria_horas}),
+      prazo: inp({type:"number", min:"1", max:"3650", placeholder:"vazio = vitalício", value: novo ? 180 : (p.prazo_acesso_dias == null ? "" : p.prazo_acesso_dias)}),
       link: inp({value:p.link_externo || ""}),
       patrocinador: sel([["", "Nenhum"]].concat(dados.patrocinadores.map(function(x){ return [x.id, x.nome]; })), p.patrocinador_id || ""),
       recebe: el("textarea", {}), paraQuem: el("textarea", {}), naoE: el("textarea", {}), faq: el("textarea", {})
@@ -228,7 +229,7 @@
       campo("Preço à vista no Pix (R$)", f.preco), campo("Parcelas máximas no cartão", f.parcelas),
       el("div", {class:"campo inteiro"}, [el("span", {class:"lbl", text:"Profissões (onde aparece no catálogo)"}), el("div", {class:"adm-checks"}, profs.map(function(x){ return x.c.el; }))]),
       el("div", {class:"campo inteiro"}, [el("span", {class:"lbl", text:"Objetivos que atende (o diagnóstico usa para recomendar)"}), el("div", {class:"adm-checks"}, objs.map(function(x){ return x.c.el; }))]),
-      el("div", {class:"campo"}, [cert.el]), campo("Carga horária (horas)", f.carga),
+      el("div", {class:"campo"}, [cert.el]), campo("Carga horária (horas)", f.carga), campo("Dias de acesso após a compra (vazio = vitalício)", f.prazo),
       campo("Marca parceira (trilha patrocinada)", f.patrocinador), campo("Ordem no catálogo (menor aparece antes)", f.ordem),
       campo("Link externo (opcional)", f.link, "Se preencher, o card leva para esse endereço em vez da página do curso.", "inteiro"),
       campo("O que a pessoa recebe (um item por linha)", f.recebe, null, "inteiro"),
@@ -243,7 +244,7 @@
       CE.rpc("admin_salvar_produto", {p:{
         id:p.id || null, titulo:f.titulo.value, slug:slugify(f.slug.value || f.titulo.value), tipo:f.tipo.value, subtitulo:f.subtitulo.value, descricao:f.descricao.value,
         capa_url:capaUrl, link_externo:f.link.value, gratuito:gratis.input.checked, preco_centavos:centavos(f.preco.value), parcelas_max:parseInt(f.parcelas.value, 10) || 1,
-        patrocinador_id:f.patrocinador.value || null, emite_certificado:cert.input.checked, carga_horaria_horas:f.carga.value, oferta:o,
+        patrocinador_id:f.patrocinador.value || null, emite_certificado:cert.input.checked, carga_horaria_horas:f.carga.value, prazo_acesso_dias:f.prazo.value, oferta:o,
         publicado:publ.input.checked, ordem:parseInt(f.ordem.value, 10) || 0, profissoes:profs.filter(function(x){ return x.c.input.checked; }).map(function(x){ return x.id; }),
         objetivos:objs.filter(function(x){ return x.c.input.checked; }).map(function(x){ return x.id; })
       }}).then(function(id){

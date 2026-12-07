@@ -16,7 +16,7 @@ PAGINAS = {
 }
 
 LINHA_RODAPE = """<div class="{cls}-legal" data-legal>
-      <span>ConstruExpert é uma marca da <span data-empresa="razao_social">SUL EVENTOS FEIRAS PROFISSIONAIS LTDA</span><span data-empresa-se="cnpj" hidden> · CNPJ <span data-empresa="cnpj"></span></span><span data-empresa-se="endereco" hidden> · <span data-empresa="endereco"></span></span> · <a data-empresa="email" href="mailto:contato.construexpert@gmail.com">contato.construexpert@gmail.com</a></span>
+      <span>ConstruExpert é uma marca da <span data-empresa="razao_social">SUL EVENTOS FEIRAS PROFISSIONAIS LTDA</span><span data-empresa-se="cnpj" hidden> · CNPJ <span data-empresa="cnpj"></span></span><span data-empresa-se="endereco" hidden> · <span data-empresa="endereco"></span></span><span data-empresa-se="telefone" hidden> · <span data-empresa="telefone"></span></span> · <a data-empresa="email" href="mailto:contato.construexpert@gmail.com">contato.construexpert@gmail.com</a></span>
       <span><a href="../termos/">Termos de uso e compra</a> · <a href="../privacidade/">Política de Privacidade</a></span>
     </div>"""
 

@@ -5,12 +5,12 @@
 window.CE_EMPRESA = {
   razao_social: "SUL EVENTOS FEIRAS PROFISSIONAIS LTDA",
   cnpj: "08.151.547/0001-08",
-  endereco: "",        /* preencher, ex.: Rua Tal, 100, sala 2, Bairro, Porto Alegre/RS, CEP 90000-000 */
+  endereco: "Avenida Bastian, 230, sala 401, Porto Alegre/RS, Brasil",
+  telefone: "(51) 3225-0011",
   email: "contato.construexpert@gmail.com",
   whatsapp: "(51) 99971-3119",
   whatsapp_link: "https://wa.me/5551999713119",
-  prazo_acesso_meses: 12,                   /* prazo mínimo de acesso a curso pago, quando a página do curso não disser outro */
-  termos_atualizados_em: "2 de dezembro de 2026"
+  termos_atualizados_em: "7 de dezembro de 2026"   /* data da versão em vigor dos Termos e da Política */
 };
 
 /* Preenche os elementos marcados com data-empresa="campo".

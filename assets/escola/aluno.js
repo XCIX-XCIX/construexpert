@@ -8,14 +8,16 @@
     var pct = c.total ? Math.round(100 * c.concluidas / c.total) : 0;
     var ebook = c.tipo === "ebook" || c.tipo === "kit";
     var mini = el("div", {class:"mini"}, [c.capa_url ? el("img", {src:c.capa_url, alt:"", width:"51", height:"72", loading:"lazy"}) : el("span", {text:CE.TIPOS[c.tipo] || c.tipo})]);
-    var acao = c.link_externo ? el("a", {class:"btn btn-contorno btn-sm", href:c.link_externo, text:"Abrir"})
+    var acao = c.expirado ? el("a", {class:"btn btn-laranja btn-sm", href:"../curso/?p=" + encodeURIComponent(c.slug), text:"Renovar"})
+      : c.link_externo ? el("a", {class:"btn btn-contorno btn-sm", href:c.link_externo, text:"Abrir"})
       : el("a", {class:"btn " + (pct === 100 && !ebook ? "btn-contorno" : "btn-preto") + " btn-sm", href:"../aula/?a=" + encodeURIComponent(c.proxima_aula), text: ebook ? "Baixar" : pct === 0 ? "Começar" : pct === 100 ? "Rever" : "Continuar"});
     return el("article", {class:"curso-linha"}, [mini, el("div", {}, [
       el("span", {class:"rotulo", text:(CE.TIPOS[c.tipo] || c.tipo) + (c.patrocinador ? " · apresentado por " + c.patrocinador.nome : "")}),
       el("h3", {text:c.titulo}),
       ebook ? null : el("div", {class:"barra", role:"progressbar", "aria-valuemin":"0", "aria-valuemax":"100", "aria-valuenow":String(pct), "aria-label":"Progresso"}, [el("i", {style:"width:" + pct + "%"})]),
       el("p", {class:"meta"}, [ebook ? "Liberado" : c.concluidas + " de " + c.total + " aulas · " + pct + "%",
-        c.certificado ? " · " : null, c.certificado ? el("a", {class:"link", href:"../certificado/?c=" + encodeURIComponent(c.certificado), text:"certificado"}) : null])
+        c.certificado ? " · " : null, c.certificado ? el("a", {class:"link", href:"../certificado/?c=" + encodeURIComponent(c.certificado), text:"certificado"}) : null,
+        c.expira_em ? " · " + (c.expirado ? "acesso terminou em " : "acesso até ") + CE.data(c.expira_em) : null])
     ]), acao]);
   }
 

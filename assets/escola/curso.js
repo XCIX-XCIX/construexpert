@@ -148,8 +148,13 @@
   }
 
   /* ---------- Página ---------- */
+  function textoPrazo(){
+    if(P.gratuito) return null;
+    return P.acesso_vitalicio ? "acesso vitalício" : "acesso por " + (P.prazo_acesso_dias || 180) + " dias";
+  }
   function textoCta(){
     if(P.meu_acesso && P.meu_acesso.status === "ativo") return P.tipo === "ebook" ? "Baixar o e-book" : "Continuar";
+    if(P.meu_acesso && P.meu_acesso.status === "expirado") return "Renovar o acesso por " + CE.reais(P.preco_centavos);
     if(P.gratuito) return P.tipo === "ebook" ? "Baixar grátis" : "Começar grátis";
     return "Comprar por " + CE.reais(P.preco_centavos);
   }
@@ -164,6 +169,8 @@
     return el("aside", {class:"caixa-preco", "aria-label":"Preço"}, [
       el("div", {class:"valor", text:pr.principal}),
       el("p", {class:"det", text: P.gratuito ? (P.patrocinador ? "Acesso gratuito, apresentado por " + P.patrocinador.nome : "Acesso liberado na hora") : pr.detalhe}),
+      P.gratuito ? null : el("p", {class:"pequeno suave", style:"margin:4px 0 8px"}, [P.acesso_vitalicio ? "Acesso vitalício, enquanto a escola estiver no ar." : "Acesso por " + (P.prazo_acesso_dias || 180) + " dias a partir da compra.", " 7 dias para desistir com o dinheiro de volta."]),
+      P.meu_acesso && P.meu_acesso.status === "expirado" && P.meu_acesso.expira_em ? el("p", {class:"pequeno", style:"margin:0 0 8px"}, ["Seu acesso terminou em " + CE.data(P.meu_acesso.expira_em) + "."]) : null,
       itens.length ? el("ul", {}, itens.map(function(t){ return el("li", {text:t}); })) : null,
       (function(){ var b = cta(origem, "btn-laranja btn-grande btn-bloco"); return b; })(),
       P.pedido_aberto ? el("p", {class:"pequeno suave", style:"margin-top:10px"}, ["Você tem um pagamento em aberto. ", P.pedido_aberto.link ? el("a", {class:"link", href:P.pedido_aberto.link, target:"_blank", rel:"noopener", text:"Abrir"}) : null]) : null,
@@ -210,6 +217,7 @@
     if(P.carga_horaria_horas) prova.push(String(P.carga_horaria_horas).replace(".", ",") + " horas");
     if(P.emite_certificado) prova.push("certificado com código" + (P.entidade_chanceladora ? " · " + P.entidade_chanceladora : ""));
     prova.push(P.gratuito ? "acesso imediato" : "Pix ou cartão em até " + P.parcelas_max + "x");
+    if(textoPrazo()) prova.push(textoPrazo());
     raizOferta.appendChild(el("div", {class:"faixa-prova"}, [el("div", {class:"larga prova"}, prova.map(function(t){ return el("span", {text:t}); }))]));
     var n = 0, num = function(){ n++; return String(n).padStart(2, "0"); };
     if(of.recebe && of.recebe.length) raizOferta.appendChild(secao(num(), "O que você recebe", [lista(of.recebe, "✓")]));
