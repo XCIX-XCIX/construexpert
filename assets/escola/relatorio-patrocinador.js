@@ -8,7 +8,7 @@
 
   var MESES = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
   var ROTULOS_UF = {nao_informado:"Não informado", outros:"Outros (grupos pequenos)"};
-  var ERROS = {sem_permissao:"Só a conta do fundador gera relatórios de patrocinador.", patrocinador_nao_encontrado:"Marca não encontrada.",
+  var ERROS = {sem_permissao:"Só o fundador e a equipe de marketing geram relatórios de patrocinador.", patrocinador_nao_encontrado:"Marca não encontrada.",
                periodo_invalido:"A data inicial precisa ser antes da final.", periodo_longo:"Escolha um período de até 3 anos."};
 
   function q(n){ return new URLSearchParams(location.search).get(n) || ""; }
@@ -225,7 +225,7 @@
       el("span", {class:"rp-sep"}),
       dados ? el("button", {type:"button", class:"btn btn-preto btn-sm", text:"Salvar em PDF", onclick:function(){ CE.track("relatorio_patrocinador_pdf", {marca:dados.patrocinador.slug}); window.print(); }}) : null,
       dados ? el("button", {type:"button", class:"btn btn-contorno btn-sm", text:"Baixar planilha (CSV)", onclick:function(){ baixarCsv(dados); }}) : null,
-      el("a", {class:"btn btn-contorno btn-sm", href:"../#patrocinadores", text:"← Área do fundador"})
+      el("a", {class:"btn btn-contorno btn-sm", href:"../#patrocinadores", text:"← Voltar"})
     ]);
   }
 

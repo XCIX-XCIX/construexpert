@@ -17,6 +17,7 @@
     video_nao_permitido:"Link de vídeo não aceito. Cole o link do vídeo no YouTube (ex.: https://youtu.be/...), ou o link de incorporação do Panda Video ou do Bunny Stream.",
     email_sem_cadastro:"Esse e-mail ainda não tem cadastro. Peça para a pessoa entrar uma vez em /entrar/ e tente de novo.",
     nao_pode_tirar_o_proprio_admin:"Você não pode tirar o seu próprio acesso de fundador.",
+    marca_obrigatoria:"Escolha a marca.", papel_invalido:"Papel inválido.",
     produtos_preco_coerente:"Produto pago precisa de preço maior que zero.", produtos_slug_key:"Já existe um produto com esse endereço (slug).",
     caminho_invalido:"Arquivo de áudio inválido (use MP3, M4A ou OGG).", audios_invalidos:"No máximo 3 vozes por aula.",
     produto_invalido:"Produto do prêmio não encontrado.", quiz_correta_dentro:"Marque qual alternativa é a certa.",
@@ -25,7 +26,9 @@
     patrocinadores_slug_key:"Já existe uma marca com esse endereço (slug).", logo_invalido:"O logo precisa ser um link https (ou envie o arquivo).",
     aula_sem_texto:"Esta aula não tem texto para virar áudio. Escreva o texto (ou o roteiro) da aula e salve antes."
   };
-  var painel, abaAtual = "resumo", dados = {};
+  var painel, abaAtual = "resumo", dados = {}, PAPEL = null;
+  var ABAS_MARKETING = ["resumo", "relatorio", "cursos", "patrocinadores"];
+  function fundador(){ return PAPEL === "admin"; }
 
   /* ---------- utilidades ---------- */
   function msgErro(e){
@@ -76,9 +79,10 @@
   function montar(){
     raiz.innerHTML = "";
     raiz.appendChild(el("p", {class:"rotulo", text:"Escola ConstruExpert"}));
-    raiz.appendChild(el("h1", {class:"t-disp", id:"t-admin", style:"font-size:clamp(2rem,6vw,3rem);margin-top:10px", text:"Área do fundador"}));
+    raiz.appendChild(el("h1", {class:"t-disp", id:"t-admin", style:"font-size:clamp(2rem,6vw,3rem);margin-top:10px", text: fundador() ? "Área do fundador" : "Área da equipe"}));
+    if(!fundador()) raiz.appendChild(el("p", {class:"suave", style:"margin-top:6px", text:"Acesso de marketing: conteúdo, marcas e cadastros. Vendas, alunos, preços e acessos ficam com o fundador."}));
     var abas = el("div", {class:"adm-abas", role:"tablist"});
-    ABAS.forEach(function(a){
+    ABAS.filter(function(a){ return fundador() || ABAS_MARKETING.indexOf(a[0]) >= 0; }).forEach(function(a){
       abas.appendChild(el("button", {type:"button", role:"tab", "aria-selected": a[0] === abaAtual ? "true" : "false", text:a[1], onclick:function(){
         abaAtual = a[0]; [].forEach.call(abas.children, function(b){ b.setAttribute("aria-selected", b.textContent === a[1] ? "true" : "false"); });
         history.replaceState(null, "", "#" + a[0]); abrir();
@@ -102,9 +106,9 @@
       painel.appendChild(el("div", {class:"adm-num"}, [
         n(r.alunos, "alunos cadastrados"), n(r.alunos_7d, "alunos novos em 7 dias"),
         n(r.cadastros_relatorio, "cadastros do Relatório"), n(r.cadastros_relatorio_7d, "do Relatório em 7 dias"),
-        n(r.vendas_pagas, "vendas pagas"), n(CE.reais2(r.receita_centavos), "receita"),
+      ].concat(r.receita_centavos == null ? [] : [n(r.vendas_pagas, "vendas pagas"), n(CE.reais2(r.receita_centavos), "receita")]).concat([
         n(r.aulas_concluidas, "aulas concluídas"), n(r.certificados, "certificados emitidos")
-      ].concat(r.quiz_respondidos == null ? [] : [
+      ]).concat(r.quiz_respondidos == null ? [] : [
         n(r.quiz_respondidos, "testes respondidos"), n(r.quiz_acerto_pct == null ? "–" : r.quiz_acerto_pct + "%", "de acerto na 1ª tentativa"),
         n(r.diagnosticos, "diagnósticos feitos"), n(r.indicacoes_valendo + " de " + r.indicacoes, "indicações que já valem")
       ])));
@@ -151,7 +155,7 @@
   function relatorio(){
     return CE.rpc("admin_cadastros_relatorio").then(function(ls){
       painel.innerHTML = "";
-      painel.appendChild(el("div", {class:"adm-barra"}, [el("p", {class:"suave", text:ls.length + " cadastro(s) na página do Relatório de Mercado."}),
+      painel.appendChild(el("div", {class:"adm-barra"}, [el("p", {class:"suave", text:ls.length + " cadastro(s) na página do Relatório de Mercado" + (fundador() ? "." : ", só de quem aceitou receber conteúdo do ConstruExpert.")}),
         botao("Exportar CSV", "btn-preto", function(){ csv("cadastros-relatorio.csv", ["data","nome","email","whatsapp","perfil","uf","edicao","aceita_contato","origem","utm_source","utm_campaign"],
           ls.map(function(l){ return [dataCurta(l.cadastrado_em), l.nome, l.email, l.whatsapp, CE.PERFIS[l.perfil] || l.perfil, l.uf, l.edicao, l.consentimento ? "sim" : "não", l.origem, l.utm_source, l.utm_campaign]; })); })]));
       painel.appendChild(tabela(["Data","Nome","E-mail","WhatsApp","Perfil","UF","Edição","Aceita contato","Origem"],
@@ -220,7 +224,11 @@
       }).catch(function(e){ avisar(painel, msgErro(e), "erro"); });
     });
 
-    var form = el("div", {class:"form-box"}, [el("div", {class:"adm-form"}, [
+    if(!fundador()){
+      [gratis.input, f.preco, f.parcelas, f.prazo, f.patrocinador].forEach(function(x){ x.disabled = true; });
+      if(!p.gratuito) publ.input.disabled = true;
+    }
+    var form = el("div", {class:"form-box"}, [fundador() ? null : el("p", {class:"aviso-box", style:"margin-bottom:14px", text:"Preço, parcelas, gratuidade, prazo de acesso, marca parceira e publicação de curso pago só o fundador muda. Produto novo criado aqui nasce gratuito."}), el("div", {class:"adm-form"}, [
       campo("Título", f.titulo, null, "inteiro"),
       campo("Endereço no site (slug)", f.slug, "Vira /curso/?p=" + (p.slug || "endereco") + ". Só letras minúsculas, números e hífen."),
       campo("Tipo", f.tipo),
@@ -505,7 +513,7 @@
           if(!r.ok) throw Object.assign(new Error(r.erro), {codigo:r.erro}); avisar(painel, "Acesso liberado para " + email1.value + ".", "ok"); email1.value = "";
         }).catch(function(e){ avisar(painel, msgErro(e), "erro"); });
       });
-      var email2 = inp({type:"email", placeholder:"email@exemplo.com"}), papel = sel([["admin","Fundador / equipe (acesso a esta área)"],["patrocinador","Marca parceira (painel da marca)"],["aluno","Aluno (tirar acessos especiais)"]]);
+      var email2 = inp({type:"email", placeholder:"email@exemplo.com"}), papel = sel([["marketing","Marketing (sem vendas, alunos e preços)"],["admin","Fundador (acesso total)"],["patrocinador","Marca parceira (painel da marca)"],["aluno","Aluno (tirar acessos especiais)"]]);
       var marca = sel([["", "Escolha a marca"]].concat(d.patrocinadores.map(function(x){ return [x.id, x.nome]; })));
       var b2 = botao("Salvar papel", "btn-preto", function(){
         if(papel.value === "patrocinador" && !marca.value){ avisar(painel, "Escolha a marca.", "erro"); return; }
@@ -517,8 +525,26 @@
         el("p", {text:"Cortesia, aluno que comprou na Eduzz, convidado de marca. A pessoa precisa ter entrado uma vez em /entrar/."}),
         el("div", {class:"adm-form", style:"margin-top:14px"}, [campo("E-mail", email1), campo("Produto", prod)]), b1]));
       painel.appendChild(el("div", {class:"form-box", style:"margin-top:18px"}, [el("h3", {text:"Equipe e marcas parceiras"}),
-        el("p", {text:"Dê acesso a esta área para alguém da equipe, ou ligue a pessoa de uma marca ao painel da trilha dela."}),
+        el("p", {text:"Dê acesso a esta área para alguém da equipe, ou ligue a pessoa de uma marca ao painel da trilha dela. A pessoa precisa ter entrado uma vez em /entrar/ com o e-mail dela."}),
         el("div", {class:"adm-form", style:"margin-top:14px"}, [campo("E-mail", email2), campo("Papel", papel), campo("Marca (se for parceira)", marca)]), b2]));
+      var quem = el("div", {style:"margin-top:18px"}, [el("p", {class:"carregando", text:"Carregando acessos…"})]);
+      painel.appendChild(quem);
+      var NOMES = {admin:"Fundador", marketing:"Marketing", patrocinador:"Marca parceira"};
+      function listar(){
+        return CE.rpc("admin_equipe").then(function(ls){
+          quem.innerHTML = "";
+          quem.appendChild(el("h3", {style:"margin-bottom:10px", text:"Quem tem acesso especial hoje"}));
+          quem.appendChild(tabela(["E-mail", "Nome", "Papel", "Marca", ""], ls.map(function(x){
+            return [x.email, x.nome, NOMES[x.papel] || x.papel, x.marca, x.voce ? "você" : botao("Tirar acesso", "btn-contorno", function(){
+              if(!confirm("Tirar o acesso especial de " + x.email + "? A conta volta a ser de aluno.")) return;
+              CE.rpc("admin_definir_papel", {p_email:x.email, p_papel:"aluno", p_patrocinador:null}).then(function(){ avisar(painel, "Acesso retirado de " + x.email + ".", "ok"); listar(); })
+                .catch(function(e){ avisar(painel, msgErro(e), "erro"); });
+            })];
+          })));
+        });
+      }
+      b2.addEventListener("click", function(){ setTimeout(listar, 1200); });
+      return listar();
     });
   }
 
@@ -575,14 +601,15 @@
   /* ---------- início ---------- */
   CE.sessao().then(function(s){
     if(!s){ CE.irParaLogin(location.pathname); return; }
-    return CE.rpc("e_admin").then(function(ok){
-      if(!ok){
+    return CE.rpc("meu_papel_equipe").then(function(papel){
+      PAPEL = papel;
+      if(!papel){
         raiz.innerHTML = "";
         raiz.appendChild(el("h1", {class:"t-disp", id:"t-admin", style:"font-size:2rem", text:"Área restrita"}));
         raiz.appendChild(el("p", {class:"lead", text:"Esta área é só da equipe ConstruExpert. Você entrou como " + (s.user && s.user.email) + "."}));
         return;
       }
-      var h = location.hash.replace("#", ""); if(ABAS.some(function(a){ return a[0] === h; })) abaAtual = h;
+      var h = location.hash.replace("#", ""); if(ABAS.some(function(a){ return a[0] === h; }) && (fundador() || ABAS_MARKETING.indexOf(h) >= 0)) abaAtual = h;
       montar();
     });
   }).catch(function(e){
