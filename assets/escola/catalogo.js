@@ -64,5 +64,9 @@
     var dest = q.get("ebook");
     if(dest){ var c = document.getElementById("p-" + dest); if(c){ c.style.outline = "3px solid #FF9F1C"; c.scrollIntoView({block:"center"}); } }
     CE.track("ver_escola", {profissao: atual});
-  }).catch(function(e){ CE.aviso(grade, "Não foi possível carregar o catálogo agora. Tente de novo em instantes.", "erro"); console.warn(e); });
+  }).catch(function(e){
+    /* Se o build já escreveu os cursos no HTML, eles ficam na tela; só avisa quando não há nada. */
+    if(!grade.querySelector(".produto")) CE.aviso(grade, "Não foi possível carregar o catálogo agora. Tente de novo em instantes.", "erro");
+    console.warn(e);
+  });
 })();
