@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Para marcas · trilhas patrocinadas ConstruExpert</title>
-<meta name="description" content="Fabricantes, distribuidores e lojas: patrocine uma trilha de conteúdo técnico da ConstruExpert e fale com quem compra e especifica na construção civil, com a rede da Construsul e da Construsul BC.">
+<title>Para marcas · conteúdo técnico patrocinado ConstruExpert</title>
+<meta name="description" content="Fabricantes, distribuidores e varejo da construção: sua marca ensinando quem compra, aplica e especifica, na Escola ConstruExpert e na rede da Construsul e da Construsul BC. Agende uma conversa de 30 minutos.">
 <meta name="theme-color" content="#0B0B0B">
 <link rel="icon" href="../marca/icone.svg" type="image/svg+xml">
 <link rel="icon" href="../marca/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../marca/apple-touch-icon.png">
 <link rel="canonical" href="https://xcix-xcix.github.io/construexpert/para-marcas/">
 <meta property="og:site_name" content="ConstruExpert">
-<meta property="og:title" content="Para marcas · trilhas patrocinadas ConstruExpert">
-<meta property="og:description" content="Fabricantes, distribuidores e lojas: patrocine uma trilha de conteúdo técnico da ConstruExpert e fale com quem compra e especifica na construção civil, com a rede da Construsul e da Construsul BC.">
+<meta property="og:title" content="Para marcas · sua marca ensinando quem compra e especifica">
+<meta property="og:description" content="Conteúdo técnico com a sua solução aplicada na obra, na Escola ConstruExpert e na rede da Construsul e da Construsul BC. Agende uma conversa de 30 minutos.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://xcix-xcix.github.io/construexpert/para-marcas/">
 <meta property="og:image" content="https://xcix-xcix.github.io/construexpert/marca/og-image.png">
@@ -22,43 +22,86 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Outfit:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css">
 <style>
+/* Para marcas: página de venda B2B. Tudo leva ao contato (#contato); nenhuma lista de trilhas ou preço exposta. */
 .hero{padding:64px 0 56px;border-bottom:1px solid var(--linha);background:#000}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:center}
 .hero h1{margin-top:14px;font-size:clamp(2.2rem,4.8vw,3.6rem)}
 .hero .tese{margin-top:18px;color:#d4d4d4;font-size:1.08rem;max-width:34em}
 .hero .acoes{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.resumo{background:var(--superficie);border:1px solid var(--linha);border-radius:14px;padding:26px;display:grid;gap:16px}
-.resumo div{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start}
-.resumo b{font-family:var(--mono);color:var(--marca);font-weight:600;font-size:.84rem;padding-top:2px}
-.resumo span{color:#e8e8e8}
+.hero .obs{margin-top:14px;font-size:.86rem;color:var(--texto-fraco)}
+.ganhos{background:var(--superficie);border:1px solid var(--linha);border-radius:14px;padding:26px;display:grid;gap:18px}
+.ganhos .rotulo{margin-bottom:-4px}
+.ganhos div{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start}
+.ganhos b{font-family:var(--mono);color:var(--marca);font-weight:600;font-size:.84rem;padding-top:2px}
+.ganhos span{color:#e8e8e8}
+.ganhos span strong{display:block;color:#fff;font-weight:700}
+.ganhos span small{display:block;color:var(--texto-suave);font-size:.88rem;margin-top:2px}
+.faixa-selos{border-bottom:1px solid var(--linha);padding:20px 0;background:#000}
+
 .publicos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .publico{background:var(--superficie);border:1px solid var(--linha);border-radius:12px;padding:22px}
 .publico h3{font-family:var(--titulo);font-weight:800;font-size:1.15rem;letter-spacing:-.015em}
 .publico p{color:var(--texto-suave);font-size:.9rem;margin-top:8px}
-.formatos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.formato{background:#fff;border:1px solid #e5e0d4;border-radius:12px;padding:24px;border-left:5px solid var(--marca)}
-.formato h3{font-family:var(--titulo);font-weight:800;font-size:1.25rem;letter-spacing:-.015em}
-.formato p{color:#3a3a3a;font-size:.92rem;margin-top:8px}
+
+.entregas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.entrega{background:#fff;border:1px solid #e5e0d4;border-radius:12px;padding:24px;border-left:5px solid var(--marca)}
+.entrega h3{font-family:var(--titulo);font-weight:800;font-size:1.25rem;letter-spacing:-.015em}
+.entrega p{color:#3a3a3a;font-size:.92rem;margin-top:8px}
 .nota-indep{margin-top:20px;font-size:.88rem;color:#444;max-width:52em}
-.trilhas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--linha);border:1px solid var(--linha);border-radius:12px;overflow:hidden}
-.trilhas div{background:var(--superficie);padding:16px 18px;font-size:.92rem;font-weight:600;display:flex;gap:12px}
-.trilhas div b{font-family:var(--mono);font-weight:500;color:var(--marca);font-size:.76rem;padding-top:2px}
+.light .acoes-sec{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap}
+
+.provas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.provas ul{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.provas li{display:grid;grid-template-columns:22px 1fr;gap:10px;color:#e8e8e8}
+.provas li::before{content:"";width:10px;height:10px;margin-top:7px;background:var(--marca)}
+.provas li small{display:block;color:var(--texto-suave);font-size:.88rem}
+.painel{background:var(--superficie);border:1px solid var(--linha);border-radius:14px;padding:24px}
+.painel .lin{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--linha);font-size:.92rem}
+.painel .lin:last-of-type{border-bottom:0}
+.painel .lin span{color:var(--texto-suave)}
+.painel .lin b{font-family:var(--mono);font-weight:500;color:#fff;white-space:nowrap}
+.painel .priv{margin-top:14px;font-size:.82rem;color:var(--texto-fraco)}
+
 .etapas{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:e}
 .etapas li{counter-increment:e;border-top:2px solid var(--marca);padding-top:16px}
 .etapas li::before{content:"0" counter(e);display:block;font-family:var(--mono);color:var(--marca);font-weight:600;margin-bottom:8px}
 .etapas b{display:block}
 .etapas span{color:var(--texto-suave);font-size:.9rem}
+
 .fundador{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;background:var(--superficie);border:1px solid var(--linha);border-left:4px solid var(--marca);border-radius:12px;padding:28px}
 .fundador h2{font-size:clamp(1.4rem,2.6vw,1.9rem)}
 .fundador p{color:var(--texto-suave);margin-top:8px;max-width:40em}
+
+.contato-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:start}
+.contato-grid h2{font-size:clamp(1.8rem,3.4vw,2.6rem);margin-top:10px}
+.contato-grid .tese{margin-top:14px;color:#2a2a2a;max-width:28em}
+.diretos{margin-top:24px;display:grid;gap:10px;font-size:.95rem}
+.diretos a{color:#0B0B0B;font-weight:700;text-decoration-color:var(--marca);text-decoration-thickness:2px;text-underline-offset:4px}
+.form{background:#fff;border:1px solid #e5e0d4;border-radius:14px;padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:14px;color:#0B0B0B}
+.form label{display:grid;gap:6px;font-size:.84rem;font-weight:600}
+.form .cheio{grid-column:1/-1}
+.form input,.form select,.form textarea{font:inherit;font-weight:400;font-size:.95rem;padding:11px 12px;border:1px solid #cfc8b8;border-radius:8px;background:#fff;color:#0B0B0B;width:100%}
+.form textarea{min-height:92px;resize:vertical}
+.form input:focus,.form select:focus,.form textarea:focus{outline:2px solid var(--marca);outline-offset:1px;border-color:var(--marca)}
+.form .opc{font-weight:400;color:#666}
+.form .botoes{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.form .aviso{font-size:.8rem;color:#555}
+.form .erro{color:#b3261e;font-size:.85rem;font-weight:600}
+.btn-mail{background:transparent;color:#0B0B0B;border-color:#0B0B0B}
+.btn-mail:hover{background:rgba(0,0,0,.06)}
+
+.faq{display:grid;gap:10px;max-width:820px}
+.faq details{background:var(--superficie);border:1px solid var(--linha);border-radius:10px;padding:16px 20px}
+.faq summary{cursor:pointer;font-weight:700}
+.faq p{color:var(--texto-suave);margin-top:10px;font-size:.94rem}
+
 @media (max-width:960px){
-  .hero-grid{grid-template-columns:1fr;gap:36px}
+  .hero-grid,.provas,.contato-grid{grid-template-columns:1fr;gap:36px}
   .publicos,.etapas{grid-template-columns:1fr 1fr}
-  .trilhas{grid-template-columns:1fr 1fr}
   .fundador{grid-template-columns:1fr}
 }
 @media (max-width:620px){
-  .publicos,.etapas,.formatos,.trilhas{grid-template-columns:1fr}
+  .publicos,.etapas,.entregas,.form{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -66,39 +109,50 @@
 <header class="top">
   <div class="wrap">
     <a class="logo" href="../" aria-label="ConstruExpert, página inicial"><img src="../marca/logo-branco.svg" alt="ConstruExpert" width="136" height="38"></a>
-    <nav class="nav" aria-label="Principal"><a href="../termometro/">Termômetro</a><a href="../relatorio/">Relatório</a><a href="../materiais/">Materiais grátis</a><a href="../para-marcas/" aria-current="page">Para marcas</a></nav>
-    <a class="btn btn-y btn-sm" href="../escola/?utm_source=site&amp;utm_medium=marcas&amp;utm_campaign=cta-topo">Acesso grátis</a>
+    <nav class="nav" aria-label="Principal"><a href="../termometro/">Termômetro</a><a href="../relatorio/">Relatório</a><a href="../escola/">Escola</a><a href="../para-marcas/" aria-current="page">Para marcas</a></nav>
+    <a class="btn btn-y btn-sm" href="#contato" data-cta="b2b-topo">Contato</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-mob" aria-label="Abrir menu"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
   </div>
-  <nav class="menu-mob" id="menu-mob" aria-label="Menu"><a href="../termometro/">Termômetro</a><a href="../relatorio/">Relatório</a><a href="../materiais/">Materiais grátis</a><a href="../para-marcas/" aria-current="page">Para marcas</a><a href="../metodologia/">Metodologia</a></nav>
+  <nav class="menu-mob" id="menu-mob" aria-label="Menu"><a href="../termometro/">Termômetro</a><a href="../relatorio/">Relatório</a><a href="../escola/">Escola</a><a href="../para-marcas/" aria-current="page">Para marcas</a><a href="#contato">Agendar conversa</a></nav>
 </header>
 
 <main id="topo">
 <section class="hero" aria-labelledby="t-hero">
   <div class="wrap hero-grid">
     <div>
-      <p class="rotulo">Para fabricantes, distribuidores e lojas</p>
-      <h1 class="disp" id="t-hero">Sua marca ensinando <span class="marca-a">quem compra e especifica.</span></h1>
-      <p class="tese">A ConstruExpert organiza conteúdo técnico em trilhas. Cada trilha pode ter uma marca parceira, presente nas aulas, nos e-books e no Relatório de Mercado, falando com profissionais no momento em que eles escolhem o que usar na obra.</p>
+      <p class="rotulo">Para fabricantes, distribuidores e varejo da construção</p>
+      <h1 class="disp" id="t-hero">Sua marca ensinando <span class="marca-a">quem compra, aplica e especifica.</span></h1>
+      <p class="tese">Conteúdo técnico com a sua solução aplicada na obra, dentro da Escola ConstruExpert e da rede das feiras Construsul e Construsul BC. O profissional aprende a usar certo, e a sua marca vira a referência dele.</p>
       <div class="acoes">
-        <a class="btn btn-wa" href="https://wa.me/5551999713119?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20ConstruExpert%20e%20quero%20conhecer%20as%20trilhas%20patrocinadas." target="_blank" rel="noopener" data-cta="b2b-whatsapp">Falar pelo WhatsApp</a>
-        <a class="btn btn-o" href="#trilhas">Ver as 12 trilhas</a>
+        <a class="btn btn-y" href="#contato" data-cta="b2b-hero">Agendar uma conversa de 30 min</a>
+        <a class="btn btn-wa" href="https://wa.me/5551999713119?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20Para%20marcas%20da%20ConstruExpert%20e%20quero%20conversar%20sobre%20uma%20parceria." target="_blank" rel="noopener" data-cta="b2b-whatsapp">Falar pelo WhatsApp</a>
       </div>
+      <p class="obs">Conversa sem compromisso. A proposta é montada para o seu produto e o seu objetivo.</p>
     </div>
-    <div class="resumo" aria-label="Resumo">
-      <div><b>01</b><span>Conteúdo técnico com a sua solução aplicada em casos reais de obra</span></div>
-      <div><b>02</b><span>Presença nos e-books, minicursos, newsletter e no Relatório de Mercado mensal</span></div>
-      <div><b>03</b><span>Ligação direta com a rede da Construsul e da Construsul BC</span></div>
-      <div><b>04</b><span>Condição de parceiro fundador para as primeiras marcas de cada trilha</span></div>
+    <div class="ganhos" aria-label="O que a sua marca ganha">
+      <p class="rotulo">O que a sua marca ganha</p>
+      <div><b>01</b><span><strong>Aplicação certa na obra</strong><small>Menos retrabalho e menos reclamação quando o aplicador aprende com quem fez o produto.</small></span></div>
+      <div><b>02</b><span><strong>Mais especificação</strong><small>Engenheiros, arquitetos e lojistas que estudaram a sua solução passam a indicá-la.</small></span></div>
+      <div><b>03</b><span><strong>Contatos que autorizaram</strong><small>Profissionais que aceitaram falar com a sua marca, por profissão e estado.</small></span></div>
+      <div><b>04</b><span><strong>Resultado em números</strong><small>Relatório do período com inscritos, aulas concluídas e certificados.</small></span></div>
     </div>
   </div>
 </section>
+
+<div class="faixa-selos">
+  <div class="wrap selos">
+    <span>Rede das feiras <b>Construsul e Construsul BC</b></span>
+    <span>Escola online com <b>certificado verificável</b></span>
+    <span>Relatório de Mercado <b>todo dia 15</b></span>
+    <span>Contatos só com <b>autorização (LGPD)</b></span>
+  </div>
+</div>
 
 <section class="sec" aria-labelledby="t-pub">
   <div class="wrap">
     <div class="sec-head"><div><p class="rotulo">Com quem sua marca fala</p><h2 class="disp" id="t-pub">Quem decide o material da obra</h2><p>O conteúdo ConstruExpert é feito para os quatro elos que escolhem, indicam e compram produto na construção.</p></div></div>
     <div class="publicos">
-      <article class="publico"><h3>Quem executa</h3><p>Pedreiros, mestres, empreiteiros e técnicos, que indicam a marca para o cliente e para a loja.</p></article>
+      <article class="publico"><h3>Quem executa</h3><p>Pedreiros, pintores, mestres, empreiteiros e técnicos, que indicam a marca para o cliente e para a loja.</p></article>
       <article class="publico"><h3>Quem especifica</h3><p>Engenheiros e arquitetos, que colocam a solução no projeto e no memorial.</p></article>
       <article class="publico"><h3>Quem vende</h3><p>Lojistas, balconistas e distribuidores, que recomendam no balcão.</p></article>
       <article class="publico"><h3>Quem constrói</h3><p>Construtoras e incorporadoras, que compram em volume e acompanham o ciclo do setor.</p></article>
@@ -106,47 +160,55 @@
   </div>
 </section>
 
-<section class="sec light" aria-labelledby="t-form">
+<section class="sec light" aria-labelledby="t-ent">
   <div class="wrap">
-    <div class="sec-head"><div><p class="rotulo">Onde sua marca aparece</p><h2 class="disp" id="t-form">Formatos de parceria</h2></div></div>
-    <div class="formatos">
-      <article class="formato"><h3>Trilha patrocinada</h3><p>Aulas e materiais de uma trilha com a sua solução aplicada em casos reais, produzidos junto com o seu time técnico.</p></article>
-      <article class="formato"><h3>E-books e minicursos</h3><p>Sua marca nos materiais gratuitos que o profissional baixa, imprime e passa para a equipe.</p></article>
-      <article class="formato"><h3>Relatório de Mercado</h3><p>Presença na edição mensal lida por construtoras, lojas e projetistas, publicada todo dia 15.</p></article>
-      <article class="formato"><h3>Rede Construsul</h3><p>Ligação com a rede de entidades, expositores e visitantes da Construsul e da Construsul BC.</p></article>
+    <div class="sec-head"><div><p class="rotulo">O que pode entrar no projeto</p><h2 class="disp" id="t-ent">Montado sob medida para o seu produto</h2><p>Cada parceria combina os formatos que fazem sentido para o objetivo da marca. Na conversa, desenhamos juntos o que entra.</p></div></div>
+    <div class="entregas">
+      <article class="entrega"><h3>Aulas técnicas com o seu time</h3><p>Aulas curtas, feitas para o celular, com a sua solução aplicada em casos reais, quiz e certificado ConstruExpert. A marca aparece como apresentadora.</p></article>
+      <article class="entrega"><h3>Materiais que circulam no canteiro</h3><p>E-books, checklists e guias práticos que o profissional baixa, imprime e passa para a equipe, com a sua marca junto.</p></article>
+      <article class="entrega"><h3>Relatório de Mercado e newsletter</h3><p>Presença ao lado do conteúdo de mercado que construtoras, lojas e projetistas leem e repassam todo mês.</p></article>
+      <article class="entrega"><h3>Presença nas feiras</h3><p>Ligação com a rede de entidades, expositores e visitantes da Construsul e da Construsul BC.</p></article>
     </div>
     <p class="nota-indep">O Termômetro e as análises do Relatório de Mercado são independentes: o patrocínio não muda nenhum dado nem conclusão. É isso que faz o profissional confiar no conteúdo e, por consequência, na marca que está ao lado dele.</p>
+    <div class="acoes-sec"><a class="btn btn-k" href="#contato" data-cta="b2b-entregas">Quero montar o projeto da minha marca</a></div>
   </div>
 </section>
 
-<section class="sec" id="trilhas" aria-labelledby="t-tri">
-  <div class="wrap">
-    <div class="sec-head"><div><p class="rotulo">As 12 trilhas</p><h2 class="disp" id="t-tri">Escolha a trilha da sua categoria</h2></div></div>
-    <div class="trilhas">
-      <div><b>01</b>Equipamentos, ferramentas e produtividade</div>
-      <div><b>02</b>Estruturas, concreto e sistemas construtivos</div>
-      <div><b>03</b>Pintura, revestimentos e acabamentos</div>
-      <div><b>04</b>Hidráulica, água e saneamento</div>
-      <div><b>05</b>Elétrica, energia e automação</div>
-      <div><b>06</b>Impermeabilização, vedação e durabilidade</div>
-      <div><b>07</b>Segurança e trabalho em altura</div>
-      <div><b>08</b>Gestão e tecnologia na construção</div>
-      <div><b>09</b>Conforto térmico, acústico e eficiência</div>
-      <div><b>10</b>Esquadrias, portas e envoltória</div>
-      <div><b>11</b>Construção sustentável e novas soluções</div>
-      <div><b>12</b>Gestão e venda técnica no varejo</div>
+<section class="sec" aria-labelledby="t-res">
+  <div class="wrap provas">
+    <div>
+      <p class="rotulo">Você acompanha o resultado</p>
+      <h2 class="disp" id="t-res" style="font-size:clamp(1.6rem,3vw,2.3rem);margin-top:8px">Números do seu público, não promessas</h2>
+      <p style="color:var(--texto-suave);margin:12px 0 24px;max-width:34em">A marca parceira recebe um relatório do período, em PDF e planilha, com o que aconteceu no conteúdo que ela apresenta.</p>
+      <ul>
+        <li><span>Quem entrou<small>Inscritos por profissão e por estado.</small></span></li>
+        <li><span>Até onde foram<small>Aulas concluídas, aula a aula, e certificados emitidos.</small></span></li>
+        <li><span>Onde o profissional erra<small>Acerto por pergunta do quiz: mostra ao seu time técnico o que ainda gera dúvida na aplicação.</small></span></li>
+        <li><span>Com quem falar<small>Contato de quem autorizou ser procurado pela sua marca.</small></span></li>
+      </ul>
+    </div>
+    <div class="painel" aria-label="Exemplo do relatório da marca parceira">
+      <p class="rotulo" style="margin-bottom:6px">Relatório da marca · o que vem nele</p>
+      <div class="lin"><span>Público por profissão e estado</span><b>✓</b></div>
+      <div class="lin"><span>Funil por aula</span><b>✓</b></div>
+      <div class="lin"><span>Acerto por pergunta do quiz</span><b>✓</b></div>
+      <div class="lin"><span>Certificados emitidos</span><b>✓</b></div>
+      <div class="lin"><span>Evolução mês a mês</span><b>✓</b></div>
+      <div class="lin"><span>Contatos autorizados</span><b>✓</b></div>
+      <div class="lin"><span>Formatos</span><b>PDF · planilha</b></div>
+      <p class="priv">Só números somados. Nome e contato chegam à marca apenas quando a própria pessoa autoriza, e ela pode retirar a autorização quando quiser.</p>
     </div>
   </div>
 </section>
 
 <section class="sec" aria-labelledby="t-como">
   <div class="wrap">
-    <div class="sec-head"><div><p class="rotulo">Como funciona</p><h2 class="disp" id="t-como">Da conversa à publicação</h2></div></div>
+    <div class="sec-head"><div><p class="rotulo">Como funciona</p><h2 class="disp" id="t-como">Da conversa ao relatório</h2></div></div>
     <ol class="etapas">
-      <li><b>Conversa</b><span>Entendemos o produto, o público e o objetivo da marca.</span></li>
-      <li><b>Trilha e formato</b><span>Escolhemos a trilha e onde a marca aparece.</span></li>
-      <li><b>Produção</b><span>O conteúdo técnico é feito junto com o seu time.</span></li>
-      <li><b>Publicação</b><span>Aulas, e-books e relatório chegam aos profissionais.</span></li>
+      <li><b>Conversa de 30 minutos</b><span>Entendemos o produto, o público e o resultado que a marca quer.</span></li>
+      <li><b>Proposta sob medida</b><span>Formatos, entregas e cronograma pensados para o seu objetivo.</span></li>
+      <li><b>Produção com o seu time</b><span>O conteúdo técnico é feito junto com a sua equipe e aprovado por ela.</span></li>
+      <li><b>Publicação e números</b><span>O conteúdo chega aos profissionais e você recebe o relatório do período.</span></li>
     </ol>
   </div>
 </section>
@@ -156,10 +218,82 @@
     <div class="fundador">
       <div>
         <p class="rotulo">Parceiro fundador</p>
-        <h2 class="disp" id="t-fund">As primeiras marcas de cada trilha entram com condição de lançamento.</h2>
-        <p>Formatos e valores sob consulta. Fale direto com a gente pelo WhatsApp.</p>
+        <h2 class="disp" id="t-fund">As primeiras marcas entram com condição de lançamento.</h2>
+        <p>Vagas limitadas por categoria de produto. Fale com a gente e veja se a sua ainda está aberta.</p>
       </div>
-      <a class="btn btn-wa" href="https://wa.me/5551999713119?text=Ol%C3%A1!%20Quero%20saber%20sobre%20a%20cota%20de%20parceiro%20fundador%20da%20ConstruExpert." target="_blank" rel="noopener" data-cta="b2b-fundador">Quero ser parceiro fundador</a>
+      <a class="btn btn-y" href="#contato" data-cta="b2b-fundador">Quero ser parceiro fundador</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec light" id="contato" aria-labelledby="t-contato">
+  <div class="wrap contato-grid">
+    <div>
+      <p class="rotulo">Fale com o comercial</p>
+      <h2 class="disp" id="t-contato">Agende uma conversa de 30 minutos.</h2>
+      <p class="tese">Conte um pouco sobre a sua marca. A gente responde pelo WhatsApp ou por e-mail para marcar o melhor horário.</p>
+      <div class="diretos">
+        <span>WhatsApp comercial: <a href="https://wa.me/5551999713119?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20Para%20marcas%20da%20ConstruExpert%20e%20quero%20conversar%20sobre%20uma%20parceria." target="_blank" rel="noopener" data-cta="b2b-whatsapp-direto">(51) 99971-3119</a></span>
+        <span>E-mail: <a href="mailto:contato.construexpert@gmail.com?subject=Parceria%20ConstruExpert" data-cta="b2b-email-direto">contato.construexpert@gmail.com</a></span>
+      </div>
+    </div>
+    <form class="form" id="form-marca" novalidate>
+      <label>Seu nome<input name="nome" autocomplete="name" required></label>
+      <label>Empresa ou marca<input name="empresa" autocomplete="organization" required></label>
+      <label>Cargo <span class="opc">(opcional)</span><input name="cargo" autocomplete="organization-title"></label>
+      <label>Tipo de empresa
+        <select name="tipo">
+          <option value="">Selecione</option>
+          <option>Fabricante</option>
+          <option>Distribuidor</option>
+          <option>Varejo / loja</option>
+          <option>Software ou serviço</option>
+          <option>Outro</option>
+        </select>
+      </label>
+      <label class="cheio">O que a sua marca quer alcançar?
+        <select name="objetivo">
+          <option value="">Selecione</option>
+          <option>Treinar aplicadores e reduzir retrabalho</option>
+          <option>Ser especificada por engenheiros e arquitetos</option>
+          <option>Ganhar a recomendação do balcão</option>
+          <option>Lançar um produto novo</option>
+          <option>Gerar contatos de profissionais</option>
+          <option>Ainda estou conhecendo</option>
+        </select>
+      </label>
+      <label class="cheio">Produto ou linha que quer destacar <span class="opc">(opcional)</span><textarea name="mensagem" placeholder="Ex.: argamassa colante, linha de impermeabilizantes, software de obra"></textarea></label>
+      <div class="cheio botoes">
+        <button class="btn btn-wa" type="submit" data-canal="whatsapp">Enviar pelo WhatsApp</button>
+        <button class="btn btn-mail" type="submit" data-canal="email">Enviar por e-mail</button>
+      </div>
+      <p class="cheio erro" id="form-erro" role="alert" hidden>Preencha o seu nome e a empresa.</p>
+      <p class="cheio aviso">Ao enviar, abrimos o WhatsApp ou o seu e-mail com a mensagem pronta. Nada fica gravado nesta página.</p>
+    </form>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="t-faq">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="rotulo">Perguntas</p><h2 class="disp" id="t-faq">Antes da conversa</h2></div></div>
+    <div class="faq">
+      <details><summary>Quanto custa?</summary><p>Depende dos formatos, da produção e do período no ar. A proposta é montada depois da conversa, para o seu objetivo. As primeiras marcas entram com condição de parceiro fundador.</p></details>
+      <details><summary>Quem produz o conteúdo?</summary><p>A ConstruExpert, junto com o time técnico da sua marca. A marca revisa e aprova as informações técnicas do produto antes da publicação.</p></details>
+      <details><summary>A marca recebe os contatos dos alunos?</summary><p>Sim, de quem autorizar no cadastro ser procurado pela sua marca. De quem não autorizar, a marca vê apenas números somados, sem nomes.</p></details>
+      <details><summary>O patrocínio muda os dados do Termômetro ou do Relatório?</summary><p>Não. Os dados e as conclusões são independentes, e o conteúdo patrocinado é sempre identificado como tal.</p></details>
+      <details><summary>Minha empresa se encaixa?</summary><p>Fabricantes, distribuidores, lojas, softwares e serviços para a construção. Se o seu produto precisa ser bem aplicado, especificado ou recomendado, vale a conversa.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cta" aria-labelledby="t-cta">
+  <div class="wrap">
+    <div>
+      <h2 class="disp" id="t-cta">Sua marca na formação de quem constrói.</h2>
+      <p>30 minutos para entender o seu produto e mostrar como a parceria funciona.</p>
+    </div>
+    <div class="acoes-cta">
+      <a class="btn btn-k" href="#contato" data-cta="b2b-final">Agendar conversa</a>
     </div>
   </div>
 </section>
@@ -177,15 +311,15 @@
         <ul>
           <li><a href="../termometro/">Termômetro</a></li>
           <li><a href="../relatorio/">Relatório de Mercado</a></li>
-          <li><a href="../materiais/">Materiais grátis</a></li>
+          <li><a href="../escola/">Escola</a></li>
           <li><a href="../metodologia/">Metodologia</a></li>
         </ul>
       </div>
       <div>
         <h3>Fale com a gente</h3>
         <ul>
-          <li><a href="../para-marcas/">Para marcas e patrocínio</a></li>
-          <li><a href="https://wa.me/5551999713119?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20ConstruExpert%20e%20quero%20conhecer%20as%20trilhas%20patrocinadas." target="_blank" rel="noopener">WhatsApp comercial</a></li>
+          <li><a href="#contato">Para marcas e patrocínio</a></li>
+          <li><a href="https://wa.me/5551999713119?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20ConstruExpert%20e%20quero%20falar%20sobre%20parcerias%20para%20a%20minha%20marca." target="_blank" rel="noopener">WhatsApp comercial</a></li>
           <li><a href="https://chat.whatsapp.com/HiWnnU9bLOwJQwbIWMs6zj" target="_blank" rel="noopener">Grupo no WhatsApp</a></li>
           <li><a href="https://construexpert.substack.com/subscribe?utm_source=site&amp;utm_medium=rodape" target="_blank" rel="noopener">Newsletter no Substack</a></li>
         </ul>
@@ -203,5 +337,30 @@
 </footer>
 <script src="../assets/site.js" defer></script>
 <script src="../assets/empresa.js" defer></script>
+<script>
+/* Formulário de contato B2B: monta a mensagem e abre o WhatsApp comercial ou o e-mail. Não grava nada. */
+(function(){
+  var f=document.getElementById("form-marca"), erro=document.getElementById("form-erro"), canal="whatsapp";
+  if(!f) return;
+  f.querySelectorAll("button[data-canal]").forEach(function(b){ b.addEventListener("click",function(){ canal=b.dataset.canal; }); });
+  f.addEventListener("submit",function(ev){
+    ev.preventDefault();
+    var v=function(n){ return (f.elements[n].value||"").trim(); };
+    if(!v("nome")||!v("empresa")){ erro.hidden=false; (v("nome")?f.elements.empresa:f.elements.nome).focus(); return; }
+    erro.hidden=true;
+    var linhas=["Olá! Vim pela página Para marcas da ConstruExpert e quero agendar uma conversa.",
+      "Nome: "+v("nome")+(v("cargo")?" ("+v("cargo")+")":""),
+      "Empresa: "+v("empresa")+(v("tipo")?" · "+v("tipo"):"")];
+    if(v("objetivo")) linhas.push("Objetivo: "+v("objetivo"));
+    if(v("mensagem")) linhas.push("Produto: "+v("mensagem"));
+    var texto=linhas.join("\n");
+    if(canal==="email"){
+      location.href="mailto:contato.construexpert@gmail.com?subject="+encodeURIComponent("Parceria ConstruExpert · "+v("empresa"))+"&body="+encodeURIComponent(texto);
+    } else {
+      window.open("https://wa.me/5551999713119?text="+encodeURIComponent(texto),"_blank","noopener");
+    }
+  });
+})();
+</script>
 </body>
 </html>

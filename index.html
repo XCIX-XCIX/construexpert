@@ -69,10 +69,16 @@
 .passos b{display:block;font-size:1.05rem}
 .passos span{color:var(--texto-suave);font-size:.9rem}
 
+.b2b{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center;background:var(--superficie);border:1px solid var(--linha);border-left:4px solid var(--marca);border-radius:12px;padding:30px}
+.b2b h2{font-size:clamp(1.5rem,2.8vw,2.1rem);margin-top:8px}
+.b2b p:not(.rotulo){color:var(--texto-suave);margin-top:10px;max-width:40em}
+.b2b-acoes{display:flex;gap:10px;flex-wrap:wrap}
+
 @media (max-width:960px){
   .hero-grid{grid-template-columns:1fr;gap:36px}
   .caminhos,.passos{grid-template-columns:1fr}
   .produtos{grid-template-columns:1fr}
+  .b2b{grid-template-columns:1fr}
 }
 @media (max-width:620px){
   .hero{padding:40px 0}
@@ -85,11 +91,11 @@
 <header class="top">
   <div class="wrap">
     <a class="logo" href="./" aria-label="ConstruExpert, página inicial"><img src="marca/logo-branco.svg" alt="ConstruExpert" width="136" height="38"></a>
-    <nav class="nav" aria-label="Principal"><a href="termometro/">Termômetro</a><a href="relatorio/">Relatório</a><a href="materiais/">Materiais grátis</a><a href="para-marcas/">Para marcas</a></nav>
+    <nav class="nav" aria-label="Principal"><a href="termometro/">Termômetro</a><a href="relatorio/">Relatório</a><a href="escola/">Escola</a><a href="para-marcas/">Para marcas</a></nav>
     <a class="btn btn-y btn-sm" href="escola/?utm_source=site&amp;utm_medium=inicio&amp;utm_campaign=cta-topo">Acesso grátis</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-mob" aria-label="Abrir menu"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
   </div>
-  <nav class="menu-mob" id="menu-mob" aria-label="Menu"><a href="termometro/">Termômetro</a><a href="relatorio/">Relatório</a><a href="materiais/">Materiais grátis</a><a href="para-marcas/">Para marcas</a><a href="metodologia/">Metodologia</a></nav>
+  <nav class="menu-mob" id="menu-mob" aria-label="Menu"><a href="termometro/">Termômetro</a><a href="relatorio/">Relatório</a><a href="escola/">Escola</a><a href="para-marcas/">Para marcas</a><a href="metodologia/">Metodologia</a></nav>
 </header>
 
 <main id="topo">
@@ -98,12 +104,12 @@
     <div>
       <p class="rotulo">ConstruExpert · dados e formação para a construção civil</p>
       <h1 class="disp" id="t-hero">Os números da construção e <span class="marca-a">o que fazer com eles</span> na obra.</h1>
-      <p class="tese">Um termômetro do setor atualizado todo dia, um relatório de mercado todo mês e materiais práticos para quem constrói, vende e especifica. Tudo gratuito.</p>
+      <p class="tese">Um termômetro do setor atualizado todo dia, um relatório de mercado todo mês e uma escola com e-books e minicursos com certificado para quem constrói, vende e especifica. Comece de graça.</p>
       <div class="acoes">
         <a class="btn btn-y" href="escola/?utm_source=site&amp;utm_medium=inicio&amp;utm_campaign=hero">Criar acesso grátis</a>
         <a class="btn btn-o" href="termometro/">Ver o Termômetro</a>
       </div>
-      <p class="como">Cadastro gratuito na escola ConstruExpert, com nome, e-mail e WhatsApp.</p>
+      <p class="como">Cadastro gratuito na Escola ConstruExpert, só com o seu e-mail.</p>
     </div>
     <a class="termo" href="termometro/" aria-labelledby="t-termo">
       <div class="termo-top">
@@ -132,9 +138,9 @@
   <div class="wrap">
     <div class="sec-head"><div><p class="rotulo">Por onde começar</p><h2 class="disp" id="t-cam">O que você procura?</h2></div></div>
     <nav class="caminhos" aria-label="Por onde começar">
-      <a class="caminho" href="materiais/"><span class="quem">Pedreiro, mestre, empreiteiro, técnico</span><b>Trabalho em obra</b><span>Seis e-books práticos para orçar, cobrar, conferir o serviço e conseguir mais clientes.</span><em>Ver os e-books grátis →</em></a>
+      <a class="caminho" href="escola/?utm_source=site&amp;utm_medium=inicio&amp;utm_campaign=caminho-obra"><span class="quem">Pedreiro, mestre, empreiteiro, técnico</span><b>Trabalho em obra</b><span>E-books e minicursos práticos para orçar, cobrar, conferir o serviço e conseguir mais clientes, com certificado.</span><em>Entrar na escola grátis →</em></a>
       <a class="caminho" href="relatorio/"><span class="quem">Construtora, loja, engenheiro, arquiteto</span><b>Acompanho o mercado</b><span>O Relatório de Mercado explica todo dia 15 o que mudou em custo, juros e demanda, e o que fazer com isso.</span><em>Ver o relatório do mês →</em></a>
-      <a class="caminho" href="para-marcas/"><span class="quem">Fabricante, distribuidor, varejo</span><b>Represento uma marca</b><span>Patrocine uma trilha de conteúdo técnico e fale com quem compra e especifica no momento da escolha.</span><em>Conhecer as trilhas →</em></a>
+      <a class="caminho" href="para-marcas/#contato"><span class="quem">Fabricante, distribuidor, varejo</span><b>Represento uma marca</b><span>Sua marca ensinando quem compra, aplica e especifica, com números do seu público todo mês.</span><em>Falar com o comercial →</em></a>
     </nav>
   </div>
 </section>
@@ -152,11 +158,12 @@
         <img class="capa" src="relatorio/img/capa-2026-11.jpg" alt="Capa do Relatório de Mercado de novembro de 2026" width="96" height="136" loading="lazy">
       </article>
       <article class="produto">
-        <div><p class="tag">6 e-books · grátis</p><h3>Materiais para o canteiro</h3><p>Orçamento, checklists de serviço e de segurança, leitura de planta e como ser encontrado por novos clientes.</p><a class="link-seta" href="materiais/">Baixar os e-books</a></div>
+        <div><p class="tag">6 e-books · grátis</p><h3>Materiais para o canteiro</h3><p>Orçamento, checklists de serviço e de segurança, leitura de planta e como ser encontrado por novos clientes.</p><a class="link-seta" href="escola/?utm_source=site&amp;utm_medium=inicio&amp;utm_campaign=ebooks">Baixar os e-books</a></div>
         <div class="big">6</div>
       </article>
       <article class="produto">
-        <div><p class="tag">Lista de espera</p><h3>Minicursos em vídeo</h3><p>Cada e-book vai virar um minicurso curto, com os modelos para usar no dia seguinte. Quem está na lista sabe primeiro e entra com condição de lançamento.</p><a class="link-seta" href="materiais/#minicursos">Entrar na lista</a></div>
+        <div><p class="tag">Escola · com certificado</p><h3>Minicursos ConstruExpert</h3><p>Aulas curtas pelo celular, quiz e certificado com código de verificação. O primeiro, Como orçar e cobrar, já está aberto, e os próximos chegam para quem tem cadastro.</p><a class="link-seta" href="escola/?utm_source=site&amp;utm_medium=inicio&amp;utm_campaign=minicursos">Começar agora</a></div>
+        <div class="big">✓</div>
       </article>
     </div>
   </div>
@@ -167,9 +174,25 @@
     <div class="sec-head"><div><p class="rotulo">Acesso grátis</p><h2 class="disp" id="t-passos">Um cadastro, tudo liberado</h2><p>Cadastro gratuito na Escola ConstruExpert, só com o seu e-mail.</p></div></div>
     <ol class="passos">
       <li><b>Cadastre-se grátis</b><span>Digite o seu e-mail e entre pelo link que chega na hora, sem senha.</span></li>
-      <li><b>Baixe o que precisar</b><span>O Relatório de Mercado do mês e os seis e-books ficam na sua área da escola.</span></li>
-      <li><b>Receba as novidades</b><span>Aviso da edição nova todo dia 15 e dos minicursos assim que abrirem.</span></li>
+      <li><b>Estude e baixe</b><span>Relatório de Mercado, e-books e minicursos ficam na sua área da escola, com certificado ao concluir.</span></li>
+      <li><b>Receba as novidades</b><span>Aviso da edição nova todo dia 15 e de cada curso novo assim que abrir.</span></li>
     </ol>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="t-marcas">
+  <div class="wrap">
+    <div class="b2b">
+      <div>
+        <p class="rotulo">Para fabricantes, distribuidores e varejo</p>
+        <h2 class="disp" id="t-marcas">Sua marca ensinando quem compra e especifica.</h2>
+        <p>Conteúdo técnico com a sua solução aplicada na obra, na escola e na rede da Construsul e da Construsul BC. Você recebe os números do seu público e o contato de quem autorizar.</p>
+      </div>
+      <div class="b2b-acoes">
+        <a class="btn btn-y" href="para-marcas/#contato" data-cta="home-b2b">Agendar uma conversa</a>
+        <a class="btn btn-o" href="para-marcas/">Como funciona</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -177,7 +200,7 @@
   <div class="wrap">
     <div>
       <h2 class="disp" id="t-cta">Comece hoje, de graça.</h2>
-      <p>Relatório de Mercado, e-books e aviso dos minicursos num cadastro só.</p>
+      <p>Relatório de Mercado, e-books e minicurso com certificado num cadastro só.</p>
     </div>
     <div class="acoes-cta">
       <a class="btn btn-k" href="escola/?utm_source=site&amp;utm_medium=inicio&amp;utm_campaign=cta-final">Criar acesso grátis</a>
@@ -198,15 +221,15 @@
         <ul>
           <li><a href="termometro/">Termômetro</a></li>
           <li><a href="relatorio/">Relatório de Mercado</a></li>
-          <li><a href="materiais/">Materiais grátis</a></li>
+          <li><a href="escola/">Escola</a></li>
           <li><a href="metodologia/">Metodologia</a></li>
         </ul>
       </div>
       <div>
         <h3>Fale com a gente</h3>
         <ul>
-          <li><a href="para-marcas/">Para marcas e patrocínio</a></li>
-          <li><a href="https://wa.me/5551999713119?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20ConstruExpert%20e%20quero%20conhecer%20as%20trilhas%20patrocinadas." target="_blank" rel="noopener">WhatsApp comercial</a></li>
+          <li><a href="para-marcas/#contato">Para marcas e patrocínio</a></li>
+          <li><a href="https://wa.me/5551999713119?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20ConstruExpert%20e%20quero%20falar%20sobre%20parcerias%20para%20a%20minha%20marca." target="_blank" rel="noopener">WhatsApp comercial</a></li>
           <li><a href="https://chat.whatsapp.com/HiWnnU9bLOwJQwbIWMs6zj" target="_blank" rel="noopener">Grupo no WhatsApp</a></li>
           <li><a href="https://construexpert.substack.com/subscribe?utm_source=site&amp;utm_medium=rodape" target="_blank" rel="noopener">Newsletter no Substack</a></li>
         </ul>
