@@ -80,7 +80,7 @@ SUPABASE_ANON_KEY: "a-chave-anon-public",
    - `como-ser-encontrado.pdf`
 
    Os PDFs saíram do site, mas continuam no histórico do git. Para recuperá-los: `git show main:materiais/como-ser-encontrado.pdf > como-ser-encontrado.pdf` (um por arquivo).
-3. Para o Kit (exemplo), envie os arquivos reais em `kits/kit-de-gestao/` com os nomes de `aulas_conteudo.arquivo_path`, ou mude o caminho na tabela.
+3. Kit Orçar, Cobrar e Controlar a Obra (slug `kit-de-gestao`): a planilha sobe pela Área do fundador (aula 1, Material); os links de duplicar do Notion vão no texto das aulas 2 e 3 e viram link clicável.
 
 O site nunca recebe o endereço permanente. Ele pede uma URL assinada que vale 60 segundos, e o Storage só assina para quem tem acesso ativo ao produto.
 

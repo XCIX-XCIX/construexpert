@@ -183,15 +183,23 @@
   var TIPOS = {ebook:"E-book", relatorio:"Relatório", minicurso:"Minicurso", curso:"Curso", trilha:"Trilha", kit:"Kit"};
   var PERFIS = {"pedreiro-pintor":"Pedreiro e pintor", "eletricista-encanador":"Eletricista e encanador", "mestre-obras":"Mestre de obras", "engenheiro-arquiteto":"Engenheiro e arquiteto", "loja-industria":"Loja e indústria", "outro":"Outro", "outros":"Outros (grupos pequenos)", "nao_informado":"Não informado"};
   function data(iso){ try{ return new Date(iso).toLocaleDateString("pt-BR", {day:"2-digit", month:"long", year:"numeric"}); }catch(e){ return iso; } }
-  /* Texto de aula: parágrafos, "## título" e "- item". Sempre como texto (nunca HTML). */
+  /* Texto de aula: parágrafos, "## título" e "- item". Sempre como texto (nunca HTML).
+     Endereços https:// viram link clicável (abre em outra aba); o resto continua texto puro. */
+  function comLinks(s){
+    return s.split(/(https:\/\/[^\s<>"]+)/).map(function(p, i){
+      if(i % 2 === 0) return p;
+      var fim = (p.match(/[.,;:!?)]+$/) || [""])[0], url = fim ? p.slice(0, -fim.length) : p;
+      return [el("a", {class:"link", href:url, target:"_blank", rel:"noopener", text:url}), fim];
+    }).reduce(function(a, b){ return a.concat(b); }, []).filter(function(x){ return x !== ""; });
+  }
   function textoAula(t){
     var frag = document.createDocumentFragment(), lista = null;
     (t || "").split(/\n/).forEach(function(l){
       l = l.trim();
       if(!l){ lista = null; return; }
       if(/^##\s+/.test(l)){ lista = null; frag.appendChild(el("h3", {text: l.replace(/^##\s+/, "")})); return; }
-      if(/^-\s+/.test(l)){ if(!lista){ lista = el("ul"); frag.appendChild(lista); } lista.appendChild(el("li", {text: l.replace(/^-\s+/, "")})); return; }
-      lista = null; frag.appendChild(el("p", {text: l}));
+      if(/^-\s+/.test(l)){ if(!lista){ lista = el("ul"); frag.appendChild(lista); } lista.appendChild(el("li", {}, comLinks(l.replace(/^-\s+/, "")))); return; }
+      lista = null; frag.appendChild(el("p", {}, comLinks(l)));
     });
     return frag;
   }
