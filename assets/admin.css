@@ -31,3 +31,39 @@
 .adm-mini-lista li{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .adm-sub-bloco select,.adm-sub-bloco input[type=file]{min-height:38px;max-width:100%}
 .adm-sub-bloco .adm-item textarea{min-height:64px}
+/* Mapa de Dores */
+.adm-nota{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:28px;padding:0 6px;border-radius:8px;background:#f0efeb;font-weight:800;font-family:var(--titulo)}
+.adm-nota.forte{background:var(--marca);color:#0B0B0B}
+.adm-dores-lista{display:grid;gap:10px;padding-left:20px;margin:0}
+.adm-dores-lista li{line-height:1.5}
+.adm-dores-texto{max-width:70ch;line-height:1.6}
+/* Ferramentas da equipe: metas, pautas e redes, feira, funil */
+.adm-metas{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.adm-meta{border:1px solid var(--linha);border-radius:var(--raio);padding:16px 18px;background:#fff;display:grid;gap:8px}
+.adm-meta.atrasada{border-color:#f5c2bc;background:#fdf5f4}
+.adm-meta-num b{font-family:var(--titulo);font-size:2rem;font-weight:800;line-height:1}
+.adm-meta-num span{margin-left:6px;color:var(--texto-fraco);font-size:.9rem}
+.adm-meta-rot{font-weight:600;line-height:1.3}
+.adm-meta .barra{height:8px;border-radius:999px;background:#efece6;overflow:hidden}
+.adm-meta .meta{font-size:.84rem;color:var(--texto-fraco)}
+.adm-mes{font-family:var(--titulo);font-size:1rem;font-weight:700;margin:18px 0 8px;color:var(--texto-suave)}
+.adm-pauta{border:1px solid var(--linha);border-radius:var(--raio);background:#fff}
+.adm-pauta summary{list-style:none;cursor:pointer;display:flex;gap:14px;align-items:center;padding:14px 16px;flex-wrap:wrap}
+.adm-pauta summary::-webkit-details-marker{display:none}
+.adm-pauta[open] summary{border-bottom:1px solid var(--linha)}
+.adm-pauta-data{font:700 .82rem/1 var(--sans);letter-spacing:.03em;min-width:118px;color:var(--texto-suave)}
+.adm-pauta-tit{flex:1 1 300px;display:grid;gap:3px}
+.adm-pauta-tit .meta{font-size:.84rem;color:var(--texto-fraco)}
+.adm-pauta-corpo{padding:14px 16px 18px}
+.adm-kit{border:1px solid var(--linha);border-radius:var(--raio);background:var(--fundo-2);padding:16px 18px;display:grid;gap:10px}
+.adm-kit .meta{font-size:.84rem;color:var(--texto-fraco);margin:0}
+.adm-copia{border:1px solid #e3dfd7;border-radius:12px;background:#fff;overflow:hidden}
+.adm-copia-topo{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-bottom:1px solid #eeeae2}
+.adm-copia pre{margin:0;padding:12px 14px;white-space:pre-wrap;word-break:break-word;font:14px/1.5 var(--sans);max-height:260px;overflow:auto}
+.adm-roteiros{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.adm-funil{align-items:flex-start}
+.adm-funil.atrasada{border-color:#f5c2bc}
+.adm-funil-campos{display:grid;grid-template-columns:repeat(2,minmax(150px,1fr));gap:4px 12px;flex:1 1 380px;align-items:end}
+.adm-funil-campos .campo{margin:0}
+.adm-funil-campos .campo input,.adm-funil-campos .campo select{min-height:42px}
+@media (max-width:760px){.adm-roteiros{grid-template-columns:1fr}.adm-funil-campos{grid-template-columns:1fr}}
