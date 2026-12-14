@@ -1,4 +1,4 @@
-/* Área do fundador (/admin/): resumo, alunos, vendas, cadastros do Relatório, cursos e materiais, acessos e equipe.
+/* Área do fundador (/admin/): resumo e metas, Mapa de Dores, pautas e redes, feira de bolso, funil (só fundador), alunos, vendas, cadastros do Relatório, cursos e materiais, acessos e equipe.
    Só funciona para quem tem papel "admin" no banco: todas as funções (admin_*) conferem isso no servidor.
    Arquivos vão direto ao Storage do Supabase com o login do fundador (bucket privado "conteudo" e público "capas"). */
 (function(){
@@ -7,7 +7,7 @@
   var C = window.CE_CONFIG || {}, URL_SB = (C.SUPABASE_URL || "").replace(/\/+$/, ""), CHAVE = C.SUPABASE_ANON_KEY || "";
   if(!CE.configurado()){ CE.avisoNaoConfigurado(raiz); return; }
 
-  var ABAS = [["resumo","Resumo"],["alunos","Alunos"],["vendas","Vendas"],["relatorio","Cadastros do Relatório"],["cursos","Cursos e materiais"],["patrocinadores","Patrocinadores"],["equipe","Acessos e equipe"],["escola","Proteção e indicação"]];
+  var ABAS = [["resumo","Resumo"],["dores","Mapa de Dores"],["pautas","Pautas e redes"],["feira","Feira de bolso"],["funil","Funil de marcas"],["alunos","Alunos"],["vendas","Vendas"],["relatorio","Cadastros do Relatório"],["cursos","Cursos e materiais"],["patrocinadores","Patrocinadores"],["equipe","Acessos e equipe"],["escola","Proteção e indicação"]];
   var FUNCOES = (C.FUNCOES_URL || (URL_SB ? URL_SB + "/functions/v1" : "")).replace(/\/+$/, "");
   var OBJETIVOS = [["cobrar-melhor","Cobrar melhor"],["mais-clientes","Conseguir mais clientes"],["seguranca","Segurança"],["ler-projeto","Ler planta e projeto"],["gestao-obra","Organizar a obra"],["tecnica","Técnica de execução"]];
   var VOZES = [["a","Ana"],["b","Bruno"],["c","Carla"]];
@@ -24,10 +24,12 @@
     sem_chave_voz:"O gerador de voz ainda não foi ligado: falta a chave do serviço de voz no Supabase (veja a aba Proteção e indicação).",
     nome_obrigatorio:"Preencha o nome da marca.", slug_invalido:"O endereço (slug) só pode ter letras minúsculas, números e hífen.",
     patrocinadores_slug_key:"Já existe uma marca com esse endereço (slug).", logo_invalido:"O logo precisa ser um link https (ou envie o arquivo).",
-    aula_sem_texto:"Esta aula não tem texto para virar áudio. Escreva o texto (ou o roteiro) da aula e salve antes."
+    aula_sem_texto:"Esta aula não tem texto para virar áudio. Escreva o texto (ou o roteiro) da aula e salve antes.",
+    pergunta_curta:"Escreva a pergunta inteira, do jeito que o profissional falou.", status_invalido:"Situação inválida.",
+    marca_nao_encontrada:"Marca não encontrada no funil.", meta_nao_encontrada:"Meta não encontrada."
   };
   var painel, abaAtual = "resumo", dados = {}, PAPEL = null;
-  var ABAS_GERENTE = ["resumo", "relatorio", "cursos", "patrocinadores"];
+  var ABAS_GERENTE = ["resumo", "dores", "pautas", "feira", "relatorio", "cursos", "patrocinadores"];
   function fundador(){ return PAPEL === "admin"; }
 
   /* ---------- utilidades ---------- */
@@ -80,7 +82,7 @@
     raiz.innerHTML = "";
     raiz.appendChild(el("p", {class:"rotulo", text:"Escola ConstruExpert"}));
     raiz.appendChild(el("h1", {class:"t-disp", id:"t-admin", style:"font-size:clamp(2rem,6vw,3rem);margin-top:10px", text: fundador() ? "Área do fundador" : "Área da equipe"}));
-    if(!fundador()) raiz.appendChild(el("p", {class:"suave", style:"margin-top:6px", text:"Acesso de gerente: conteúdo, marcas e cadastros. Vendas, alunos, preços e acessos ficam com o fundador."}));
+    if(!fundador()) raiz.appendChild(el("p", {class:"suave", style:"margin-top:6px", text:"Acesso de gerente: metas, Mapa de Dores, pautas e redes, feira, conteúdo, marcas e cadastros. Vendas, alunos, funil, preços e acessos ficam com o fundador."}));
     var abas = el("div", {class:"adm-abas", role:"tablist"});
     ABAS.filter(function(a){ return fundador() || ABAS_GERENTE.indexOf(a[0]) >= 0; }).forEach(function(a){
       abas.appendChild(el("button", {type:"button", role:"tab", "aria-selected": a[0] === abaAtual ? "true" : "false", text:a[1], onclick:function(){
@@ -95,13 +97,15 @@
   }
   function abrir(){
     painel.innerHTML = ""; painel.appendChild(el("p", {class:"carregando", text:"Carregando…"}));
-    ({resumo:resumo, alunos:alunos, vendas:vendas, relatorio:relatorio, cursos:cursos, patrocinadores:patrocinadores, equipe:equipe, escola:escola})[abaAtual]()
+    ({resumo:resumo, dores:mapaDores, pautas:pautas, feira:feira, funil:funil, alunos:alunos, vendas:vendas, relatorio:relatorio, cursos:cursos, patrocinadores:patrocinadores, equipe:equipe, escola:escola})[abaAtual]()
       .catch(function(e){ painel.innerHTML = ""; CE.aviso(painel, msgErro(e), "erro"); console.warn(e); });
   }
 
   function resumo(){
-    return CE.rpc("admin_resumo").then(function(r){
+    return Promise.all([CE.rpc("admin_resumo"), CE.rpc("equipe_metas").catch(function(){ return []; })]).then(function(rr){
+      var r = rr[0], metas = rr[1] || [];
       painel.innerHTML = "";
+      if(metas.length) painel.appendChild(blocoMetas(metas));
       var n = function(v, t){ return el("div", {class:"numero"}, [el("b", {text:String(v)}), el("span", {text:t})]); };
       painel.appendChild(el("div", {class:"adm-num"}, [
         n(r.alunos, "alunos cadastrados"), n(r.alunos_7d, "alunos novos em 7 dias"),
@@ -114,6 +118,326 @@
       ])));
       painel.appendChild(el("p", {class:"pequeno suave", style:"margin-top:14px", text:"Números ao vivo do banco. As vendas também aparecem no painel do Asaas."}));
     });
+  }
+
+  /* ---------- Mapa de Dores ----------
+     Toda segunda, 7h11, a tarefa Mapa de Dores grava a semana na tabela mapa_dores (Supabase).
+     O relatório completo continua no Notion (link "Abrir o relatório no Notion"). */
+  var DIAS = ["DOM","SEG","TER","QUA","QUI","SEX","SÁB"];
+  function diaSemana(iso){ var p = String(iso).slice(0, 10).split("-"); return DIAS[new Date(+p[0], +p[1] - 1, +p[2]).getDay()] + " " + dataCurta(iso); }
+  function linkFora(texto, url){ return url ? el("a", {href:url, target:"_blank", rel:"noopener", text:texto}) : texto; }
+  function mapaDores(){
+    return Promise.all([CE.rpc("equipe_mapa_dores", {p_limite: 12}), CE.rpc("equipe_dores_anotadas", {p_limite: 30})]).then(function(rr){
+      var semanas = rr[0], anotadas = rr[1] || [];
+      painel.innerHTML = "";
+      painel.appendChild(blocoAnotarDor(anotadas, "WhatsApp", function(){ mapaDores(); }));
+      painel.appendChild(el("h2", {class:"adm-sub", text:"Relatório da semana"}));
+      if(!semanas || !semanas.length){ painel.appendChild(el("p", {class:"vazio", text:"O Mapa de Dores ainda não gravou nenhuma semana aqui. Ele roda toda segunda às 7h11."})); return; }
+      var escolha = sel(semanas.map(function(s){ return [s.semana, "Semana de " + dataCurta(s.semana)]; }), semanas[0].semana);
+      var corpo = el("div", {});
+      escolha.addEventListener("change", function(){ mostrar(semanas.filter(function(s){ return s.semana === escolha.value; })[0]); });
+      painel.appendChild(el("div", {class:"adm-barra"}, [
+        el("p", {class:"suave", text:"O que os profissionais da construção estão tentando resolver, com a força de cada dor e as sugestões de troca de pauta. Quem aplica as trocas é o editor-chefe no dia 20."}),
+        campo("Semana", escolha)]));
+      painel.appendChild(corpo);
+      mostrar(semanas[0]);
+
+      function mostrar(s){
+        var d = s.dados || {}, nova = d.dores_novas || [], volt = d.voltaram || [], jan = d.janela || {}, tro = d.trocas || [], red = d.redes || [], ban = d.banco || {};
+        corpo.innerHTML = "";
+        corpo.appendChild(el("div", {class:"adm-barra"}, [el("p", {}, [el("b", {text:"Semana de " + dataCurta(s.semana) + ". "}), s.resumo || ""]),
+          s.notion_url ? el("a", {class:"btn btn-sm btn-preto", href:s.notion_url, target:"_blank", rel:"noopener", text:"Abrir o relatório no Notion"}) : null]));
+        var n = function(v, t){ return el("div", {class:"numero"}, [el("b", {text:String(v)}), el("span", {text:t})]); };
+        corpo.appendChild(el("div", {class:"adm-num"}, [n(nova.length, "dores novas"), n(volt.length, "dores que voltaram"),
+          n(nova.filter(function(x){ return x.urgente; }).length, "urgentes"), n(tro.length, "sugestões de troca")]));
+
+        corpo.appendChild(el("h2", {class:"adm-sub", text:"Dores novas"}));
+        corpo.appendChild(tabela(["Nota","Dor","Escritor","Produto ligado","Evidência"], nova.slice().sort(function(a, b){ return (b.pontuacao || 0) - (a.pontuacao || 0); }).map(function(x){
+          return [el("span", {class:"adm-nota" + ((x.pontuacao || 0) >= 17 ? " forte" : ""), text:String(x.pontuacao == null ? "–" : x.pontuacao)}),
+            el("span", {}, [x.urgente ? el("span", {class:"selo", style:"margin-right:6px", text:"Urgente"}) : null, linkFora(x.titulo, x.notion_url)]),
+            x.escritor + (x.tipo ? " (" + x.tipo + ")" : ""), x.produto, x.evidencia];
+        })));
+
+        corpo.appendChild(el("h2", {class:"adm-sub", text:"Dores que voltaram"}));
+        corpo.appendChild(volt.length ? el("ul", {class:"adm-dores-lista"}, volt.map(function(x){
+          return el("li", {}, [el("b", {}, [linkFora(x.titulo, x.notion_url)]), x.de != null ? " (nota de " + x.de + " para " + x.para + ")" : "", el("br"), x.texto || ""]);
+        })) : el("p", {class:"suave", text:"Nenhuma nesta semana."}));
+
+        if(d.tendencia){ corpo.appendChild(el("h2", {class:"adm-sub", text:"Tendência"})); corpo.appendChild(el("p", {class:"adm-dores-texto", text:d.tendencia})); }
+
+        corpo.appendChild(el("h2", {class:"adm-sub", text:"Pautas da janela de troca" + (jan.de ? " (" + dataCurta(jan.de) + " a " + dataCurta(jan.ate) + ")" : "")}));
+        corpo.appendChild(tabela(["Data","Pauta","Tipo","Nota"], (jan.pautas || []).map(function(p){
+          return [diaSemana(p.data), "#" + p.numero, p.tipo, (p.pontuacao == null ? "" : String(p.pontuacao)) + (p.nota ? (p.pontuacao == null ? "" : " (") + p.nota + (p.pontuacao == null ? "" : ")") : "")];
+        })));
+        if(jan.observacao) corpo.appendChild(el("p", {class:"pequeno suave", style:"margin-top:10px", text:jan.observacao}));
+
+        corpo.appendChild(el("h2", {class:"adm-sub", text:"Sugestões de troca"}));
+        corpo.appendChild(tro.length ? el("ol", {class:"adm-dores-lista"}, tro.map(function(t){
+          return el("li", {}, [t.urgente ? el("span", {class:"selo", style:"margin-right:6px", text:"Urgente"}) : null, t.texto]);
+        })) : el("p", {class:"suave", text:"Nenhuma nesta semana."}));
+        if(tro.some(function(t){ return t.urgente; })) corpo.appendChild(el("p", {class:"aviso-box", style:"margin-top:10px", text:"Há troca urgente. Para colocar antes do dia 20, o fundador pede ao Claude: aplique a troca urgente do Mapa de Dores."}));
+
+        if(red.length){
+          corpo.appendChild(el("h2", {class:"adm-sub", text:"Para as redes (resposta de 30 segundos)"}));
+          corpo.appendChild(el("div", {class:"adm-lista"}, red.map(function(r){
+            return el("div", {class:"adm-item", style:"display:block"}, [el("b", {text:r.pergunta}), el("p", {style:"margin:8px 0 6px", text:r.resposta}),
+              el("div", {class:"meta"}, ["Fonte: "].concat((r.links || []).map(function(l, i){ return [i ? " · " : "", el("a", {href:l.url, target:"_blank", rel:"noopener", text:l.rotulo})]; }).reduce(function(a, b){ return a.concat(b); }, [])))]);
+          })));
+        }
+
+        var tipos = Object.keys(ban);
+        if(tipos.length){
+          corpo.appendChild(el("h2", {class:"adm-sub", text:"Banco de Ideias: ideias sem data por Tipo"}));
+          corpo.appendChild(el("div", {class:"adm-num"}, tipos.map(function(t){ return n(ban[t], t + (ban[t] < 3 ? " (abaixo de 3)" : "")); })));
+        }
+      }
+    });
+  }
+
+
+  /* ---------- ferramentas da equipe: utilidades ---------- */
+  function copiar(texto, botaoEl){
+    var ok = function(){ var t = botaoEl.textContent; botaoEl.textContent = "Copiado"; setTimeout(function(){ botaoEl.textContent = t; }, 1600); };
+    if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(texto).then(ok, function(){ copiarVelho(texto); ok(); });
+    else { copiarVelho(texto); ok(); }
+  }
+  function copiarVelho(texto){ var t = el("textarea", {style:"position:fixed;opacity:0"}); t.value = texto; document.body.appendChild(t); t.select(); try{ document.execCommand("copy"); }catch(e){} t.remove(); }
+  function blocoCopia(rotulo, texto){
+    if(!texto) return null;
+    var b = botao("Copiar", "btn-contorno", function(){ copiar(texto, b); });
+    return el("div", {class:"adm-copia"}, [el("div", {class:"adm-copia-topo"}, [el("b", {text:rotulo}), b]), el("pre", {text:texto})]);
+  }
+  function hojeISO(){ var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  var MESES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+  var TIPOS_POST = [["", "Não sei (o Claude escolhe)"],["Conta de obra","Conta de obra (custo, preço por m², BDI)"],["Entenda","Entenda (juros, crédito, imposto, mercado)"],["Como fazer","Como fazer (canteiro, equipe, prazo, segurança)"],["Negócio","Negócio (cliente, proposta, cobrança, MEI)"]];
+
+  /* ---------- 1. Anotar uma dor (equipe) ---------- */
+  function blocoAnotarDor(anotadas, origemPadrao, depois){
+    var perg = el("textarea", {rows:"3", placeholder:"Ex.: Posso cobrar a visita para fazer o orçamento?"});
+    var origem = sel([["WhatsApp","Grupo de WhatsApp"],["Feira","Feira"],["Leitor","Leitor (e-mail, Instagram, comentário)"],["Fundador","Ideia do fundador"]], origemPadrao);
+    var ctx = inp({placeholder:"Ex.: pedreiro de Caxias, grupo de WhatsApp, 14/12"});
+    var tipo = sel(TIPOS_POST, "");
+    var box = el("div", {class:"form-box"});
+    var enviar = botao("Anotar no Banco de Ideias", "btn-preto", function(){
+      enviar.disabled = true;
+      CE.rpc("equipe_anotar_dor", {p_pergunta:perg.value, p_origem:origem.value, p_contexto:ctx.value, p_tipo:tipo.value || null}).then(function(){
+        perg.value = ""; ctx.value = ""; enviar.disabled = false;
+        avisar(box, "Anotada. Ela entra no Banco de Ideias na próxima sincronização (8h17 ou 20h17) e passa na frente do Mapa de Dores no planejamento do dia 20.", "ok");
+        if(depois) setTimeout(depois, 1400);
+      }).catch(function(e){ enviar.disabled = false; avisar(box, msgErro(e), "erro"); });
+    });
+    box.appendChild(el("h3", {text:"Anotar uma dor"}));
+    box.appendChild(el("p", {class:"suave", text:"Ouviu uma pergunta de profissional no grupo, na feira ou de um leitor? Anote do jeito que ele falou. Pelo Manual, essas perguntas passam na frente do Mapa de Dores no planejamento do dia 20."}));
+    box.appendChild(el("div", {class:"adm-form", style:"margin-top:12px"}, [campo("A pergunta, com as palavras do profissional", perg, null, "inteiro"),
+      campo("De onde veio", origem), campo("Formato do post (se souber)", tipo), campo("Quem perguntou, onde e quando", ctx, "Profissão, cidade, canal e data. Ajuda a pontuar a dor.", "inteiro")]));
+    box.appendChild(enviar);
+    if(anotadas && anotadas.length){
+      var ST = {fila:"Na fila", no_banco:"No Banco", repetida:"Já estava no Banco"};
+      box.appendChild(el("h4", {class:"adm-sub", style:"font-size:1.05rem", text:"Anotadas pela equipe"}));
+      box.appendChild(tabela(["Data","Pergunta","Origem","Quem anotou","Situação"], anotadas.map(function(d){
+        return [dataCurta(d.criado_em), d.pergunta, d.origem, d.autor_email, d.notion_url ? linkFora(ST[d.status] || d.status, d.notion_url) : (ST[d.status] || d.status)];
+      })));
+    }
+    return box;
+  }
+
+  /* ---------- 5. Metas (equipe vê, fundador muda) ---------- */
+  function blocoMetas(metas){
+    var box = el("div", {style:"margin-bottom:26px"});
+    box.appendChild(el("h2", {class:"adm-sub", style:"margin-top:0", text:"Metas do lançamento"}));
+    box.appendChild(el("div", {class:"adm-metas"}, metas.map(function(m){
+      var atual = m.atual == null ? null : Number(m.atual), alvo = m.alvo == null ? null : Number(m.alvo);
+      var pct = alvo ? Math.min(100, Math.round(100 * (atual || 0) / alvo)) : 0;
+      var faltam = m.prazo ? Math.ceil((new Date(m.prazo + "T23:59:59") - new Date()) / 86400000) : null;
+      var prazoTxt = m.prazo ? (faltam < 0 ? "prazo venceu em " + dataCurta(m.prazo) : faltam === 0 ? "prazo hoje" : "até " + dataCurta(m.prazo) + " (" + faltam + " dia" + (faltam === 1 ? "" : "s") + ")") : "sem prazo";
+      return el("div", {class:"adm-meta" + (m.prazo && faltam < 0 && alvo && atual < alvo ? " atrasada" : "")}, [
+        el("div", {class:"adm-meta-num"}, [el("b", {text: atual == null ? "–" : String(atual)}), el("span", {text: alvo == null ? "meta a definir" : "de " + alvo})]),
+        el("div", {class:"adm-meta-rot", text:m.rotulo}),
+        alvo ? el("div", {class:"barra"}, [el("i", {style:"width:" + pct + "%"})]) : null,
+        el("div", {class:"meta", text: (alvo ? pct + "% · " : "") + prazoTxt + (m.fonte === "manual" ? " · número lançado à mão" : "")})
+      ]);
+    })));
+    if(fundador()){
+      var det = el("details", {class:"adm-aula", style:"margin-top:12px"});
+      det.appendChild(el("summary", {text:"Mudar metas e prazos"}));
+      metas.forEach(function(m){
+        var alvo = inp({type:"number", min:"0", value: m.alvo == null ? "" : m.alvo}), prazo = inp({type:"date", value: m.prazo || ""});
+        var manual = m.fonte === "manual" ? inp({type:"number", min:"0", value: m.atual == null ? "" : m.atual}) : null;
+        var b = botao("Salvar", "btn-contorno", function(){
+          CE.rpc("admin_salvar_meta", {p_chave:m.chave, p_alvo: alvo.value === "" ? null : Number(alvo.value), p_prazo: prazo.value || null, p_atual_manual: manual && manual.value !== "" ? Number(manual.value) : null})
+            .then(function(){ avisar(det, "Meta salva.", "ok"); setTimeout(resumo, 800); }).catch(function(e){ avisar(det, msgErro(e), "erro"); });
+        });
+        det.appendChild(el("div", {class:"adm-item"}, [el("div", {style:"flex:1 1 220px"}, [el("b", {text:m.rotulo})]),
+          el("div", {style:"display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end"}, [campo("Meta", alvo), campo("Prazo", prazo), manual ? campo("Número atual", manual) : null, b])]));
+      });
+      box.appendChild(det);
+    }
+    return box;
+  }
+
+  /* ---------- 2 e 3. Pautas e kit de redes (equipe) ---------- */
+  function pautas(){
+    return CE.rpc("equipe_pautas").then(function(d){
+      painel.innerHTML = "";
+      var ps = d.pautas || [], hoje = hojeISO();
+      if(!ps.length){ painel.appendChild(el("p", {class:"vazio", text:"As pautas ainda não foram copiadas do Notion. A sincronização roda às 8h17 e às 20h17."})); return; }
+      painel.appendChild(el("p", {class:"suave", text:"Calendário do ConstruExpert no Substack (terças e quintas) e o kit de redes de cada post, pronto para copiar. Cópia das Pautas do Notion" + (d.atualizado_em ? ", atualizada em " + new Date(d.atualizado_em).toLocaleString("pt-BR", {day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit"}) + "." : ".")}));
+      // kit em destaque: o post de hoje, senão o mais recente com kit
+      var comKit = ps.filter(function(p){ return p.kit && Object.keys(p.kit).length; });
+      var destaque = comKit.filter(function(p){ return p.data === hoje; })[0] || comKit.filter(function(p){ return p.data <= hoje; }).slice(-1)[0] || comKit[0];
+      if(destaque){ painel.appendChild(el("h2", {class:"adm-sub", text:"Kit de redes: " + (destaque.data === hoje ? "post de hoje" : "último post com kit")})); painel.appendChild(blocoKit(destaque)); }
+      // próximas
+      var prox = ps.filter(function(p){ return p.data && p.data >= hoje && p.status !== "Publicado"; });
+      var pub = ps.filter(function(p){ return p.status === "Publicado"; }).reverse();
+      painel.appendChild(el("h2", {class:"adm-sub", text:"Próximos posts"}));
+      if(!prox.length) painel.appendChild(el("p", {class:"suave", text:"Nenhum post marcado."}));
+      var porMes = {};
+      prox.forEach(function(p){ var k = p.data.slice(0, 7); (porMes[k] = porMes[k] || []).push(p); });
+      Object.keys(porMes).sort().forEach(function(k){
+        var y = k.slice(0, 4), mm = +k.slice(5, 7);
+        painel.appendChild(el("h3", {class:"adm-mes", text:MESES[mm - 1].charAt(0).toUpperCase() + MESES[mm - 1].slice(1) + " de " + y + " (" + porMes[k].length + " post" + (porMes[k].length === 1 ? "" : "s") + ")"}));
+        painel.appendChild(el("div", {class:"adm-lista"}, porMes[k].map(cartaoPauta)));
+      });
+      if(pub.length){ painel.appendChild(el("h2", {class:"adm-sub", text:"Já publicados"})); painel.appendChild(el("div", {class:"adm-lista"}, pub.map(cartaoPauta))); }
+    });
+  }
+  var COR_STATUS = {"Pauta":"selo-claro", "Escrevendo":"selo-exemplo", "Pronto":"selo-gratis", "Publicado":""};
+  function cartaoPauta(p){
+    var det = el("details", {class:"adm-pauta"});
+    det.appendChild(el("summary", {}, [
+      el("span", {class:"adm-pauta-data", text: p.data ? diaSemana(p.data) : "sem data"}),
+      el("span", {class:"adm-pauta-tit"}, [el("b", {text:"#" + p.numero + " " + p.titulo}), el("span", {class:"meta", text:[p.tipo, p.escritor, p.produto, p.publico === "Pago" ? "Pago" : null].filter(Boolean).join(" · ")})]),
+      el("span", {class:"selo " + (COR_STATUS[p.status] || "selo-claro"), text:p.status || "–"})
+    ]));
+    var corpo = el("div", {class:"adm-pauta-corpo"}, [
+      p.tese ? el("p", {}, [el("b", {text:"Tese: "}), p.tese]) : null,
+      el("div", {class:"adm-acoes", style:"margin:10px 0"}, [
+        p.link_substack ? el("a", {class:"btn btn-sm btn-preto", href:p.link_substack, target:"_blank", rel:"noopener", text:"Ler no Substack"}) : null,
+        p.notion_url ? el("a", {class:"btn btn-sm btn-contorno", href:p.notion_url, target:"_blank", rel:"noopener", text:"Abrir no Notion"}) : null])
+    ]);
+    if(p.kit && Object.keys(p.kit).length) corpo.appendChild(blocoKit(p));
+    det.appendChild(corpo);
+    return det;
+  }
+  function blocoKit(p){
+    var k = p.kit || {};
+    var box = el("div", {class:"adm-kit"}, [
+      el("p", {class:"meta", text:"#" + p.numero + " " + p.titulo + (k.gerado_em ? " · kit de " + dataCurta(k.gerado_em) : "")}),
+      k.capa ? el("p", {}, [el("b", {text:"Capa do carrossel: "}), k.capa]) : null,
+      (k.alternativas || []).length ? el("p", {class:"pequeno"}, [el("b", {text:"Capas alternativas: "}), k.alternativas.join(" / ")]) : null,
+      k.chamada ? el("p", {class:"pequeno"}, [el("b", {text:"Chamada: "}), k.chamada]) : null,
+      blocoCopia("Legenda do Instagram (feed)", k.legenda_feed), blocoCopia("Reels", k.reels), blocoCopia("TikTok", k.tiktok),
+      blocoCopia("Título do YouTube Shorts", k.shorts_titulo), blocoCopia("Stories", k.stories),
+      el("div", {class:"adm-acoes", style:"margin-top:10px"}, [k.midia_url ? el("a", {class:"btn btn-sm btn-preto", href:k.midia_url, target:"_blank", rel:"noopener", text:"Baixar imagens e vídeo"}) : null]
+        .concat((k.metricool || []).map(function(m){ return el("a", {class:"btn btn-sm btn-contorno", href:m.url, target:"_blank", rel:"noopener", text:m.texto || "Abrir no Metricool"}); })))
+    ]);
+    return box;
+  }
+
+  /* ---------- 6. Feira de bolso (equipe) ---------- */
+  var ROTEIRO_VISITANTE = ["Qual foi a última dúvida que travou uma obra sua?", "O que você mais pergunta para o fornecedor ou no grupo de WhatsApp?",
+    "Quanto você cobra por esse serviço e como chegou nesse preço?", "O que mais te faz perder dinheiro na obra?", "Onde você procura cliente hoje?",
+    "Que curso ou material te ajudaria este ano?"];
+  var ROTEIRO_MARCA = ["Qual é a dúvida que o profissional mais traz para o estande?", "Que erro de aplicação do seu produto mais gera reclamação?",
+    "Vocês já fazem treinamento para aplicador? Como?", "Quem cuida de treinamento e patrocínio na empresa? Qual o contato?",
+    "Teria interesse numa trilha com certificado na Escola ConstruExpert?"];
+  function feira(){
+    return CE.rpc("equipe_feira").then(function(f){
+      f = f || {}; var marcas = f.marcas || [];
+      painel.innerHTML = "";
+      painel.appendChild(el("p", {class:"suave", text:"Para usar no celular, nos dias de Construsul e Construsul BC. Pergunta de profissional vira dor no Banco de Ideias com Origem Feira; conversa com marca chega ao fundador."}));
+      painel.appendChild(el("div", {class:"adm-roteiros"}, [
+        el("div", {class:"form-box"}, [el("h3", {text:"Roteiro: profissional que visita"}), el("ol", {class:"adm-dores-lista"}, ROTEIRO_VISITANTE.map(function(t){ return el("li", {text:t}); }))]),
+        el("div", {class:"form-box"}, [el("h3", {text:"Roteiro: marca que expõe"}), el("ol", {class:"adm-dores-lista"}, ROTEIRO_MARCA.map(function(t){ return el("li", {text:t}); }))])
+      ]));
+      painel.appendChild(el("div", {style:"margin-top:18px"}, [blocoAnotarDor(null, "Feira", null)]));
+      // conversa com marca
+      var marcaSel = sel([["", "Marca fora da lista (escreva abaixo)"]].concat(marcas.map(function(m){ return [m.notion_id, m.marca]; })), "");
+      var marcaLivre = inp({placeholder:"Nome da marca, se não está na lista"}), texto = el("textarea", {rows:"3", placeholder:"O que conversaram, interesse, próximo passo combinado"}), contato = inp({placeholder:"Nome, cargo, WhatsApp ou e-mail"});
+      var caixa = el("div", {class:"form-box", style:"margin-top:18px"});
+      var salvar = botao("Guardar conversa", "btn-preto", function(){
+        salvar.disabled = true;
+        CE.rpc("equipe_anotar_marca", {p_notion_id: marcaSel.value || null, p_marca: marcaLivre.value, p_texto: texto.value, p_contato: contato.value}).then(function(){
+          texto.value = ""; contato.value = ""; marcaLivre.value = ""; salvar.disabled = false; avisar(caixa, "Conversa guardada. O fundador vê no funil.", "ok"); setTimeout(feira, 1200);
+        }).catch(function(e){ salvar.disabled = false; avisar(caixa, msgErro(e), "erro"); });
+      });
+      caixa.appendChild(el("h3", {text:"Conversa com marca"}));
+      caixa.appendChild(el("div", {class:"adm-form", style:"margin-top:12px"}, [campo("Marca", marcaSel), campo("Outra marca", marcaLivre), campo("O que conversaram", texto, null, "inteiro"), campo("Contato na marca", contato, null, "inteiro")]));
+      caixa.appendChild(salvar);
+      if((f.minhas_anotacoes || []).length) caixa.appendChild(tabela(["Data","Marca","Conversa","Contato"], f.minhas_anotacoes.map(function(a){ return [dataCurta(a.criado_em), a.marca, a.texto, a.contato]; })));
+      painel.appendChild(caixa);
+      // marcas expositoras
+      var busca = inp({type:"search", placeholder:"Buscar marca ou produto"}), qual = sel([["", "Todas as feiras"],["Construsul","Construsul"],["BC","Construsul BC"]], ""), lista = el("div", {});
+      function filtrar(){
+        var q = busca.value.toLowerCase(), fv = qual.value;
+        var ms = marcas.filter(function(m){
+          var naFeira = !fv || m.feira === "Construsul e Construsul BC" || m.feira === fv;
+          return naFeira && (!q || (m.marca + " " + (m.o_que_vende || "")).toLowerCase().indexOf(q) >= 0);
+        });
+        lista.innerHTML = ""; lista.appendChild(tabela(["Marca","O que vende","Trilha","Feira"], ms.slice(0, 25).map(function(m){ return [m.marca, m.o_que_vende, m.trilha, m.feira === "BC" ? "Construsul BC" : m.feira]; })));
+        if(ms.length > 25) lista.appendChild(el("p", {class:"pequeno suave", style:"margin-top:8px", text:"Mostrando 25 de " + ms.length + ". Busque pelo nome ou pelo produto."}));
+      }
+      busca.addEventListener("input", filtrar); qual.addEventListener("change", filtrar);
+      painel.appendChild(el("h2", {class:"adm-sub", text:"Marcas da lista que expõem nas feiras (" + marcas.length + ")"}));
+      painel.appendChild(el("div", {class:"adm-barra"}, [campo("Buscar", busca), campo("Feira", qual)]));
+      painel.appendChild(lista); filtrar();
+    });
+  }
+
+  /* ---------- 4. Funil de marcas (só fundador) ---------- */
+  var STATUS_FUNIL = ["A contatar","Depois","Mensagem enviada","Reunião marcada","Proposta enviada","Fechado","Perdido"];
+  function funil(){
+    if(!fundador()){ painel.innerHTML = ""; CE.aviso(painel, "O funil é só do fundador.", "erro"); return Promise.resolve(); }
+    return CE.rpc("admin_funil").then(function(d){
+      var ms = d.marcas || [], anot = d.anotacoes || [];
+      painel.innerHTML = "";
+      if(!ms.length){ painel.appendChild(el("p", {class:"vazio", text:"O funil ainda não foi copiado do Notion. A sincronização roda às 8h17 e às 20h17."})); return; }
+      painel.appendChild(el("p", {class:"suave", text:"Cópia do funil do Notion" + (d.atualizado_em ? " (" + dataCurta(d.atualizado_em) + ")" : "") + ". O que você mudar aqui volta para o Notion na próxima sincronização (8h17 ou 20h17)."}));
+      var cont = {}; ms.forEach(function(m){ cont[m.status || "A contatar"] = (cont[m.status || "A contatar"] || 0) + 1; });
+      var n = function(v, t){ return el("div", {class:"numero"}, [el("b", {text:String(v)}), el("span", {text:t})]); };
+      painel.appendChild(el("div", {class:"adm-num"}, STATUS_FUNIL.filter(function(s){ return cont[s]; }).map(function(s){ return n(cont[s], s.toLowerCase()); })));
+      var porMarca = {}; anot.forEach(function(a){ (porMarca[a.notion_id || a.marca] = porMarca[a.notion_id || a.marca] || []).push(a); });
+      var soltas = anot.filter(function(a){ return !a.notion_id; });
+      if(anot.length){
+        painel.appendChild(el("h2", {class:"adm-sub", text:"Conversas anotadas pela equipe (" + anot.length + ")"}));
+        painel.appendChild(tabela(["Data","Marca","Conversa","Contato","Quem anotou","No Notion"], anot.slice(0, 20).map(function(a){ return [dataCurta(a.criado_em), a.marca, a.texto, a.contato, a.autor_email, a.notion_id ? (a.levada_ao_notion ? "sim" : "na próxima sincronização") : "marca fora do funil"]; })));
+        if(soltas.length) painel.appendChild(el("p", {class:"pequeno suave", text:soltas.length + " conversa(s) com marca fora do funil: crie a marca no Notion se quiser acompanhar."}));
+      }
+      var busca = inp({type:"search", placeholder:"Marca, produto ou próximo passo"}), onda = sel([["12", "Ondas 1 e 2"],["", "Todas as ondas"],["Onda 1","Onda 1"],["Onda 2","Onda 2"],["Onda 3","Onda 3"],["Divulgação","Divulgação"]], "12"),
+          st = sel([["", "Todas as situações"]].concat(STATUS_FUNIL.map(function(s){ return [s, s]; })), ""), lista = el("div", {class:"adm-lista"});
+      function filtrar(){
+        var q = busca.value.toLowerCase();
+        var fs = ms.filter(function(m){ return (!onda.value || (onda.value === "12" ? (m.onda === "Onda 1" || m.onda === "Onda 2") : m.onda === onda.value)) && (!st.value || (m.status || "A contatar") === st.value) && (!q || [m.marca, m.o_que_vende, m.proximo_passo].join(" ").toLowerCase().indexOf(q) >= 0); });
+        lista.innerHTML = "";
+        fs.slice(0, 40).forEach(function(m){ lista.appendChild(linhaFunil(m, porMarca[m.notion_id] || [])); });
+        if(fs.length > 40) lista.appendChild(el("p", {class:"pequeno suave", text:"Mostrando 40 de " + fs.length + ". Use os filtros."}));
+        if(!fs.length) lista.appendChild(el("p", {class:"vazio", text:"Nenhuma marca com esses filtros."}));
+      }
+      [busca, onda, st].forEach(function(x){ x.addEventListener(x === busca ? "input" : "change", filtrar); });
+      painel.appendChild(el("h2", {class:"adm-sub", text:"Marcas (" + ms.length + ")"}));
+      painel.appendChild(el("div", {class:"adm-barra"}, [campo("Buscar", busca), campo("Onda", onda), campo("Situação", st)]));
+      painel.appendChild(lista); filtrar();
+    });
+  }
+  function linhaFunil(m, anot){
+    var st = sel(STATUS_FUNIL.map(function(s){ return [s, s]; }), m.status || "A contatar"), ult = inp({type:"date", value:m.ultima_conversa || ""}),
+        prox = inp({value:m.proximo_passo || ""}), dprox = inp({type:"date", value:m.data_proximo || ""});
+    var item = el("div", {class:"adm-item adm-funil" + (m.data_proximo && m.data_proximo < hojeISO() && ["Fechado","Perdido"].indexOf(m.status) < 0 ? " atrasada" : "")});
+    var b = botao("Salvar", "btn-preto", function(){
+      b.disabled = true;
+      CE.rpc("admin_funil_atualizar", {p_notion_id:m.notion_id, p_status:st.value, p_ultima_conversa:ult.value || null, p_proximo_passo:prox.value, p_data_proximo:dprox.value || null})
+        .then(function(){ b.disabled = false; m.status = st.value; avisar(item, "Salvo. Vai para o Notion na próxima sincronização.", "ok"); })
+        .catch(function(e){ b.disabled = false; avisar(item, msgErro(e), "erro"); });
+    });
+    var contatos = [m.contato, m.whatsapp, m.email].filter(Boolean).join(" · ");
+    item.appendChild(el("div", {style:"flex:1 1 260px"}, [el("b", {text:m.marca}),
+      el("div", {class:"meta", text:[m.onda, m.prioridade ? "prioridade " + m.prioridade : null, m.pacote, m.trilha].filter(Boolean).join(" · ")}),
+      m.o_que_vende ? el("div", {class:"meta", text:m.o_que_vende}) : null,
+      contatos ? el("div", {class:"meta", text:"Contato: " + contatos}) : null,
+      m.valor_previsto ? el("div", {class:"meta", text:"Previsto: " + CE.reais2(m.valor_previsto * 100) + (m.valor_fechado ? " · fechado: " + CE.reais2(m.valor_fechado * 100) : "")}) : null,
+      anot.length ? el("div", {class:"meta", text:"Equipe: " + anot.map(function(a){ return dataCurta(a.criado_em) + " " + a.texto; }).join(" | ")}) : null]));
+    item.appendChild(el("div", {class:"adm-funil-campos"}, [campo("Situação", st), campo("Última conversa", ult), campo("Próximo passo", prox), campo("Data do próximo passo", dprox), b]));
+    return item;
   }
 
   function alunos(){
