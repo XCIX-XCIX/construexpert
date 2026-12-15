@@ -11,6 +11,26 @@
   var BASE = BODY.getAttribute("data-base") || "./";
   var D = null, T = null;
 
+  /* Camadas: aberto (isca) para todos; o resto grátis com cadastro na Escola (login por link mágico).
+     A trava é de exibição: as séries são públicas. Visitante vê os últimos 5 anos. */
+  var ABERTAS = { sinapi_m2_br: 1, sinapi_12m_br: 1, incc_12m: 1, ipca_12m: 1, custo_real: 1, selic: 1, juro_fin: 1, juro_real: 1,
+    fin_12m: 1, varejo_12m: 1, icst: 1, ocupados: 1, ocupados_var: 1, sinapi_m2_rs: 1, sinapi_m2_sc: 1 };
+  var LOGADO = (function () { try { return !!localStorage.getItem("ce-sessao"); } catch (e) { return false; } })();
+  var LIMITE = 60;
+  function aberta(id) { return LOGADO || !!ABERTAS[id]; }
+  function linkEntrar() { return BASE + "../entrar/?volta=" + encodeURIComponent(location.pathname + location.search); }
+  function trava(titulo, texto) {
+    return '<div class="trava"><div class="trava-in"><span class="rotulo">Grátis com cadastro</span><b>' + esc(titulo) + "</b><p>" + esc(texto) +
+      '</p><a class="btn btn-y btn-sm" href="' + linkEntrar() + '">Criar acesso grátis</a><a class="trava-entrar" href="' + linkEntrar() + '">Já tenho acesso: entrar</a></div></div>';
+  }
+  function corta(s) {
+    if (LOGADO || !s || !s.p.length) return s;
+    var fim = s.p[s.p.length - 1][0], a = +fim.slice(0, 4) - LIMITE / 12, de = a + fim.slice(4);
+    var c = {}; for (var k in s) c[k] = s[k];
+    c.p = s.p.filter(function (x) { return x[0] > de; });
+    return c;
+  }
+
   /* ------------------------------------------------------------ formatos */
   function num(v, c) {
     if (v == null || isNaN(v)) return "–";
@@ -167,19 +187,24 @@
   /* ------------------------------------------------------------ cartão de gráfico (painéis) */
   var PERIODOS = [[24, "2A"], [60, "5A"], [120, "10A"], [0, "Tudo"]];
   function cartao(alvo, def) {
-    var ss = def.s.map(serie).filter(Boolean);
+    var bloq = def.s.some(function (id) { return serie(id) && !aberta(id); });
+    var ss = def.s.map(serie).filter(Boolean).map(corta);
     if (!ss.length) return;
+    var perPadrao = def.per != null ? def.per : 120;
+    if (!LOGADO && (perPadrao === 0 || perPadrao > LIMITE)) perPadrao = LIMITE;
     var el = document.createElement("article"); el.className = "gcard";
     var fontes = ss.map(function (s) { return s.f; }).filter(function (f, i, a) { return a.indexOf(f) === i; }).join(" · ");
     var abrir = "graficos/?m=" + def.s[0] + (def.s[1] ? "&cmp=" + def.s[1] : "");
     el.innerHTML = '<div class="gcard-top"><h3>' + esc(def.t) + (ss.some(function (s) { return s.ce; }) ? ' <span class="chip-ce">ConstruExpert</span>' : "") + '</h3>' +
-      '<div class="barra">' + PERIODOS.map(function (p) { return '<button type="button" data-per="' + p[0] + '" aria-pressed="' + (p[0] === (def.per != null ? def.per : 120)) + '">' + p[1] + "</button>"; }).join("") +
+      '<div class="barra">' + PERIODOS.map(function (p) {
+        if (!LOGADO && (p[0] === 0 || p[0] > LIMITE)) return '<a class="bt cad" href="' + linkEntrar() + '" title="Histórico completo: grátis com cadastro">' + p[1] + " 🔒</a>";
+        return '<button type="button" data-per="' + p[0] + '" aria-pressed="' + (p[0] === perPadrao) + '">' + p[1] + "</button>"; }).join("") +
       '<span class="sep"></span><a class="bt" href="' + abrir + '" title="Abrir no estúdio de gráficos">Abrir</a><button type="button" data-png title="Baixar imagem">PNG</button></div></div><div class="g-leg"></div>' +
       '<div class="gbox"></div><p class="g-fonte">Fonte: ' + esc(fontes) + "</p>";
     alvo.appendChild(el);
     var leg = el.querySelector(".g-leg");
     var g = grafico(el.querySelector(".gbox"), {
-      per: def.per != null ? def.per : 120, interativo: true,
+      per: perPadrao, interativo: !bloq,
       series: ss.map(function (s, i) { return { s: s, tipo: (def.tipos && def.tipos[i]) || def.tipo || "linha", zero: def.zero, linha: def.linha, linhaTit: def.linhaTit }; }),
       legenda: function (it) {
         leg.innerHTML = it.map(function (x) { return '<span><i style="background:' + x.cor + '"></i>' + esc(x.s.n) + ": <b>" + fmt(x.v, x.s) + "</b> " + mesTxt(x.m, x.s.fr) + "</span>"; }).join("");
@@ -191,7 +216,8 @@
         g.periodo(+b.getAttribute("data-per"));
       });
     });
-    el.querySelector("[data-png]").addEventListener("click", function () { baixarPNG(g, def.t, fontes); });
+    el.querySelector("[data-png]").addEventListener("click", function () { if (!LOGADO) { location.href = linkEntrar(); return; } baixarPNG(g, def.t, fontes); });
+    if (bloq) { el.classList.add("bloq"); el.insertAdjacentHTML("beforeend", trava(def.t, "Crie seu acesso grátis na Escola ConstruExpert para ver este gráfico e o histórico completo das 35 séries.")); }
   }
 
   var PAINEIS = {
@@ -306,7 +332,7 @@
       lista.innerHTML = D.grupos.map(function (g) {
         var its = Object.keys(D.series).filter(function (id) { var s = D.series[id]; return s.g === g.id && (!f || (s.n + " " + s.f).toLowerCase().indexOf(f) >= 0); });
         if (!its.length) return "";
-        return "<h4>" + esc(g.nome) + "</h4>" + its.map(function (id) { return '<button type="button" data-id="' + id + '"' + (id === st.m ? ' aria-current="true"' : "") + ">" + esc(D.series[id].n) + (D.series[id].ce ? ' <span class="chip-ce">CE</span>' : "") + "</button>"; }).join("");
+        return "<h4>" + esc(g.nome) + "</h4>" + its.map(function (id) { return '<button type="button" data-id="' + id + '"' + (id === st.m ? ' aria-current="true"' : "") + ">" + esc(D.series[id].n) + (D.series[id].ce ? ' <span class="chip-ce">CE</span>' : "") + (aberta(id) ? "" : ' <span class="cad" title="Grátis com cadastro">🔒</span>') + "</button>"; }).join("");
       }).join("") || '<p class="carregando">Nada encontrado.</p>';
     }
     montarLista();
@@ -326,16 +352,19 @@
     document.querySelectorAll("[data-op]").forEach(function (b) {
       b.addEventListener("click", function () {
         var op = b.getAttribute("data-op"), v = b.getAttribute("data-v");
+        if (op === "per" && !LOGADO && (+v === 0 || +v > LIMITE)) { location.href = linkEntrar(); return; }
         if (op === "per") st.per = +v; else if (op === "esc") st.log = v === "log"; else if (op === "est") st.est = v; else if (op === "mm") st.mm = +v;
         desenhar();
       });
     });
-    document.getElementById("tab").addEventListener("click", function () { st.tab = !st.tab; desenhar(); });
-    document.getElementById("png").addEventListener("click", function () { var s = serie(st.m); baixarPNG(g, s.n + (st.cmp ? " × " + serie(st.cmp).n : ""), s.f + (st.cmp && serie(st.cmp).f !== s.f ? " · " + serie(st.cmp).f : "")); });
+    document.getElementById("tab").addEventListener("click", function () { if (!LOGADO) { location.href = linkEntrar(); return; } st.tab = !st.tab; desenhar(); });
+    document.getElementById("png").addEventListener("click", function () { if (!LOGADO) { location.href = linkEntrar(); return; } var s = serie(st.m); baixarPNG(g, s.n + (st.cmp ? " × " + serie(st.cmp).n : ""), s.f + (st.cmp && serie(st.cmp).f !== s.f ? " · " + serie(st.cmp).f : "")); });
     document.getElementById("abrir-lista").addEventListener("click", function () { document.querySelector(".estudio").classList.toggle("lista-aberta"); });
     var g = null;
     function desenhar() {
-      var s = serie(st.m), c = st.cmp && serie(st.cmp);
+      var s = corta(serie(st.m)), c = st.cmp && corta(serie(st.cmp));
+      if (!LOGADO && (st.per === 0 || st.per > LIMITE)) st.per = LIMITE;
+      var bloq = !aberta(st.m) || (st.cmp && !aberta(st.cmp));
       sel.value = st.cmp || "";
       var padrao = /12m|_var|tri|real|ano/.test(st.m) && s.u === "%" ? "colunas" : "linha";
       var est = st.est || padrao;
@@ -353,16 +382,18 @@
       if (ant) nums += "<div><small>Leitura anterior</small><b>" + fmt(ant[1], s) + "</b><small>" + mesTxt(ant[0], s.fr) + "</small></div>";
       if (a != null) nums += "<div><small>Um ano antes</small><b>" + fmt(a, s) + "</b><small>" + (nivel && a ? (u[1] >= a ? "+" : "") + num((u[1] / a - 1) * 100, 1) + "% em 1 ano" : (u[1] - a >= 0 ? "+" : "") + num(u[1] - a, 2) + " p.p. em 1 ano") + "</small></div>";
       nums += "<div><small>Histórico desde</small><b>" + mesTxt(s.p[0][0], s.fr) + "</b><small>" + s.p.length + " leituras</small></div>";
-      document.getElementById("p-nums").innerHTML = nums;
+      document.getElementById("p-nums").innerHTML = bloq ? "" : nums;
       document.getElementById("p-fonte").textContent = "Fonte: " + s.f + (c && c.f !== s.f ? " · " + c.f : "") + ". Gráfico: TradingView Lightweight Charts.";
       var leg = document.getElementById("p-leg");
-      g = grafico(document.getElementById("gbox"), {
-        per: st.per, log: st.log, roda: true,
+      var caixa = document.getElementById("gbox");
+      g = grafico(caixa, {
+        per: st.per, log: st.log, roda: true, interativo: !bloq,
         series: [{ s: s, tipo: est, mm: st.mm, zero: s.u === "%" }].concat(c ? [{ s: c, tipo: "linha", mm: st.mm }] : []),
         legenda: function (it) { leg.innerHTML = it.map(function (x) { return '<span><i style="background:' + x.cor + '"></i>' + esc(x.s.n) + (st.mm ? " (média " + st.mm + "m)" : "") + ": <b>" + fmt(x.v, x.s) + "</b> " + mesTxt(x.m, x.s.fr) + "</span>"; }).join(""); }
       });
+      if (bloq) caixa.insertAdjacentHTML("beforeend", trava(s.n, "Esta série é grátis com cadastro. Com o acesso você vê as 35 séries, o histórico completo, a tabela e baixa os gráficos."));
       var tb = document.getElementById("tabela");
-      tb.hidden = !st.tab;
+      tb.hidden = !st.tab || bloq;
       document.getElementById("tab").setAttribute("aria-pressed", st.tab ? "true" : "false");
       if (st.tab) {
         var linhas = s.p.slice().reverse();
@@ -405,7 +436,8 @@
       document.getElementById("res").innerHTML =
         '<div class="res-total"><p>Construir uma casa de <b>' + num(st.area, 0) + " m²</b> " + noUF(x.uf) + " custa cerca de</p>" +
         '<p class="v">R$ ' + num(tot, 0) + "</p><p>em material e mão de obra, pelo SINAPI de " + mesTxt(x.mes) + ".</p>" +
-        '<div class="partes"><div>Material<b>R$ ' + num((x.mat || 0) * st.area, 0) + '</b></div><div>Mão de obra<b>R$ ' + num((x.mo || 0) * st.area, 0) + "</b></div></div></div>" +
+        (LOGADO ? '<div class="partes"><div>Material<b>R$ ' + num((x.mat || 0) * st.area, 0) + '</b></div><div>Mão de obra<b>R$ ' + num((x.mo || 0) * st.area, 0) + "</b></div></div>"
+          : '<p class="partes-cad">Quanto disso é material e quanto é mão de obra: <a href="' + linkEntrar() + '">grátis com cadastro</a>.</p>') + "</div>" +
         '<div class="res-lado"><div class="linha"><span>Custo do m² ' + noUF(x.uf, true) + "</span><b>R$ " + num(x.m2, 2) + "</b></div>" +
         (ubr ? '<div class="linha"><span>Custo do m² no Brasil</span><b>R$ ' + num(ubr[1], 2) + "</b></div>" : "") +
         (ubr ? '<div class="linha"><span>' + x.uf + " contra o Brasil</span><b>" + (x.m2 >= ubr[1] ? "+" : "") + num((x.m2 / ubr[1] - 1) * 100, 1) + "%</b></div>" : "") +
@@ -415,15 +447,20 @@
       history.replaceState(null, "", "?uf=" + st.uf + "&area=" + st.area);
       document.getElementById("t-hist").textContent = "Custo do m² " + noUF(x.uf) + " e no Brasil";
       if (semGrafico && g) return;
-      var h = { n: "Custo do m² " + noUF(x.uf, true), u: "R$/m²", c: 2, fr: "m", p: E.hist[x.uf] || [] };
+      var h = corta({ n: "Custo do m² " + noUF(x.uf, true), u: "R$/m²", c: 2, fr: "m", p: E.hist[x.uf] || [] });
       var leg = document.getElementById("leg-hist");
       g = grafico(document.getElementById("gbox-uf"), {
-        per: 0, series: [{ s: h, tipo: "linha" }].concat(br ? [{ s: { n: "Brasil", u: "R$/m²", c: 2, fr: "m", p: br.p.filter(function (p) { return p[0] >= "2015-01"; }) }, tipo: "linha" }] : []),
+        per: 0, series: [{ s: h, tipo: "linha" }].concat(br ? [{ s: corta({ n: "Brasil", u: "R$/m²", c: 2, fr: "m", p: br.p.filter(function (p) { return p[0] >= "2015-01"; }) }), tipo: "linha" }] : []),
         legenda: function (it) { leg.innerHTML = it.map(function (y) { return '<span><i style="background:' + y.cor + '"></i>' + esc(y.s.n) + ": <b>" + fmt(y.v, y.s) + "</b> " + mesTxt(y.m) + "</span>"; }).join(""); }
       });
     }
     calc();
-    document.getElementById("png-uf").addEventListener("click", function () { baixarPNG(g, document.getElementById("t-hist").textContent, "IBGE · SINAPI"); });
+    if (!LOGADO) {
+      var rk = document.getElementById("ranking"); rk.classList.add("bloq-rk");
+      rk.insertAdjacentHTML("beforeend", trava("Ranking dos 27 estados", "Veja o custo do m² de todos os estados, a alta em 12 meses e o histórico desde 2015."));
+      document.getElementById("t-rk-hist").textContent = "Últimos 5 anos";
+    }
+    document.getElementById("png-uf").addEventListener("click", function () { if (!LOGADO) { location.href = linkEntrar(); return; } baixarPNG(g, document.getElementById("t-hist").textContent, "IBGE · SINAPI"); });
     atualizado();
   }
 
