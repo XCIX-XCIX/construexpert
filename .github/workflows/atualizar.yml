@@ -4,7 +4,7 @@ on:
     - cron: "23 10 * * *"   # todo dia, 7h23 em Brasília
   workflow_dispatch: {}      # botão "Run workflow" para atualizar na hora
   push:
-    branches: [main]
+    branches: [main, inteligencia]
     paths: ["manual.json", "scripts/**", ".github/workflows/**"]   # recalcula quando os dados manuais ou o código mudam
 permissions:
   contents: write
@@ -17,9 +17,13 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: python scripts/coleta_ce.py --manual manual.json --saida termometro/dados.json
+      - name: Inteligência de Mercado (séries públicas da construção)
+        continue-on-error: true
+        run: python scripts/inteligencia.py --saida inteligencia/dados.json
       - run: |
           git config user.name "termometro-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add termometro/dados.json
+          if [ -f inteligencia/dados.json ]; then git add inteligencia/dados.json; fi
           git diff --cached --quiet || git commit -m "Termômetro: dados de $(date -u +%F)"
           git push

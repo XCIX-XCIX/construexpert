@@ -20,7 +20,7 @@ ANTIGO = "https://xcix-xcix.github.io/construexpert/"
 FORA = {".git", ".github", "docs", "scripts", "supabase", "node_modules", "_site", ".wrangler"}
 FORA_ARQ = {"README.md", "manual.json", ".gitignore", ".DS_Store"}
 PRIVADAS = ["/admin/", "/aluno/", "/aula/", "/patrocinador/", "/entrar/", "/redes/"]   # fora do Google (/redes/: mídia das redes sociais para o Metricool)
-PUBLICAS = ["", "escola/", "relatorio/", "termometro/", "para-marcas/", "metodologia/", "diagnostico/",
+PUBLICAS = ["", "escola/", "relatorio/", "termometro/", "inteligencia/", "inteligencia/graficos/", "inteligencia/custo-por-estado/", "para-marcas/", "metodologia/", "diagnostico/",
             "ranking/", "certificado/", "privacidade/", "termos/"]
 
 
@@ -78,6 +78,7 @@ def extras(url):
     cab += ["/assets/*", "  Cache-Control: no-cache", "",
             "/*.html", "  Cache-Control: no-cache", "",
             "/termometro/dados.json", "  Cache-Control: no-cache", "",
+            "/inteligencia/dados.json", "  Cache-Control: no-cache", "",
             "/marca/*", "  Cache-Control: public, max-age=604800", ""]
     (SAIDA / "_headers").write_text("\n".join(cab), encoding="utf-8")
 
