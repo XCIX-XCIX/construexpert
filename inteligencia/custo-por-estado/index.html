@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quanto custa construir uma casa no seu estado · ConstruExpert</title>
+<meta name="description" content="Custo de construir uma casa de 50, 70, 100 ou 150 m² em cada estado, pelo SINAPI do IBGE: material, mão de obra e o ranking dos 27 estados, atualizado todo mês.">
+<meta name="theme-color" content="#0B0B0B">
+<link rel="icon" href="../../marca/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../marca/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../marca/apple-touch-icon.png">
+<link rel="canonical" href="https://xcix-xcix.github.io/construexpert/inteligencia/custo-por-estado/">
+<meta property="og:site_name" content="ConstruExpert">
+<meta property="og:title" content="Quanto custa construir uma casa no seu estado · ConstruExpert">
+<meta property="og:description" content="Custo de construir uma casa de 50, 70, 100 ou 150 m² em cada estado, pelo SINAPI do IBGE: material, mão de obra e o ranking dos 27 estados, atualizado todo mês.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xcix-xcix.github.io/construexpert/inteligencia/custo-por-estado/">
+<meta property="og:image" content="https://xcix-xcix.github.io/construexpert/marca/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Outfit:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/inteligencia.css">
+</head>
+<body data-ie="estados" data-base="../">
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="ConstruExpert, página inicial"><img src="../../marca/logo-branco.svg" alt="ConstruExpert" width="136" height="38"></a>
+    <nav class="nav" aria-label="Principal"><a href="../../inteligencia/" aria-current="page">Inteligência</a><a href="../../termometro/">Termômetro</a><a href="../../relatorio/">Relatório</a><a href="../../escola/">Escola</a><a href="../../para-marcas/">Para marcas</a></nav>
+    <a class="btn btn-y btn-sm" href="../../escola/?utm_source=site&amp;utm_medium=inteligencia-estados&amp;utm_campaign=cta-topo">Acesso grátis</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-mob" aria-label="Abrir menu"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+  <nav class="menu-mob" id="menu-mob" aria-label="Menu"><a href="../../inteligencia/" aria-current="page">Inteligência</a><a href="../../termometro/">Termômetro</a><a href="../../relatorio/">Relatório</a><a href="../../escola/">Escola</a><a href="../../para-marcas/">Para marcas</a><a href="../../metodologia/">Metodologia</a></nav>
+</header>
+<nav class="ie-sub" aria-label="Inteligência de Mercado"><div class="wrap"><a href="../../inteligencia/">Visão geral</a><a href="../../inteligencia/#custo">Custo da obra</a><a href="../../inteligencia/#credito">Crédito e juros</a><a href="../../inteligencia/#atividade">Atividade</a><a href="../../inteligencia/#emprego">Emprego</a><a href="../../inteligencia/#imovel">Imóveis</a><a href="../../inteligencia/#sul">Sul</a><a href="../../inteligencia/graficos/">Estúdio de gráficos</a><a href="../../inteligencia/custo-por-estado/" aria-current="page">Custo por estado</a><a href="../../inteligencia/#fontes">Fontes</a></div></nav>
+<main id="topo">
+<section class="ie-hero" aria-labelledby="t-hero">
+  <div class="wrap">
+    <p class="rotulo">Inteligência de Mercado · ferramenta</p>
+    <h1 class="disp" id="t-hero">Quanto custa construir uma casa no seu estado</h1>
+    <p class="tese">O custo oficial do m² de cada estado (SINAPI, do IBGE e da Caixa), separado em material e mão de obra. Escolha o estado e o tamanho da casa.</p>
+    <p class="meta" data-atualizado>Carregando os dados…</p>
+  </div>
+</section>
+<section class="ie-sec" id="uf-app" aria-label="Calculadora">
+  <div class="wrap" data-falha>
+    <div class="uf-form">
+      <label>Estado<select id="uf" aria-label="Estado"></select></label>
+      <div><label style="margin-bottom:6px">Tamanho da casa</label><div class="areas"><button type="button" data-a="50">50 m²</button><button type="button" data-a="70">70 m²</button><button type="button" data-a="100">100 m²</button><button type="button" data-a="150">150 m²</button></div></div>
+      <label>Outro tamanho (m²)<input id="area" type="number" min="10" max="4999" step="1" inputmode="numeric"></label>
+    </div>
+    <div class="uf-res" id="res"></div>
+    <div class="aviso-ce">
+      <b>O que entra e o que fica de fora.</b> O SINAPI mede o custo médio do m² de projetos residenciais padrão, com material e mão de obra. Para o orçamento de verdade, some:
+      <ul><li>terreno, projetos, aprovação na prefeitura e taxas;</li><li>fundações especiais, muros, área externa e acabamento acima do padrão;</li><li>o BDI e o lucro de quem constrói, e os impostos da obra.</li></ul>
+      <p style="margin-top:8px">Quer montar o preço da sua obra ou do seu serviço? O <a class="link-seta" href="../../escola/?utm_source=site&amp;utm_medium=custo-por-estado&amp;utm_campaign=kit">Kit Orçar, Cobrar e Controlar a Obra</a> traz a planilha pronta.</p>
+    </div>
+  </div>
+</section>
+<section class="ie-sec" aria-labelledby="t-hist">
+  <div class="wrap">
+    <div class="ie-head"><div><p class="rotulo">Histórico desde 2015</p><h2 id="t-hist">Custo do m²</h2></div><div class="barra"><button type="button" id="png-uf">Baixar PNG</button></div></div>
+    <article class="gcard"><div class="g-leg" id="leg-hist"></div><div class="gbox" id="gbox-uf" style="height:320px"></div><p class="g-fonte">Fonte: IBGE · SINAPI (SIDRA 2296)</p></article>
+  </div>
+</section>
+<section class="ie-sec" aria-labelledby="t-rk">
+  <div class="wrap">
+    <div class="ie-head"><div><p class="rotulo">Os 27 estados</p><h2 id="t-rk">Ranking do custo do m²</h2><p class="exp">Do mais caro para o mais barato. Clique num estado para fazer a conta.</p></div></div>
+    <div class="ranking" id="ranking"></div>
+  </div>
+</section>
+<section class="cta" aria-labelledby="t-cta">
+  <div class="wrap">
+    <div><h2 class="disp" id="t-cta">Todos os números da construção num lugar só</h2><p>Custo, crédito, vendas de material, emprego e o Sul, atualizados sozinhos.</p></div>
+    <div class="acoes-cta"><a class="btn btn-k" href="../">Ver a Inteligência de Mercado</a></div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-marca">
+        <img src="../../marca/logo-branco.svg" alt="ConstruExpert" width="114" height="32" loading="lazy">
+        <p>Dados e formação prática para quem constrói, vende e especifica. Conectada à rede da Construsul e da Construsul BC.</p>
+      </div>
+      <div>
+        <h3>Conteúdo</h3>
+        <ul>
+          <li><a href="../../inteligencia/">Inteligência de Mercado</a></li>
+          <li><a href="../../termometro/">Termômetro</a></li>
+          <li><a href="../../relatorio/">Relatório de Mercado</a></li>
+          <li><a href="../../escola/">Escola</a></li>
+          <li><a href="../../metodologia/">Metodologia</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Fale com a gente</h3>
+        <ul>
+          <li><a href="../../para-marcas/#contato">Para marcas e patrocínio</a></li>
+          <li><a href="https://wa.me/5551999713119?text=Ol%C3%A1!%20Vim%20pela%20Intelig%C3%AAncia%20de%20Mercado%20da%20ConstruExpert%20e%20quero%20falar%20sobre%20dados%20para%20a%20minha%20marca." target="_blank" rel="noopener">WhatsApp comercial</a></li>
+          <li><a href="https://chat.whatsapp.com/HiWnnU9bLOwJQwbIWMs6zj" target="_blank" rel="noopener">Grupo no WhatsApp</a></li>
+          <li><a href="https://construexpert.substack.com/subscribe?utm_source=site&amp;utm_medium=rodape" target="_blank" rel="noopener">Newsletter no Substack</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 ConstruExpert.</span>
+      <span>Leitura analítica do setor com dados públicos. Não é recomendação de investimento.</span>
+    </div>
+    <div class="foot-legal" data-legal>
+      <span>ConstruExpert é uma marca da <span data-empresa="razao_social">SUL EVENTOS FEIRAS PROFISSIONAIS LTDA</span><span data-empresa-se="cnpj" hidden> · CNPJ <span data-empresa="cnpj"></span></span><span data-empresa-se="endereco" hidden> · <span data-empresa="endereco"></span></span><span data-empresa-se="telefone" hidden> · <span data-empresa="telefone"></span></span> · <a data-empresa="email" href="mailto:contato.construexpert@gmail.com">contato.construexpert@gmail.com</a></span>
+      <span><a href="../../termos/">Termos de uso e compra</a> · <a href="../../privacidade/">Política de Privacidade</a></span>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/empresa.js" defer></script>
+<script src="../../assets/vendor/lightweight-charts.js"></script>
+<script src="../../assets/inteligencia.js"></script>
+</body>
+</html>

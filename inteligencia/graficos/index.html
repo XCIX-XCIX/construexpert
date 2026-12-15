@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estúdio de gráficos · Inteligência de Mercado ConstruExpert</title>
+<meta name="description" content="Todas as séries da construção civil num só lugar: escolha, compare, mude o período e a escala, veja a tabela e baixe o gráfico.">
+<meta name="theme-color" content="#0B0B0B">
+<link rel="icon" href="../../marca/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../marca/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../marca/apple-touch-icon.png">
+<link rel="canonical" href="https://xcix-xcix.github.io/construexpert/inteligencia/graficos/">
+<meta property="og:site_name" content="ConstruExpert">
+<meta property="og:title" content="Estúdio de gráficos · Inteligência de Mercado ConstruExpert">
+<meta property="og:description" content="Todas as séries da construção civil num só lugar: escolha, compare, mude o período e a escala, veja a tabela e baixe o gráfico.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xcix-xcix.github.io/construexpert/inteligencia/graficos/">
+<meta property="og:image" content="https://xcix-xcix.github.io/construexpert/marca/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Outfit:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/inteligencia.css">
+</head>
+<body data-ie="estudio" data-base="../">
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="ConstruExpert, página inicial"><img src="../../marca/logo-branco.svg" alt="ConstruExpert" width="136" height="38"></a>
+    <nav class="nav" aria-label="Principal"><a href="../../inteligencia/" aria-current="page">Inteligência</a><a href="../../termometro/">Termômetro</a><a href="../../relatorio/">Relatório</a><a href="../../escola/">Escola</a><a href="../../para-marcas/">Para marcas</a></nav>
+    <a class="btn btn-y btn-sm" href="../../escola/?utm_source=site&amp;utm_medium=inteligencia-graficos&amp;utm_campaign=cta-topo">Acesso grátis</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-mob" aria-label="Abrir menu"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+  <nav class="menu-mob" id="menu-mob" aria-label="Menu"><a href="../../inteligencia/" aria-current="page">Inteligência</a><a href="../../termometro/">Termômetro</a><a href="../../relatorio/">Relatório</a><a href="../../escola/">Escola</a><a href="../../para-marcas/">Para marcas</a><a href="../../metodologia/">Metodologia</a></nav>
+</header>
+<nav class="ie-sub" aria-label="Inteligência de Mercado"><div class="wrap"><a href="../../inteligencia/">Visão geral</a><a href="../../inteligencia/#custo">Custo da obra</a><a href="../../inteligencia/#credito">Crédito e juros</a><a href="../../inteligencia/#atividade">Atividade</a><a href="../../inteligencia/#emprego">Emprego</a><a href="../../inteligencia/#imovel">Imóveis</a><a href="../../inteligencia/#sul">Sul</a><a href="../../inteligencia/graficos/" aria-current="page">Estúdio de gráficos</a><a href="../../inteligencia/custo-por-estado/">Custo por estado</a><a href="../../inteligencia/#fontes">Fontes</a></div></nav>
+<main id="topo" class="estudio">
+  <aside class="lista" aria-label="Séries">
+    <input id="busca" type="search" placeholder="Buscar série  ( / )" aria-label="Buscar série">
+    <div id="lista-series" data-falha><p class="carregando">Carregando…</p></div>
+  </aside>
+  <section class="palco" aria-labelledby="p-titulo">
+    <button class="btn btn-o btn-sm btn-lista" id="abrir-lista" type="button">Escolher série</button>
+    <p class="rotulo">Estúdio de gráficos</p>
+    <h1 id="p-titulo">Carregando…</h1>
+    <p class="p-exp" id="p-exp"></p>
+    <div class="p-nums" id="p-nums"></div>
+    <div class="barra" role="toolbar" aria-label="Opções do gráfico">
+      <button type="button" data-op="per" data-v="12">1A</button><button type="button" data-op="per" data-v="24">2A</button><button type="button" data-op="per" data-v="60">5A</button><button type="button" data-op="per" data-v="120">10A</button><button type="button" data-op="per" data-v="0">Tudo</button>
+      <span class="sep"></span>
+      <button type="button" data-op="est" data-v="linha">Linha</button><button type="button" data-op="est" data-v="area">Área</button><button type="button" data-op="est" data-v="colunas">Colunas</button>
+      <span class="sep"></span>
+      <button type="button" data-op="esc" data-v="lin">Lin</button><button type="button" data-op="esc" data-v="log">Log</button>
+      <span class="sep"></span>
+      <label>Média</label><button type="button" data-op="mm" data-v="0">–</button><button type="button" data-op="mm" data-v="3">3m</button><button type="button" data-op="mm" data-v="6">6m</button><button type="button" data-op="mm" data-v="12">12m</button>
+      <span class="sep"></span>
+      <select id="cmp" aria-label="Comparar com outra série"></select>
+      <span class="sep"></span>
+      <button type="button" id="tab" aria-pressed="false">Tabela</button><button type="button" id="png">Baixar PNG</button>
+    </div>
+    <div class="g-leg" id="p-leg" style="margin-top:12px;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.84rem;color:var(--texto-suave)"></div>
+    <div class="gbox" id="gbox"></div>
+    <p class="p-fonte" id="p-fonte"></p>
+    <div class="tabela" id="tabela" hidden></div>
+    <p class="p-fonte" data-atualizado></p>
+  </section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-marca">
+        <img src="../../marca/logo-branco.svg" alt="ConstruExpert" width="114" height="32" loading="lazy">
+        <p>Dados e formação prática para quem constrói, vende e especifica. Conectada à rede da Construsul e da Construsul BC.</p>
+      </div>
+      <div>
+        <h3>Conteúdo</h3>
+        <ul>
+          <li><a href="../../inteligencia/">Inteligência de Mercado</a></li>
+          <li><a href="../../termometro/">Termômetro</a></li>
+          <li><a href="../../relatorio/">Relatório de Mercado</a></li>
+          <li><a href="../../escola/">Escola</a></li>
+          <li><a href="../../metodologia/">Metodologia</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Fale com a gente</h3>
+        <ul>
+          <li><a href="../../para-marcas/#contato">Para marcas e patrocínio</a></li>
+          <li><a href="https://wa.me/5551999713119?text=Ol%C3%A1!%20Vim%20pela%20Intelig%C3%AAncia%20de%20Mercado%20da%20ConstruExpert%20e%20quero%20falar%20sobre%20dados%20para%20a%20minha%20marca." target="_blank" rel="noopener">WhatsApp comercial</a></li>
+          <li><a href="https://chat.whatsapp.com/HiWnnU9bLOwJQwbIWMs6zj" target="_blank" rel="noopener">Grupo no WhatsApp</a></li>
+          <li><a href="https://construexpert.substack.com/subscribe?utm_source=site&amp;utm_medium=rodape" target="_blank" rel="noopener">Newsletter no Substack</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 ConstruExpert.</span>
+      <span>Leitura analítica do setor com dados públicos. Não é recomendação de investimento.</span>
+    </div>
+    <div class="foot-legal" data-legal>
+      <span>ConstruExpert é uma marca da <span data-empresa="razao_social">SUL EVENTOS FEIRAS PROFISSIONAIS LTDA</span><span data-empresa-se="cnpj" hidden> · CNPJ <span data-empresa="cnpj"></span></span><span data-empresa-se="endereco" hidden> · <span data-empresa="endereco"></span></span><span data-empresa-se="telefone" hidden> · <span data-empresa="telefone"></span></span> · <a data-empresa="email" href="mailto:contato.construexpert@gmail.com">contato.construexpert@gmail.com</a></span>
+      <span><a href="../../termos/">Termos de uso e compra</a> · <a href="../../privacidade/">Política de Privacidade</a></span>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/empresa.js" defer></script>
+<script src="../../assets/vendor/lightweight-charts.js"></script>
+<script src="../../assets/inteligencia.js"></script>
+</body>
+</html>

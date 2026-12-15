@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inteligência de Mercado ConstruExpert: o mercado da construção em números</title>
+<meta name="description" content="Custo do m², INCC, juro do financiamento imobiliário, vendas de material de construção, emprego e o Sul (RS e SC), direto das fontes oficiais e atualizados todo dia.">
+<meta name="theme-color" content="#0B0B0B">
+<link rel="icon" href="../marca/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../marca/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../marca/apple-touch-icon.png">
+<link rel="canonical" href="https://xcix-xcix.github.io/construexpert/inteligencia/">
+<meta property="og:site_name" content="ConstruExpert">
+<meta property="og:title" content="Inteligência de Mercado ConstruExpert: o mercado da construção em números">
+<meta property="og:description" content="Custo do m², INCC, juro do financiamento imobiliário, vendas de material de construção, emprego e o Sul (RS e SC), direto das fontes oficiais e atualizados todo dia.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xcix-xcix.github.io/construexpert/inteligencia/">
+<meta property="og:image" content="https://xcix-xcix.github.io/construexpert/marca/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Outfit:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/inteligencia.css">
+</head>
+<body data-ie="visao" data-base="./">
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../" aria-label="ConstruExpert, página inicial"><img src="../marca/logo-branco.svg" alt="ConstruExpert" width="136" height="38"></a>
+    <nav class="nav" aria-label="Principal"><a href="../inteligencia/" aria-current="page">Inteligência</a><a href="../termometro/">Termômetro</a><a href="../relatorio/">Relatório</a><a href="../escola/">Escola</a><a href="../para-marcas/">Para marcas</a></nav>
+    <a class="btn btn-y btn-sm" href="../escola/?utm_source=site&amp;utm_medium=inteligencia&amp;utm_campaign=cta-topo">Acesso grátis</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-mob" aria-label="Abrir menu"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+  <nav class="menu-mob" id="menu-mob" aria-label="Menu"><a href="../inteligencia/" aria-current="page">Inteligência</a><a href="../termometro/">Termômetro</a><a href="../relatorio/">Relatório</a><a href="../escola/">Escola</a><a href="../para-marcas/">Para marcas</a><a href="../metodologia/">Metodologia</a></nav>
+</header>
+<nav class="ie-sub" aria-label="Inteligência de Mercado"><div class="wrap"><a href="../inteligencia/" aria-current="page">Visão geral</a><a href="../inteligencia/#custo">Custo da obra</a><a href="../inteligencia/#credito">Crédito e juros</a><a href="../inteligencia/#atividade">Atividade</a><a href="../inteligencia/#emprego">Emprego</a><a href="../inteligencia/#imovel">Imóveis</a><a href="../inteligencia/#sul">Sul</a><a href="../inteligencia/graficos/">Estúdio de gráficos</a><a href="../inteligencia/custo-por-estado/">Custo por estado</a><a href="../inteligencia/#fontes">Fontes</a></div></nav>
+<main id="topo">
+<section class="ie-hero" aria-labelledby="t-hero">
+  <div class="wrap">
+    <p class="rotulo">Inteligência de Mercado ConstruExpert</p>
+    <h1 class="disp" id="t-hero">O mercado da construção em números, com o olhar do Sul.</h1>
+    <p class="tese">Custo da obra, crédito, vendas de material e emprego, buscados direto no Banco Central, no IBGE e na FGV e atualizados sozinhos. Gráficos que você mexe, compara e baixa.</p>
+    <p class="meta" data-atualizado>Carregando os dados…</p>
+  </div>
+</section>
+
+<section class="ie-sec" aria-labelledby="t-agora">
+  <div class="wrap">
+    <div class="ie-head"><div><p class="rotulo">Agora</p><h2 id="t-agora">Os números que mexem com a obra</h2></div><a class="link-seta" href="graficos/">Abrir o estúdio de gráficos →</a></div>
+    <div class="kpis" id="kpis" data-falha><p class="carregando">Carregando…</p></div>
+    <div class="leitura" id="leitura"></div>
+  </div>
+</section>
+
+<section class="ie-sec" id="custo" aria-labelledby="t-custo">
+  <div class="wrap">
+    <div class="ie-head"><div><p class="rotulo">Painel 1</p><h2 id="t-custo">Custo da obra</h2><p class="exp">Quanto custa construir e quanto subiu. O SINAPI é a referência oficial do custo do m² (IBGE e Caixa); o INCC-M corrige os contratos de imóvel na planta.</p></div></div>
+    <div class="gs" id="p-custo" data-falha></div>
+  </div>
+</section>
+<section class="ie-sec" id="credito" aria-labelledby="t-credito">
+  <div class="wrap">
+    <div class="ie-head"><div><p class="rotulo">Painel 2</p><h2 id="t-credito">Crédito e juros</h2><p class="exp">Dinheiro para quem compra e para quem constrói: a Selic, o juro do financiamento imobiliário e quanto os bancos estão emprestando.</p></div></div>
+    <div class="gs" id="p-credito" data-falha></div>
+  </div>
+</section>
+<section class="ie-sec" id="atividade" aria-labelledby="t-atividade">
+  <div class="wrap">
+    <div class="ie-head"><div><p class="rotulo">Painel 3</p><h2 id="t-atividade">Atividade</h2><p class="exp">Demanda de verdade: o que as lojas de material vendem, o que a indústria de insumos produz, o PIB do setor e a confiança dos empresários.</p></div></div>
+    <div class="gs" id="p-atividade" data-falha></div>
+  </div>
+</section>
+<section class="ie-sec" id="emprego" aria-labelledby="t-emprego">
+  <div class="wrap">
+    <div class="ie-head"><div><p class="rotulo">Painel 4</p><h2 id="t-emprego">Emprego</h2><p class="exp">Quantas pessoas trabalham na construção, com e sem carteira assinada (PNAD Contínua do IBGE).</p></div></div>
+    <div class="gs" id="p-emprego" data-falha></div>
+  </div>
+</section>
+<section class="ie-sec" id="imovel" aria-labelledby="t-imovel">
+  <div class="wrap">
+    <div class="ie-head"><div><p class="rotulo">Painel 5</p><h2 id="t-imovel">Imóveis</h2><p class="exp">O valor dos imóveis financiados no país, comparado com o custo de construir.</p></div></div>
+    <div class="gs" id="p-imovel" data-falha></div>
+  </div>
+</section>
+<section class="ie-sec" id="sul" aria-labelledby="t-sul">
+  <div class="wrap">
+    <div class="ie-head"><div><p class="rotulo">Painel 6</p><h2 id="t-sul">Sul: RS e SC</h2><p class="exp">Os estados da Construsul e da Construsul BC lado a lado com o Brasil.</p></div></div>
+    <div class="gs" id="p-sul" data-falha></div>
+  </div>
+</section>
+
+<section class="ie-sec" aria-labelledby="t-uf">
+  <div class="wrap">
+    <div class="cta-duplo">
+      <div>
+        <p class="rotulo">Ferramenta</p>
+        <h3 id="t-uf">Quanto custa construir uma casa no seu estado?</h3>
+        <p>Escolha o estado e o tamanho da casa: a conta sai com o custo oficial do m², separado em material e mão de obra, e o ranking dos 27 estados.</p>
+        <a class="btn btn-y" href="custo-por-estado/">Fazer a conta</a>
+      </div>
+      <div>
+        <p class="rotulo">Todo mês, no seu e-mail</p>
+        <h3>Relatório de Mercado ConstruExpert</h3>
+        <p>A leitura destes números em 9 páginas, todo dia 15, com o que muda para quem constrói, vende e especifica.</p>
+        <a class="btn btn-o" href="../relatorio/?utm_source=site&amp;utm_medium=inteligencia&amp;utm_campaign=cta-relatorio">Receber o relatório</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec light" id="fontes" aria-labelledby="t-fontes">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="rotulo">Fontes e método</p><h2 class="disp" id="t-fontes">De onde vêm os números</h2><p>Tudo é buscado automaticamente, todo dia, direto das fontes oficiais. Nenhum número é digitado à mão, e nenhuma marca muda um número.</p></div></div>
+    <div class="fontes-ie">
+      <div>
+        <h3>Fontes oficiais</h3>
+        <p><a href="https://dadosabertos.bcb.gov.br/" target="_blank" rel="noopener">Banco Central (SGS)</a>: Selic, INCC-M, IPCA, financiamento imobiliário (volume, saldo e juro) e o IVG-R, índice do valor dos imóveis dados em garantia.</p>
+        <p><a href="https://sidra.ibge.gov.br/" target="_blank" rel="noopener">IBGE (SIDRA)</a>: SINAPI (custo do m² por estado), vendas do varejo de material de construção (PMC), produção de insumos da construção (PIM-PF), PIB da construção e ocupados (PNAD Contínua).</p>
+        <p><a href="http://www.ipeadata.gov.br/" target="_blank" rel="noopener">Ipeadata</a>: Índice de Confiança da Construção (FGV IBRE), só a série geral.</p>
+      </div>
+      <div>
+        <h3>Indicadores ConstruExpert</h3>
+        <p>Os itens com o selo <span class="chip-ce">CE</span> são contas nossas em cima dos dados oficiais: o custo da obra acima da inflação (SINAPI contra IPCA), o juro real do financiamento (juro contra IPCA de 12 meses) e a variação do valor dos imóveis em 12 meses.</p>
+        <p>O <a href="../termometro/">Termômetro da construção</a> junta cinco pilares numa nota de 0 a 100. <a href="../metodologia/">Veja a metodologia</a>.</p>
+      </div>
+      <div>
+        <h3>Como ler</h3>
+        <p>Cada fonte sai num dia diferente do mês, por isso cada número mostra o mês a que se refere. O SINAPI mede o custo de projetos residenciais padrão, com material e mão de obra: não entram terreno, projetos, taxas nem o lucro de quem constrói.</p>
+        <p>Leitura analítica do setor, sem recomendação de investimento. Gráficos feitos com <a href="https://www.tradingview.com/lightweight-charts/" target="_blank" rel="noopener">TradingView Lightweight Charts</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" aria-labelledby="t-cta">
+  <div class="wrap">
+    <div><h2 class="disp" id="t-cta">Sua marca quer esses dados por região e segmento?</h2><p>Indústrias, distribuidores e lojistas da rede Construsul podem ter a leitura do mercado feita para o seu negócio.</p></div>
+    <div class="acoes-cta"><a class="btn btn-k" href="../para-marcas/?utm_source=site&amp;utm_medium=inteligencia&amp;utm_campaign=cta-marcas#contato">Falar com o comercial</a></div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-marca">
+        <img src="../marca/logo-branco.svg" alt="ConstruExpert" width="114" height="32" loading="lazy">
+        <p>Dados e formação prática para quem constrói, vende e especifica. Conectada à rede da Construsul e da Construsul BC.</p>
+      </div>
+      <div>
+        <h3>Conteúdo</h3>
+        <ul>
+          <li><a href="../inteligencia/">Inteligência de Mercado</a></li>
+          <li><a href="../termometro/">Termômetro</a></li>
+          <li><a href="../relatorio/">Relatório de Mercado</a></li>
+          <li><a href="../escola/">Escola</a></li>
+          <li><a href="../metodologia/">Metodologia</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Fale com a gente</h3>
+        <ul>
+          <li><a href="../para-marcas/#contato">Para marcas e patrocínio</a></li>
+          <li><a href="https://wa.me/5551999713119?text=Ol%C3%A1!%20Vim%20pela%20Intelig%C3%AAncia%20de%20Mercado%20da%20ConstruExpert%20e%20quero%20falar%20sobre%20dados%20para%20a%20minha%20marca." target="_blank" rel="noopener">WhatsApp comercial</a></li>
+          <li><a href="https://chat.whatsapp.com/HiWnnU9bLOwJQwbIWMs6zj" target="_blank" rel="noopener">Grupo no WhatsApp</a></li>
+          <li><a href="https://construexpert.substack.com/subscribe?utm_source=site&amp;utm_medium=rodape" target="_blank" rel="noopener">Newsletter no Substack</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 ConstruExpert.</span>
+      <span>Leitura analítica do setor com dados públicos. Não é recomendação de investimento.</span>
+    </div>
+    <div class="foot-legal" data-legal>
+      <span>ConstruExpert é uma marca da <span data-empresa="razao_social">SUL EVENTOS FEIRAS PROFISSIONAIS LTDA</span><span data-empresa-se="cnpj" hidden> · CNPJ <span data-empresa="cnpj"></span></span><span data-empresa-se="endereco" hidden> · <span data-empresa="endereco"></span></span><span data-empresa-se="telefone" hidden> · <span data-empresa="telefone"></span></span> · <a data-empresa="email" href="mailto:contato.construexpert@gmail.com">contato.construexpert@gmail.com</a></span>
+      <span><a href="../termos/">Termos de uso e compra</a> · <a href="../privacidade/">Política de Privacidade</a></span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/empresa.js" defer></script>
+<script src="../assets/vendor/lightweight-charts.js"></script>
+<script src="../assets/inteligencia.js"></script>
+</body>
+</html>
