@@ -20,6 +20,7 @@ window.CE_CONFIG = {
   FUNCOES_URL: "",
   VIDEO_HOSTS: ["youtube-nocookie.com", "pandavideo.com.br", "tv.pandavideo.com.br", "iframe.mediadelivery.net", "player.mediadelivery.net"],
   PDFS: {
+    "2026-12": "pdf/construexpert-relatorio-2026-12.pdf",
     "2026-11": "pdf/construexpert-relatorio-2026-11.pdf"
   },
   LINKS: {
